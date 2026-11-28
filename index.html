@@ -346,7 +346,6 @@
       color: #ffffff;
     }
 
-    /* Seletor super discreto de voz masculina na capa */
     .voice-picker-bar {
       position: relative;
       z-index: 2;
@@ -358,7 +357,7 @@
       width: 100%;
       max-width: 680px;
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(0, 229, 255, 0.2);
+      border: 1px solid rgba(0, 229, 255, 0.22);
       border-radius: 12px;
       padding: clamp(4px, 0.75vw, 7px) 10px;
     }
@@ -854,7 +853,7 @@
             <span id="sceneBadgeText">Cena 0 • Introdução</span>
           </div>
           <div class="hud-buttons">
-            <button type="button" class="hud-btn hud-btn-record" id="recordBtnTop">⬇ GRAVAR E BAIXAR VÍDEO</button>
+            <button type="button" class="hud-btn hud-btn-record" id="recordBtnTop">⬇ BAIXAR VÍDEO</button>
             <button type="button" class="hud-btn" id="pauseBtn">⏸ Pausar</button>
             <button type="button" class="hud-btn" id="restartBtn">↻ Reiniciar</button>
           </div>
@@ -891,11 +890,10 @@
             </div>
           </div>
 
-          <!-- Seletor discreto de voz masculina -->
           <div class="voice-picker-bar">
-            <label class="voice-picker-label" for="voiceSelect">🎙️ Voz do Narrador:</label>
+            <label class="voice-picker-label" for="voiceSelect">🎙️ Voz:</label>
             <select id="voiceSelect" class="voice-select" aria-label="Escolher voz de narração em português">
-              <option value="">Carregando vozes disponíveis...</option>
+              <option value="">Carregando vozes de alta qualidade...</option>
             </select>
             <button type="button" id="testVoiceBtn" class="voice-test-btn">🔊 Testar Voz</button>
           </div>
@@ -910,7 +908,7 @@
         <!-- ================= CENA 0: INTRODUÇÃO ================= -->
         <section class="scene" id="scene-0">
           <div class="camera-layer macro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="s0-sky" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#0b153b" />
@@ -979,7 +977,6 @@
                 <circle cx="1095" cy="415" r="36" fill="#00e676" />
               </g>
 
-              <!-- AMIGO ESQUERDA (MENINA) -->
               <g transform="translate(305, 345)">
                 <ellipse cx="75" cy="290" rx="52" ry="12" fill="#09292e" opacity="0.55" />
                 <rect x="48" y="210" width="20" height="75" rx="9" fill="#1e2b58" />
@@ -998,7 +995,6 @@
                 <path d="M62,80 Q75,92 88,80" fill="none" stroke="#8d3d3d" stroke-width="4" stroke-linecap="round" />
               </g>
 
-              <!-- AMIGO DIREITA (MENINO DE ÓCULOS) -->
               <g transform="translate(825, 348)">
                 <ellipse cx="75" cy="288" rx="52" ry="12" fill="#09292e" opacity="0.55" />
                 <rect x="48" y="210" width="20" height="74" rx="9" fill="#1e2b58" />
@@ -1016,7 +1012,6 @@
                 <path d="M63,82 Q75,93 87,82" fill="none" stroke="#4a2018" stroke-width="4" stroke-linecap="round" />
               </g>
 
-              <!-- PERSONAGEM PRINCIPAL (CENTRO — ESTUDANTE LUIS FELIPE) -->
               <g transform="translate(550, 290)">
                 <ellipse cx="90" cy="346" rx="66" ry="15" fill="#082429" opacity="0.65" />
                 <rect x="58" y="245" width="24" height="92" rx="11" fill="#15214a" />
@@ -1042,7 +1037,6 @@
                 <path d="M72,92 Q90,108 108,92" fill="none" stroke="#994242" stroke-width="4.5" stroke-linecap="round" />
               </g>
 
-              <!-- CÉREBRO LUMINOSO E OS 5 ÍCONES CONECTADOS ACIMA -->
               <g class="anim-float">
                 <path d="M640,295 L640,210" class="anim-dash" stroke="#00e5ff" stroke-width="3" fill="none" />
                 <path d="M640,160 L450,155" class="anim-dash" stroke="#ffd600" stroke-width="2.5" fill="none" />
@@ -1081,7 +1075,7 @@
         <!-- ================= CENA 1: VISÃO ================= -->
         <section class="scene" id="scene-1">
           <div class="camera-layer macro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="s1-bg" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#0a1638" />
@@ -1127,7 +1121,7 @@
           </div>
 
           <div class="camera-layer micro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <radialGradient id="s1-eye-bg" cx="50%" cy="50%" r="55%">
                   <stop offset="0%" stop-color="#1a2c6b" />
@@ -1203,7 +1197,7 @@
         <!-- ================= CENA 2: AUDIÇÃO ================= -->
         <section class="scene" id="scene-2">
           <div class="camera-layer macro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="s2-bg" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#130e36" />
@@ -1242,7 +1236,7 @@
           </div>
 
           <div class="camera-layer micro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <rect width="1280" height="720" fill="#0d0b29" />
 
               <g transform="translate(36, 36)">
@@ -1305,7 +1299,7 @@
         <!-- ================= CENA 3: TATO ================= -->
         <section class="scene" id="scene-3">
           <div class="camera-layer macro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <rect width="1280" height="720" fill="#0f1738" />
               <rect x="0" y="455" width="1280" height="265" fill="#1e2a5c" />
               <rect x="0" y="455" width="1280" height="14" fill="#394d96" />
@@ -1338,7 +1332,7 @@
           </div>
 
           <div class="camera-layer micro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <rect width="1280" height="720" fill="#120c29" />
 
               <g transform="translate(36, 36)">
@@ -1398,7 +1392,7 @@
         <!-- ================= CENA 4: OLFATO ================= -->
         <section class="scene" id="scene-4">
           <div class="camera-layer macro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <rect width="1280" height="720" fill="#121c42" />
               <rect x="0" y="530" width="1280" height="190" fill="#193b47" />
 
@@ -1433,7 +1427,7 @@
           </div>
 
           <div class="camera-layer micro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <rect width="1280" height="720" fill="#101538" />
 
               <path d="M380,680 L380,550 L295,525 Q265,515 268,470 L248,430 L268,395 L200,372 Q178,360 198,325 L265,245 Q280,105 495,90 Q790,75 885,295 Q925,445 795,575 L795,680 Z"
@@ -1477,7 +1471,7 @@
         <!-- ================= CENA 5: PALADAR ================= -->
         <section class="scene" id="scene-5">
           <div class="camera-layer macro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <rect width="1280" height="720" fill="#17113b" />
               <rect x="0" y="540" width="1280" height="180" fill="#231954" />
 
@@ -1514,7 +1508,7 @@
           </div>
 
           <div class="camera-layer micro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <rect width="1280" height="720" fill="#1a0c2e" />
 
               <g transform="translate(36, 36)">
@@ -1578,7 +1572,7 @@
         <!-- ================= CENA 6: ENCERRAMENTO E CRÉDITOS ================= -->
         <section class="scene" id="scene-6">
           <div class="camera-layer macro-layer">
-            <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="s6-sky" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#070d26" />
@@ -1635,7 +1629,6 @@
                 </g>
               </g>
 
-              <!-- Amiga 1 -->
               <g transform="translate(120, 360) scale(0.88)">
                 <rect x="48" y="210" width="20" height="75" rx="9" fill="#1e2b58" />
                 <rect x="82" y="210" width="20" height="75" rx="9" fill="#1e2b58" />
@@ -1648,7 +1641,6 @@
                 <path d="M60,80 Q75,93 90,80" fill="none" stroke="#8d3d3d" stroke-width="4" stroke-linecap="round" />
               </g>
 
-              <!-- Personagem Principal (Luis Felipe) -->
               <g transform="translate(300, 322) scale(0.95)">
                 <rect x="58" y="245" width="24" height="92" rx="11" fill="#15214a" />
                 <rect x="98" y="245" width="24" height="92" rx="11" fill="#15214a" />
@@ -1664,7 +1656,6 @@
                 <path d="M70,92 Q90,109 110,92" fill="none" stroke="#994242" stroke-width="4.5" stroke-linecap="round" />
               </g>
 
-              <!-- Amigo 2 -->
               <g transform="translate(505, 362) scale(0.88)">
                 <rect x="48" y="210" width="20" height="75" rx="9" fill="#1e2b58" />
                 <rect x="82" y="210" width="20" height="75" rx="9" fill="#1e2b58" />
@@ -1688,7 +1679,7 @@
             <div class="school-footer">E. E. Cívico-Militar Senador Filinto Müller</div>
             <div class="final-actions">
               <div class="finish-badge" id="finishBadge">✓ Apresentação Concluída</div>
-              <button type="button" class="final-record-btn" id="recordBtnFinal">⬇ GRAVAR E BAIXAR VÍDEO</button>
+              <button type="button" class="final-record-btn" id="recordBtnFinal">⬇ BAIXAR VÍDEO</button>
             </div>
           </div>
         </section>
@@ -1714,6 +1705,8 @@
           id: 0,
           label: "Introdução",
           zoomDelayMs: 6800,
+          zoomOrigin: [640, 302],
+          zoomScale: 3.5,
           keywords: ["cérebro", "cinco sentidos", "corpo humano"],
           text: "Olá! Você já parou para pensar como o seu cérebro entende tudo o que acontece ao seu redor? Isso só é possível graças aos cinco sentidos! Prepare-se, porque agora vamos mergulhar por dentro do corpo humano!"
         },
@@ -1721,6 +1714,8 @@
           id: 1,
           label: "1. Visão",
           zoomDelayMs: 3200,
+          zoomOrigin: [460, 295],
+          zoomScale: 4.2,
           keywords: ["Visão", "pupila", "lente do olho", "retina", "sinais elétricos", "nervo óptico", "cérebro"],
           text: "Número um: a Visão! Quando olhamos para algo, a luz entra pela pupila, atravessa a lente do olho e chega até a retina lá no fundo. Milhões de células transformam essa luz em sinais elétricos que viajam pelo nervo óptico direto até o cérebro."
         },
@@ -1728,6 +1723,8 @@
           id: 2,
           label: "2. Audição",
           zoomDelayMs: 3200,
+          zoomOrigin: [435, 310],
+          zoomScale: 4.1,
           keywords: ["Audição", "ondas sonoras", "canal auditivo", "tímpano", "três menores ossos", "cérebro"],
           text: "Número dois: a Audição! Quando alguém fala ou toca uma música, ondas sonoras invisíveis entram pelo canal auditivo, fazem o tímpano vibrar como um tambor e movimentam os três menores ossos do corpo, enviando o som até o cérebro."
         },
@@ -1735,6 +1732,8 @@
           id: 3,
           label: "3. Tato",
           zoomDelayMs: 3200,
+          zoomOrigin: [435, 418],
+          zoomScale: 3.8,
           keywords: ["Tato", "sensores microscópicos", "quente", "gelado", "terminações nervosas", "faíscas elétricas", "mente"],
           text: "Número três: o Tato! Toda a nossa pele é coberta por sensores microscópicos. Quando tocamos em algo muito quente ou gelado, terminações nervosas disparam faíscas elétricas em alta velocidade pelos nervos até a nossa mente."
         },
@@ -1742,6 +1741,8 @@
           id: 4,
           label: "4. Olfato",
           zoomDelayMs: 3200,
+          zoomOrigin: [474, 317],
+          zoomScale: 4.2,
           keywords: ["Olfato", "partículas aromáticas", "nariz", "cílios especiais", "cavidade nasal", "cheiros"],
           text: "Número quatro: o Olfato! Ao respirar perto de uma flor ou de uma comida gostosa, partículas aromáticas entram pelo nariz e ativam cílios especiais no topo da cavidade nasal, identificando milhares de cheiros diferentes."
         },
@@ -1749,6 +1750,8 @@
           id: 5,
           label: "5. Paladar",
           zoomDelayMs: 3200,
+          zoomOrigin: [461, 346],
+          zoomScale: 4.2,
           keywords: ["Paladar", "língua", "papilas gustativas", "doce", "salgado", "azedo", "amargo"],
           text: "Número cinco: o Paladar! Na nossa língua existem milhares de papilas gustativas. Assim que mordemos um alimento, elas enviam mensagens imediatas avisando se o sabor é doce, salgado, azedo ou amargo."
         },
@@ -1756,6 +1759,8 @@
           id: 6,
           label: "Encerramento",
           zoomDelayMs: null,
+          zoomOrigin: [640, 360],
+          zoomScale: 1,
           keywords: ["visão", "audição", "tato", "olfato", "paladar", "Luis Felipe", "6º B", "Maria Eugênia"],
           text: "E é assim que visão, audição, tato, olfato e paladar trabalham juntos a cada segundo para conectar você com o mundo! Trabalho apresentado por Luis Felipe, turma 6º B, para a professora Maria Eugênia. Obrigado por assistir!"
         }
@@ -1800,10 +1805,11 @@
         subtitleOverlayMobile.classList.toggle("visible", isPortrait && isPresentationStarted);
       }
 
-      /* ==================== SINTETIZADOR WEB AUDIO API (SFX) ==================== */
+      /* ==================== SINTETIZADOR WEB AUDIO API (SFX + STREAM DE VÍDEO) ==================== */
       const SoundFX = {
         ctx: null,
         master: null,
+        streamDest: null,
         unlock() {
           try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1813,6 +1819,10 @@
               this.master = this.ctx.createGain();
               this.master.gain.value = 0.17;
               this.master.connect(this.ctx.destination);
+              if (typeof this.ctx.createMediaStreamDestination === "function") {
+                this.streamDest = this.ctx.createMediaStreamDestination();
+                this.master.connect(this.streamDest);
+              }
             }
             if (this.ctx.state === "suspended") {
               this.ctx.resume();
@@ -1894,7 +1904,7 @@
         }
       };
 
-      /* ==================== SELEÇÃO PRIORITÁRIA DE VOZ DE HOMEM FIRME ==================== */
+      /* ==================== RANKING DE VOZ DE ALTA QUALIDADE (NUNCA ROBÔ EM NUVEM) ==================== */
       let availablePtVoices = [];
       let selectedVoice = null;
       let userManuallySelectedVoice = false;
@@ -1919,45 +1929,48 @@
         const lang = (voice.lang || "").toLowerCase();
         const isPtBr = /^pt[-_]br/i.test(lang) || name.includes("brasil") || name.includes("brazil");
         const isNatural = name.includes("natural") || name.includes("neural") || name.includes("online");
+        const isGoogle = name.includes("google");
+        const isCloud = voice.localService === false;
         const isMale = isMalePortugueseVoice(voice);
 
-        // 1º: Voz de homem Natural (Antonio Online Natural fica no topo absoluto!)
-        if (isMale && isNatural && isPtBr) {
-          return name.includes("antonio") ? 2400 : 2200;
-        }
-        if (isMale && isNatural) return 2000;
+        // NUNCA colocar voz robótica local (SAPI5) acima de vozes Neurais / Nuvem!
+        // 1º Lugar Absoluto: Homem Neural/Natural (ex.: Microsoft Antonio Online Natural)
+        if (isMale && isNatural && isPtBr) return name.includes("antonio") ? 3200 : 3000;
+        if (isMale && isNatural) return 2800;
 
-        // 2º: Voz de homem em nuvem / sistema (ex.: Felipe, Daniel) — sempre acima de vozes femininas
-        if (isMale && voice.localService === false && isPtBr) return 1750;
-        if (isMale && isPtBr) return 1550;
-        if (isMale) return 1350;
+        // 2º Lugar: Vozes Naturais/Neurais em nuvem (ex.: Francisca Natural)
+        if (isNatural && isPtBr) return 2500;
 
-        // 3º: Fallback caso o aparelho não tenha nenhuma voz masculina instalada
-        if (isNatural && isPtBr) return 950;
-        if (name.includes("google") && isPtBr) return 800;
-        if (voice.localService === false && isPtBr) return 700;
-        if (isPtBr) return 300;
+        // 3º Lugar: Homem em nuvem (sem som robótico local)
+        if (isMale && isCloud && isPtBr) return 2200;
+
+        // 4º Lugar: Google Português do Brasil (limpa e realista no Chrome/Android)
+        if (isGoogle && isPtBr) return 1900;
+        if (isCloud && isPtBr) return 1700;
+        if (isCloud) return 1400;
+
+        // 5º Lugar (último recurso offline): Vozes locais do aparelho
+        if (isMale && isPtBr) return 600;
+        if (isPtBr) return 400;
         return 100;
       }
 
       function getCalibratedSpeechParams(voice) {
         const name = voice ? (voice.name || "").toLowerCase() : "";
         const isNatural = name.includes("natural") || name.includes("neural") || name.includes("online");
+        const isGoogle = name.includes("google");
         const isMale = voice ? isMalePortugueseVoice(voice) : false;
 
         if (isMale && isNatural) {
-          // Voz masculina neural (ex.: Antonio): tom firme, grave natural e zero som de robô
-          return { rate: 0.98, pitch: 0.98, volume: 1.0 };
-        }
-        if (isMale) {
-          // Voz masculina padrão do sistema (ex.: Daniel): ritmo constante sem distorção metálica
-          return { rate: 0.95, pitch: 0.96, volume: 1.0 };
+          return { rate: 0.99, pitch: 0.99, volume: 1.0 };
         }
         if (isNatural) {
-          return { rate: 0.96, pitch: 0.90, volume: 1.0 };
+          return { rate: 0.98, pitch: 0.95, volume: 1.0 };
         }
-        // Fallback se não houver voz masculina instalada no aparelho
-        return { rate: 0.95, pitch: 0.88, volume: 1.0 };
+        if (isGoogle) {
+          return { rate: 0.98, pitch: 0.94, volume: 1.0 };
+        }
+        return { rate: 0.96, pitch: 1.0, volume: 1.0 };
       }
 
       function refreshPortugueseVoices() {
@@ -1988,9 +2001,9 @@
             opt.value = voice.voiceURI;
             const score = scorePortugueseVoice(voice);
             let tag = "";
-            if (score >= 2000) tag = " ★ Homem Natural";
-            else if (score >= 1350) tag = " ★ Voz Masculina";
-            else if (score >= 900) tag = " ★ Natural";
+            if (score >= 2800) tag = " ★ Homem Natural";
+            else if (score >= 2500) tag = " ★ Neural Natural";
+            else if (score >= 1700) tag = " ★ Alta Qualidade";
             opt.textContent = `${voice.name}${tag}`;
             voiceSelect.appendChild(opt);
           });
@@ -2066,8 +2079,10 @@
       let speechState = "idle";
       let activeSentenceStartTime = 0;
       let activeSentenceEstDuration = 4000;
+      let currentSubtitleText = "";
 
       let zoomTimeoutId = null;
+      let zoomActivatedAt = 0;
       let pulseTimeouts = [];
       let safetyTimeoutId = null;
       let nextSceneTimeoutId = null;
@@ -2159,6 +2174,7 @@
           }
         }
 
+        currentSubtitleText = chosenPart;
         const scene = SCENES[currentSceneIndex];
         const formatted = formatSubtitleWithKeywords(chosenPart, scene.keywords);
         if (subtitleBox.innerHTML !== formatted) {
@@ -2186,6 +2202,7 @@
         const sceneEl = sceneEls[sceneIndex];
         if (!sceneEl) return;
 
+        zoomActivatedAt = performance.now();
         SoundFX.playWhoosh();
 
         if (sceneIndex === 0) {
@@ -2315,10 +2332,10 @@
           pauseBtn.disabled = true;
           pauseBtn.style.opacity = "0.5";
 
-          if (isRecordingActive) {
+          if (isExportingVideo) {
             setTimeout(() => {
-              stopRecordingAndDownload();
-            }, 900);
+              stopDirectVideoDownload();
+            }, 950);
           }
         }
       }
@@ -2373,6 +2390,7 @@
         isFinished = false;
         speechState = "idle";
         currentSentenceIndex = 0;
+        zoomActivatedAt = 0;
         pauseBtn.disabled = false;
         pauseBtn.style.opacity = "1";
 
@@ -2399,6 +2417,7 @@
         }
 
         animateSceneEntrance(sceneEls[index]);
+        prepareCanvasImagesForScene(index);
 
         sceneSentences = splitFullSentences(scene.text);
         const speechDuration = sceneSentences.reduce((sum, s) => sum + Math.max(1200, s.length * 68), 0);
@@ -2505,19 +2524,247 @@
         goToScene(0);
       }
 
-      /* ==================== GRAVAÇÃO NATIVA E DOWNLOAD (.WEBM / .MP4) ==================== */
-      let isRecordingActive = false;
-      let mediaStream = null;
-      let mediaRecorder = null;
-      let recordedChunks = [];
-      let activeMimeType = "video/webm";
+      /* ==================== DOWNLOAD DIRETO DE VÍDEO (.WEBM SEM GRAVAR TELA) ==================== */
+      let isExportingVideo = false;
+      let exportCanvas = null;
+      let exportCtx = null;
+      let exportRecorder = null;
+      let exportChunks = [];
+      let exportRafId = null;
+      let exportMimeType = "video/webm";
+      const sceneSvgCache = {};
 
       function updateRecordButtonsUI(recording) {
         [recordBtnTop, recordBtnFinal].forEach((btn) => {
           if (!btn) return;
           btn.classList.toggle("recording", recording);
-          btn.textContent = recording ? "⏹ PARAR E BAIXAR VÍDEO" : "⬇ GRAVAR E BAIXAR VÍDEO";
+          btn.textContent = recording ? "⏹ CONCLUIR DOWNLOAD" : "⬇ BAIXAR VÍDEO";
         });
+      }
+
+      function serializeSvgToImage(svgEl) {
+        return new Promise((resolve) => {
+          try {
+            const clone = svgEl.cloneNode(true);
+            clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+            clone.setAttribute("width", "1280");
+            clone.setAttribute("height", "720");
+            const styleEl = document.createElementNS("http://www.w3.org/2000/svg", "style");
+            styleEl.textContent = '.label-tag{font-family:"Segoe UI",Roboto,sans-serif;font-weight:800;font-size:20px;fill:#ffffff;}';
+            clone.insertBefore(styleEl, clone.firstChild);
+
+            const xml = new XMLSerializer().serializeToString(clone);
+            const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+              URL.revokeObjectURL(url);
+              resolve(img);
+            };
+            img.onerror = () => {
+              URL.revokeObjectURL(url);
+              resolve(null);
+            };
+            img.src = url;
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function prepareCanvasImagesForScene(sceneIdx) {
+        if (sceneSvgCache[sceneIdx]) return sceneSvgCache[sceneIdx];
+        const el = sceneEls[sceneIdx];
+        if (!el) return null;
+        const macroSvg = el.querySelector(".macro-layer svg");
+        const microSvg = el.querySelector(".micro-layer svg");
+        const [macroImg, microImg] = await Promise.all([
+          macroSvg ? serializeSvgToImage(macroSvg) : Promise.resolve(null),
+          microSvg ? serializeSvgToImage(microSvg) : Promise.resolve(null)
+        ]);
+        sceneSvgCache[sceneIdx] = { macroImg, microImg };
+        return sceneSvgCache[sceneIdx];
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawCanvasSubtitles(ctx, text) {
+        if (!text) return;
+        ctx.save();
+        ctx.font = '800 28px "Segoe UI", Roboto, sans-serif';
+        const maxWidth = 980;
+        const words = text.split(/\s+/);
+        const lines = [];
+        let line = "";
+        words.forEach((w) => {
+          const test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        });
+        if (line) lines.push(line);
+
+        const lineHeight = 36;
+        const boxH = lines.length * lineHeight + 28;
+        const boxW = 1040;
+        const boxX = (1280 - boxW) / 2;
+        const boxY = 720 - boxH - 22;
+
+        ctx.fillStyle = "rgba(6, 10, 26, 0.86)";
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 16);
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(0, 229, 255, 0.48)";
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffffff";
+        lines.forEach((ln, i) => {
+          ctx.fillText(ln, 640, boxY + 24 + i * lineHeight + lineHeight / 2 - 4);
+        });
+        ctx.restore();
+      }
+
+      function drawCanvasFinalCard(ctx) {
+        ctx.save();
+        const x = 700, y = 175, w = 515, h = 290;
+        ctx.fillStyle = "rgba(8, 14, 38, 0.92)";
+        drawRoundedRect(ctx, x, y, w, h, 20);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "rgba(255, 214, 0, 0.78)";
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#ffd600";
+        ctx.font = '800 24px "Segoe UI", Roboto, sans-serif';
+        ctx.fillText("OS 5 SENTIDOS HUMANOS", x + 30, y + 54);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 23px "Segoe UI", Roboto, sans-serif';
+        ctx.fillText("Luis Felipe - 6º B", x + 30, y + 108);
+
+        ctx.font = '600 21px "Segoe UI", Roboto, sans-serif';
+        ctx.fillStyle = "#e9f1ff";
+        ctx.fillText("Profª Maria Eugênia", x + 30, y + 148);
+
+        ctx.strokeStyle = "rgba(0, 229, 255, 0.32)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x + 30, y + 178);
+        ctx.lineTo(x + w - 30, y + 178);
+        ctx.stroke();
+
+        ctx.fillStyle = "#00e5ff";
+        ctx.font = '700 18px "Segoe UI", Roboto, sans-serif';
+        ctx.fillText("E. E. Cívico-Militar Senador Filinto Müller", x + 30, y + 216);
+
+        if (isFinished) {
+          ctx.fillStyle = "#7cffb2";
+          ctx.font = '700 17px "Segoe UI", Roboto, sans-serif';
+          ctx.fillText("✓ Apresentação Concluída", x + 30, y + 254);
+        }
+        ctx.restore();
+      }
+
+      function drawCanvasTopProgress(ctx) {
+        ctx.save();
+        const segW = (1280 - 48 - 24) / 7;
+        const elapsed = Math.max(0, performance.now() - sceneStartTime);
+        const ratio = Math.min(1, elapsed / Math.max(1, sceneEstimatedDuration));
+
+        for (let i = 0; i < 7; i++) {
+          const sx = 24 + i * (segW + 4);
+          ctx.fillStyle = "rgba(255,255,255,0.18)";
+          drawRoundedRect(ctx, sx, 14, segW, 6, 3);
+          ctx.fill();
+
+          const fillRatio = i < currentSceneIndex ? 1 : i === currentSceneIndex ? ratio : 0;
+          if (fillRatio > 0) {
+            ctx.fillStyle = i < currentSceneIndex ? "#00e5ff" : "#ffd600";
+            drawRoundedRect(ctx, sx, 14, Math.max(6, segW * fillRatio), 6, 3);
+            ctx.fill();
+          }
+        }
+
+        const scene = SCENES[currentSceneIndex];
+        ctx.fillStyle = "rgba(11, 16, 38, 0.82)";
+        drawRoundedRect(ctx, 24, 30, 255, 32, 16);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(0, 229, 255, 0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#00e5ff";
+        ctx.font = '700 15px "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = "left";
+        ctx.fillText(`Cena ${scene.id} • ${scene.label}`, 40, 51);
+        ctx.restore();
+      }
+
+      function renderExportFrame() {
+        if (!isExportingVideo || !exportCtx) return;
+        const ctx = exportCtx;
+        const scene = SCENES[currentSceneIndex];
+        const cache = sceneSvgCache[currentSceneIndex];
+
+        ctx.fillStyle = "#0b1026";
+        ctx.fillRect(0, 0, 1280, 720);
+
+        if (cache) {
+          let t = 0;
+          if (zoomActivatedAt > 0) {
+            t = Math.min(1, (performance.now() - zoomActivatedAt) / 1150);
+          }
+
+          if (cache.macroImg && t < 0.99) {
+            ctx.save();
+            const scale = 1 + (scene.zoomScale - 1) * t;
+            const [ox, oy] = scene.zoomOrigin;
+            ctx.globalAlpha = scene.id === 0 ? 1 : 1 - t;
+            ctx.translate(ox, oy);
+            ctx.scale(scale, scale);
+            ctx.translate(-ox, -oy);
+            ctx.drawImage(cache.macroImg, 0, 0, 1280, 720);
+            ctx.restore();
+          }
+
+          if (cache.microImg && t > 0.01) {
+            ctx.save();
+            const microScale = 0.84 + 0.16 * t;
+            ctx.globalAlpha = t;
+            ctx.translate(640, 360);
+            ctx.scale(microScale, microScale);
+            ctx.translate(-640, -360);
+            ctx.drawImage(cache.microImg, 0, 0, 1280, 720);
+            ctx.restore();
+          }
+        }
+
+        if (currentSceneIndex === 6) {
+          drawCanvasFinalCard(ctx);
+        }
+
+        drawCanvasTopProgress(ctx);
+        drawCanvasSubtitles(ctx, currentSubtitleText);
+
+        exportRafId = requestAnimationFrame(renderExportFrame);
       }
 
       function pickSupportedVideoMimeType() {
@@ -2552,81 +2799,67 @@
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
         }, 2000);
-        showStatusToast(`✓ Download iniciado: ${filename}`, 4500);
+        showStatusToast(`✓ Vídeo baixado: ${filename}`, 4500);
       }
 
-      function stopRecordingAndDownload() {
-        if (!isRecordingActive) return;
-        isRecordingActive = false;
+      function stopDirectVideoDownload() {
+        if (!isExportingVideo) return;
+        isExportingVideo = false;
+        cancelAnimationFrame(exportRafId);
         updateRecordButtonsUI(false);
-
         try {
-          if (mediaRecorder && mediaRecorder.state !== "inactive") {
-            mediaRecorder.stop();
+          if (exportRecorder && exportRecorder.state !== "inactive") {
+            exportRecorder.stop();
           }
         } catch (e) {}
-
-        if (mediaStream) {
-          try {
-            mediaStream.getTracks().forEach((track) => track.stop());
-          } catch (e) {}
-          mediaStream = null;
-        }
       }
 
-      async function startRecordingFlow() {
-        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== "function" || typeof MediaRecorder === "undefined") {
-          showStatusToast("Gravação disponível apenas em navegadores modernos de computador (Chrome/Edge/Firefox).", 5000);
+      async function startDirectVideoDownload() {
+        if (!HTMLCanvasElement.prototype.captureStream || typeof MediaRecorder === "undefined") {
+          showStatusToast("Seu navegador não suporta exportação direta de vídeo.", 4500);
           return;
         }
 
         try {
-          showStatusToast("Selecione esta aba e marque 'Compartilhar áudio da guia'...", 5000);
-          try {
-            mediaStream = await navigator.mediaDevices.getDisplayMedia({
-              video: { frameRate: { ideal: 30, max: 60 } },
-              audio: true,
-              preferCurrentTab: true
-            });
-          } catch (constraintErr) {
-            mediaStream = await navigator.mediaDevices.getDisplayMedia({
-              video: true,
-              audio: true
-            });
+          SoundFX.unlock();
+          if (!exportCanvas) {
+            exportCanvas = document.createElement("canvas");
+            exportCanvas.width = 1280;
+            exportCanvas.height = 720;
+            exportCtx = exportCanvas.getContext("2d");
           }
 
-          recordedChunks = [];
-          activeMimeType = pickSupportedVideoMimeType() || "video/webm";
-          const options = activeMimeType ? { mimeType: activeMimeType } : undefined;
-          mediaRecorder = options ? new MediaRecorder(mediaStream, options) : new MediaRecorder(mediaStream);
+          // Pré-carrega imagens das cenas para renderização instantânea sem travamentos
+          await Promise.all(SCENES.map((s) => prepareCanvasImagesForScene(s.id)));
 
-          mediaRecorder.ondataavailable = (event) => {
-            if (event.data && event.data.size > 0) {
-              recordedChunks.push(event.data);
-            }
+          const canvasStream = exportCanvas.captureStream(30);
+          const combinedTracks = [...canvasStream.getVideoTracks()];
+          if (SoundFX.streamDest && SoundFX.streamDest.stream) {
+            SoundFX.streamDest.stream.getAudioTracks().forEach((t) => combinedTracks.push(t));
+          }
+          const finalStream = new MediaStream(combinedTracks);
+
+          exportChunks = [];
+          exportMimeType = pickSupportedVideoMimeType() || "video/webm";
+          const options = exportMimeType ? { mimeType: exportMimeType } : undefined;
+          exportRecorder = options ? new MediaRecorder(finalStream, options) : new MediaRecorder(finalStream);
+
+          exportRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) exportChunks.push(ev.data);
           };
 
-          mediaRecorder.onstop = () => {
-            if (recordedChunks.length > 0) {
-              const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || activeMimeType });
+          exportRecorder.onstop = () => {
+            if (exportChunks.length > 0) {
+              const blob = new Blob(exportChunks, { type: exportRecorder.mimeType || exportMimeType });
               triggerVideoDownload(blob, blob.type);
             }
-            recordedChunks = [];
+            exportChunks = [];
           };
 
-          const videoTrack = mediaStream.getVideoTracks()[0];
-          if (videoTrack) {
-            videoTrack.onended = () => {
-              if (isRecordingActive) {
-                stopRecordingAndDownload();
-              }
-            };
-          }
-
-          isRecordingActive = true;
+          isExportingVideo = true;
           updateRecordButtonsUI(true);
-          mediaRecorder.start(250);
-          showStatusToast("🔴 Gravando do início ao fim! Aguarde a Cena 6 concluir.", 4200);
+          exportRecorder.start(250);
+          showStatusToast("🎬 Gerando vídeo completo... O download iniciará ao fim da Cena 6!", 4500);
 
           if (!isPresentationStarted) {
             startPresentation();
@@ -2636,22 +2869,20 @@
             syncSubtitlePlacement();
             restartPresentation();
           }
+
+          renderExportFrame();
         } catch (err) {
-          isRecordingActive = false;
+          isExportingVideo = false;
           updateRecordButtonsUI(false);
-          if (mediaStream) {
-            mediaStream.getTracks().forEach((t) => t.stop());
-            mediaStream = null;
-          }
-          showStatusToast("Gravação cancelada pelo usuário.", 3000);
+          showStatusToast("Não foi possível gerar o vídeo neste navegador.", 4000);
         }
       }
 
-      function handleRecordButtonClick() {
-        if (isRecordingActive) {
-          stopRecordingAndDownload();
+      function handleDownloadButtonClick() {
+        if (isExportingVideo) {
+          stopDirectVideoDownload();
         } else {
-          startRecordingFlow();
+          startDirectVideoDownload();
         }
       }
 
@@ -2659,8 +2890,8 @@
       startBtn.addEventListener("click", startPresentation);
       pauseBtn.addEventListener("click", togglePause);
       restartBtn.addEventListener("click", restartPresentation);
-      recordBtnTop.addEventListener("click", handleRecordButtonClick);
-      recordBtnFinal.addEventListener("click", handleRecordButtonClick);
+      recordBtnTop.addEventListener("click", handleDownloadButtonClick);
+      recordBtnFinal.addEventListener("click", handleDownloadButtonClick);
       window.addEventListener("resize", syncSubtitlePlacement);
 
       syncSubtitlePlacement();
