@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Os 5 Sentidos — Slides Editáveis para Canva</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding-bottom: 60px;
+    }
+
+    /* Barra superior (não sai no PDF) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar-info h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .toolbar-info p {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .guide-banner {
+      max-width: 1280px;
+      margin: 20px auto 0;
+      background: #ffffff;
+      border-left: 5px solid #2563eb;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #334155;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .guide-banner strong {
+      color: #0f172a;
+    }
+
+    /* Container dos slides na tela */
+    .slides-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 24px 16px;
+    }
+
+    .slide-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .slide-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-mini {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      background: #f1f5f9;
+    }
+
+    .slide-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15);
+      background: #ffffff;
+    }
+
+    /* Tamanho exato 16:9 (1280x720 = 13.333in x 7.5in) */
+    .slide {
+      width: 1280px;
+      height: 720px;
+      transform-origin: top left;
+      position: relative;
+      overflow: hidden;
+      padding: 48px 56px;
+    }
+
+    [contenteditable="true"]:hover {
+      outline: 2px dashed rgba(37, 99, 235, 0.45);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* Tipografia comum */
+    .slide-title {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+    }
+
+    .accent-bar {
+      width: 64px;
+      height: 6px;
+      border-radius: 99px;
+      margin: 16px 0 22px;
+    }
+
+    .lead-text {
+      font-size: 18px;
+      line-height: 1.62;
+      color: #334155;
+    }
+
+    /* Labels anatômicas editáveis sobre as figuras */
+    .diagram-box {
+      position: relative;
+    }
+
+    .tag-label {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .tag-label span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 1px;
+    }
+
+    /* ==================== SLIDE 1: VISÃO ==================== */
+    .slide-visao {
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .visao-left {
+      width: 470px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .visao-note {
+      margin-top: 26px;
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #1e3a8a;
+    }
+
+    /* ==================== SLIDE 2: AUDIÇÃO ==================== */
+    .slide-audicao {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .audicao-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      height: 395px;
+    }
+
+    .audicao-text {
+      width: 480px;
+    }
+
+    .audicao-steps {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      height: 185px;
+    }
+
+    .step-item {
+      flex: 1;
+      background: #f0fdfa;
+      border-top: 5px solid #0d9488;
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .step-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0d9488;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+
+    .step-item h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #134e4a;
+      margin-bottom: 6px;
+    }
+
+    .step-item p {
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: #334155;
+    }
+
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #14b8a6;
+    }
+
+    /* ==================== SLIDE 3: OLFATO ==================== */
+    .slide-olfato {
+      background: #fffdf7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .olfato-left {
+      width: 530px;
+    }
+
+    .olfato-pills {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .olfato-pill {
+      background: #fef3c7;
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .olfato-pill strong {
+      font-size: 15px;
+      color: #92400e;
+    }
+
+    .olfato-pill span {
+      font-size: 14px;
+      color: #451a03;
+      line-height: 1.4;
+    }
+
+    /* ==================== SLIDE 4: PALADAR ==================== */
+    .slide-paladar {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .paladar-right {
+      width: 560px;
+    }
+
+    .paladar-list {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .paladar-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .paladar-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #e11d48;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .paladar-row strong {
+      font-size: 16px;
+      color: #881337;
+    }
+
+    .paladar-row p {
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .sabores-wrap {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px solid #ffe4e6;
+    }
+
+    .sabores-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #be123c;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .sabores-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sabor-tag {
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ==================== SLIDE 5: TATO ==================== */
+    .slide-tato {
+      background: #faf8ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .tato-left {
+      width: 530px;
+    }
+
+    .tato-bars {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tato-bar-item {
+      border-left: 5px solid #7c3aed;
+      padding-left: 16px;
+    }
+
+    .tato-bar-item strong {
+      font-size: 16px;
+      color: #4c1d95;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tato-bar-item span {
+      font-size: 14.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    /* ==================== IMPRESSÃO / EXPORTAR PDF PARA CANVA ==================== */
+    @page {
+      size: 13.3333in 7.5in;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .toolbar,
+      .guide-banner,
+      .slide-controls {
+        display: none !important;
+      }
+
+      .slides-container {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .slide-wrapper {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .slide-frame {
+        width: 1280px !important;
+        height: 720px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .slide-wrapper:last-child .slide-frame {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .slide {
+        transform: none !important;
+      }
+
+      [contenteditable="true"] {
+        outline: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="toolbar">
+    <div class="toolbar-info">
+      <h2>Os 5 Sentidos — Pronto para Editar no Canva</h2>
+      <p>Clique em qualquer texto abaixo para alterar antes, ou baixe em PDF e edite tudo direto no Canva.</p>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-primary" onclick="exportPDF()">
+        📄 Baixar PDF (Editável no Canva)
+      </button>
+    </div>
+  </header>
+
+  <div class="guide-banner">
+    <strong>Como abrir tudo editável no Canva:</strong> Clique em <strong>Baixar PDF</strong>, escolha <em>"Salvar como PDF"</em>, ative <em>"Gráficos de segundo plano"</em> e deixe <em>"Margens: Nenhuma"</em>. Depois arraste o PDF salvo para a tela inicial do Canva — os 5 slides abrirão com textos e ilustrações separados para você editar!
+  </div>
+
+  <main class="slides-container">
+
+    <!-- ==================== SLIDE 1: VISÃO ==================== -->
+    <section class="slide-wrapper">
+      <div class="slide-controls">
+        <button class="btn-mini" onclick="downloadSVG('svg-visao', 'ilustracao-visao-olho.svg')">⬇️ Baixar só este desenho (SVG)</button>
+      </div>
+      <div class="slide-frame">
+        <div class="slide slide-visao">
+          <div class="visao-left">
+            <h1 class="slide-title" style="color: #1d4ed8;" contenteditable="true">Visão</h1>
+            <div class="accent-bar" style="background: #2563eb;"></div>
+            <p class="lead-text" contenteditable="true">
+              A luz entra no olho pela córnea e atravessa a pupila, que tem sua abertura controlada pela íris. Em seguida, passa pelo cristalino — uma lente natural que muda de forma com a ajuda do corpo ciliar para ajustar o foco — até projetar a imagem na retina, no fundo do olho. Ali, células especiais (cones e bastonetes) transformam a luz em sinais elétricos enviados pelo nervo óptico ao cérebro.
+            </p>
+            <div class="visao-note" contenteditable="true">
+              <strong>Na prática:</strong> a imagem é projetada de cabeça para baixo na retina, mas o cérebro corrige a posição instantaneamente para enxergarmos normal.
+            </div>
+          </div>
+
+          <div class="diagram-box" style="width: 660px; height: 590px;">
+            <svg id="svg-visao" viewBox="0 0 660 590" width="660" height="590" xmlns="http://www.w3.org/2000/svg">
+              <!-- Fundo suave atrás do olho -->
+              <circle cx="315" cy="300" r="215" fill="#eff6ff" />
+
+              <!-- Raios de luz entrando -->
+              <line x1="25" y1="250" x2="215" y2="268" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6 5" />
+              <line x1="215" y1="268" x2="450" y2="338" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6 5" />
+              <line x1="25" y1="350" x2="215" y2="332" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="6 5" />
+              <line x1="215" y1="332" x2="450" y2="262" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="6 5" />
+              <polygon points="90,256 78,249 79,263" fill="#3b82f6" />
+              <polygon points="90,344 79,337 78,351" fill="#60a5fa" />
+
+              <!-- Nervo Óptico saindo à direita -->
+              <path d="M 462 308 L 595 338 L 585 385 L 448 352 Z" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
+              <line x1="472" y1="327" x2="585" y2="355" stroke="#ef4444" stroke-width="2" />
+              <line x1="468" y1="337" x2="582" y2="366" stroke="#2563eb" stroke-width="1.8" />
+
+              <!-- Esclera (camada externa branca) -->
+              <circle cx="315" cy="300" r="168" fill="#ffffff" stroke="#94a3b8" stroke-width="4" />
+
+              <!-- Coroide (camada vascular vermelha) -->
+              <circle cx="315" cy="300" r="154" fill="#fca5a5" stroke="#dc2626" stroke-width="3" />
+
+              <!-- Retina (camada interna amarela) -->
+              <circle cx="315" cy="300" r="142" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" />
+              <!-- Interior vítreo -->
+              <circle cx="315" cy="300" r="134" fill="#fff7ed" />
+
+              <!-- Vasos sanguíneos na retina -->
+              <path d="M 442 326 Q 395 310 360 250" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" />
+              <path d="M 442 326 Q 390 345 350 385" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" />
+              <path d="M 385 282 Q 355 280 335 292" fill="none" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round" />
+
+              <!-- Córnea (curva frontal saliente à esquerda) -->
+              <path d="M 178 208 C 122 238, 122 362, 178 392" fill="#dbeafe" stroke="#3b82f6" stroke-width="4" />
+
+              <!-- Corpo Ciliar (superior e inferior) -->
+              <path d="M 192 205 L 222 184 L 228 228 Z" fill="#ef4444" />
+              <path d="M 192 395 L 222 416 L 228 372 Z" fill="#ef4444" />
+
+              <!-- Zônula do Cristalino (fibras de sustentação) -->
+              <line x1="215" y1="224" x2="215" y2="246" stroke="#64748b" stroke-width="1.8" />
+              <line x1="224" y1="224" x2="220" y2="246" stroke="#64748b" stroke-width="1.8" />
+              <line x1="215" y1="376" x2="215" y2="354" stroke="#64748b" stroke-width="1.8" />
+              <line x1="224" y1="376" x2="220" y2="354" stroke="#64748b" stroke-width="1.8" />
+
+              <!-- Cristalino (lente biconvexa) -->
+              <ellipse cx="218" cy="300" rx="22" ry="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="3" />
+
+              <!-- Íris (superior e inferior deixando pupila aberta) -->
+              <rect x="172" y="210" width="16" height="62" rx="8" fill="#1d4ed8" />
+              <rect x="172" y="328" width="16" height="62" rx="8" fill="#1d4ed8" />
+              <!-- Pupila (abertura central) -->
+              <rect x="174" y="274" width="12" height="52" rx="4" fill="#0f172a" />
+
+              <!-- Seta invertida projetada na retina -->
+              <line x1="444" y1="265" x2="444" y2="332" stroke="#1d4ed8" stroke-width="3" />
+              <polygon points="444,340 437,327 451,327" fill="#1d4ed8" />
+
+              <!-- Linhas indicadoras das etiquetas -->
+              <line x1="145" y1="252" x2="95" y2="165" stroke="#475569" stroke-width="1.5" />
+              <circle cx="145" cy="252" r="3.5" fill="#1d4ed8" />
+
+              <line x1="176" y1="358" x2="95" y2="410" stroke="#475569" stroke-width="1.5" />
+              <circle cx="176" cy="358" r="3.5" fill="#1d4ed8" />
+
+              <line x1="216" y1="196" x2="205" y2="95" stroke="#475569" stroke-width="1.5" />
+              <circle cx="216" cy="196" r="3.5" fill="#dc2626" />
+
+              <line x1="218" y1="364" x2="210" y2="495" stroke="#475569" stroke-width="1.5" />
+              <circle cx="218" cy="364" r="3.5" fill="#475569" />
+
+              <line x1="226" y1="262" x2="365" y2="95" stroke="#475569" stroke-width="1.5" />
+              <circle cx="226" cy="262" r="3.5" fill="#2563eb" />
+
+              <line x1="432" y1="205" x2="505" y2="125" stroke="#475569" stroke-width="1.5" />
+              <circle cx="432" cy="205" r="3.5" fill="#d97706" />
+
+              <line x1="464" y1="242" x2="520" y2="215" stroke="#475569" stroke-width="1.5" />
+              <circle cx="464" cy="242" r="3.5" fill="#dc2626" />
+
+              <line x1="535" y1="360" x2="515" y2="455" stroke="#475569" stroke-width="1.5" />
+              <circle cx="535" cy="360" r="3.5" fill="#d97706" />
+            </svg>
+
+            <div class="tag-label" style="left: 14px; top: 120px; border-color: #93c5fd;" contenteditable="true">
+              Córnea
+              <span>Entrada da luz</span>
+            </div>
+            <div class="tag-label" style="left: 10px; top: 392px; border-color: #93c5fd;" contenteditable="true">
+              Íris e Pupila
+              <span>Controlam a luz</span>
+            </div>
+            <div class="tag-label" style="left: 145px; top: 48px; border-color: #fca5a5;" contenteditable="true">
+              Corpo Ciliar
+              <span>Movimenta a lente</span>
+            </div>
+            <div class="tag-label" style="left: 335px; top: 48px; border-color: #93c5fd;" contenteditable="true">
+              Cristalino
+              <span>Ajusta o foco</span>
+            </div>
+            <div class="tag-label" style="left: 135px; top: 495px;" contenteditable="true">
+              Zônula do Cristalino
+              <span>Fibras de apoio</span>
+            </div>
+            <div class="tag-label" style="left: 480px; top: 82px; border-color: #fcd34d;" contenteditable="true">
+              Retina
+              <span>Cones e bastonetes</span>
+            </div>
+            <div class="tag-label" style="left: 502px; top: 192px; border-color: #fca5a5;" contenteditable="true">
+              Coroide
+              <span>Nutre o olho</span>
+            </div>
+            <div class="tag-label" style="left: 455px; top: 452px; border-color: #fcd34d;" contenteditable="true">
+              Nervo Óptico
+              <span>Sinais ao cérebro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: AUDIÇÃO ==================== -->
+    <section class="slide-wrapper">
+      <div class="slide-controls">
+        <button class="btn-mini" onclick="downloadSVG('svg-audicao', 'ilustracao-audicao-ouvido.svg')">⬇️ Baixar só este desenho (SVG)</button>
+      </div>
+      <div class="slide-frame">
+        <div class="slide slide-audicao">
+          <div class="audicao-top">
+            <div class="audicao-text">
+              <h1 class="slide-title" style="color: #0f766e;" contenteditable="true">Audição</h1>
+              <div class="accent-bar" style="background: #0d9488;"></div>
+              <p class="lead-text" contenteditable="true">
+                As ondas sonoras entram pelo canal auditivo, fazem o tímpano vibrar e movimentam três pequenos ossos (martelo, bigorna e estribo) até a cóclea, que converte as vibrações em sinais para o cérebro. Além de permitir ouvir, o ouvido interno conta com o labirinto, essencial para manter o nosso equilíbrio corporal.
+              </p>
+            </div>
+
+            <div class="diagram-box" style="width: 650px; height: 390px;">
+              <svg id="svg-audicao" viewBox="0 0 650 390" width="650" height="390" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="15" width="630" height="360" rx="24" fill="#f0fdfa" />
+
+                <!-- Ondas sonoras -->
+                <path d="M 48 165 Q 64 195 48 225" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 66 150 Q 88 195 66 240" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M 85 135 Q 112 195 85 255" fill="none" stroke="#5eead4" stroke-width="3.5" stroke-linecap="round" />
+
+                <!-- Pavilhão auricular (Orelha Externa) -->
+                <path d="M 155 112 C 110 105, 98 185, 118 245 C 128 278, 158 292, 174 268 C 180 258, 165 235, 165 215" fill="#fed7aa" stroke="#ea580c" stroke-width="3" />
+                <path d="M 150 140 C 130 148, 128 195, 145 225" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" />
+
+                <!-- Cavidade do Ouvido Médio -->
+                <path d="M 290 140 C 335 120, 395 140, 405 205 C 405 245, 365 270, 330 272 L 295 335 L 270 325 L 302 252 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+
+                <!-- Canal Auditivo -->
+                <path d="M 158 174 L 292 178 L 292 224 L 160 220 Z" fill="#fdba74" stroke="#ea580c" stroke-width="2.5" />
+
+                <!-- Tímpano -->
+                <ellipse cx="294" cy="201" rx="9" ry="26" transform="rotate(-12 294 201)" fill="#99f6e4" stroke="#0f766e" stroke-width="3" />
+
+                <!-- Ossículos: Martelo, Bigorna e Estribo -->
+                <!-- Martelo -->
+                <path d="M 296 196 L 322 162 L 334 170 L 315 202 Z" fill="#ffffff" stroke="#475569" stroke-width="2.5" />
+                <!-- Bigorna -->
+                <path d="M 326 164 L 358 166 L 354 195 L 336 184 Z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5" />
+                <!-- Estribo -->
+                <path d="M 355 186 L 392 184 L 392 204 L 355 200 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+                <line x1="392" y1="178" x2="392" y2="210" stroke="#0f766e" stroke-width="4" />
+
+                <!-- Ouvido Interno: Labirinto (Canais Semicirculares) -->
+                <circle cx="432" cy="128" r="24" fill="none" stroke="#0d9488" stroke-width="9" />
+                <circle cx="432" cy="128" r="24" fill="none" stroke="#99f6e4" stroke-width="3" />
+                <path d="M 408 148 C 385 118, 415 86, 438 112" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
+                <path d="M 444 146 C 472 135, 482 168, 452 178" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
+
+                <!-- Cóclea (espiral) -->
+                <circle cx="458" cy="215" r="42" fill="#ccfbf1" stroke="#0d9488" stroke-width="3.5" />
+                <path d="M 458 215 m -30 0 a 30 30 0 1 0 58 -8 a 22 22 0 1 0 -42 4 a 14 14 0 1 0 26 -2 a 6 6 0 1 0 -10 2" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Nervo Auditivo -->
+                <path d="M 494 185 L 598 158 L 605 186 L 498 216 Z" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
+
+                <!-- Linhas das etiquetas -->
+                <line x1="65" y1="145" x2="65" y2="75" stroke="#475569" stroke-width="1.5" />
+                <line x1="120" y1="252" x2="85" y2="318" stroke="#475569" stroke-width="1.5" />
+                <line x1="225" y1="184" x2="215" y2="85" stroke="#475569" stroke-width="1.5" />
+                <line x1="292" y1="224" x2="265" y2="318" stroke="#475569" stroke-width="1.5" />
+                <line x1="342" y1="162" x2="345" y2="62" stroke="#475569" stroke-width="1.5" />
+                <line x1="448" y1="106" x2="505" y2="55" stroke="#475569" stroke-width="1.5" />
+                <line x1="472" y1="252" x2="495" y2="318" stroke="#475569" stroke-width="1.5" />
+                <line x1="565" y1="172" x2="575" y2="232" stroke="#475569" stroke-width="1.5" />
+              </svg>
+
+              <div class="tag-label" style="left: 16px; top: 32px; border-color: #5eead4;" contenteditable="true">Ondas Sonoras</div>
+              <div class="tag-label" style="left: 22px; top: 312px; border-color: #fdba74;" contenteditable="true">Orelha Externa</div>
+              <div class="tag-label" style="left: 158px; top: 44px; border-color: #fdba74;" contenteditable="true">Canal Auditivo</div>
+              <div class="tag-label" style="left: 215px; top: 312px; border-color: #5eead4;" contenteditable="true">Tímpano</div>
+              <div class="tag-label" style="left: 278px; top: 14px;" contenteditable="true">
+                Ossículos
+                <span>Martelo, bigorna e estribo</span>
+              </div>
+              <div class="tag-label" style="left: 468px; top: 20px; border-color: #5eead4;" contenteditable="true">
+                Labirinto
+                <span>Equilíbrio</span>
+              </div>
+              <div class="tag-label" style="left: 455px; top: 312px; border-color: #5eead4;" contenteditable="true">Cóclea</div>
+              <div class="tag-label" style="left: 505px; top: 228px; border-color: #fcd34d;" contenteditable="true">Nervo Auditivo</div>
+            </div>
+          </div>
+
+          <div class="audicao-steps">
+            <div class="step-item" contenteditable="true">
+              <div class="step-num">Etapa 01</div>
+              <h3>Orelha Externa</h3>
+              <p>Capta as ondas sonoras do ambiente e as direciona pelo canal até o tímpano.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-item" contenteditable="true">
+              <div class="step-num">Etapa 02</div>
+              <h3>Orelha Média</h3>
+              <p>Amplifica as vibrações do tímpano usando o martelo, a bigorna e o estribo.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-item" contenteditable="true">
+              <div class="step-num">Etapa 03</div>
+              <h3>Cóclea e Labirinto</h3>
+              <p>Transformam as vibrações em impulsos elétricos para o cérebro e regulam o equilíbrio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: OLFATO ==================== -->
+    <section class="slide-wrapper">
+      <div class="slide-controls">
+        <button class="btn-mini" onclick="downloadSVG('svg-olfato', 'ilustracao-olfato-nariz.svg')">⬇️ Baixar só este desenho (SVG)</button>
+      </div>
+      <div class="slide-frame">
+        <div class="slide slide-olfato">
+          <div class="olfato-left">
+            <h1 class="slide-title" style="color: #b45309;" contenteditable="true">Olfato</h1>
+            <div class="accent-bar" style="background: #d97706;"></div>
+            <p class="lead-text" contenteditable="true">
+              Ao inspirar, moléculas microscópicas presentes no ar entram pelas narinas e atingem o epitélio olfatório no topo da cavidade nasal, ativando receptores que enviam mensagens ao bulbo olfatório. Como ele tem ligação direta com áreas cerebrais ligadas à memória e às emoções, um cheiro específico pode despertar lembranças na hora.
+            </p>
+            <div class="olfato-pills">
+              <div class="olfato-pill" contenteditable="true">
+                <strong>Narinas e Fossas Nasais</strong>
+                <span>Filtram, aquecem e umidificam o ar que respiramos.</span>
+              </div>
+              <div class="olfato-pill" contenteditable="true">
+                <strong>Epitélio Olfatório</strong>
+                <span>Região no topo da cavidade rica em neurônios receptores de odor.</span>
+              </div>
+              <div class="olfato-pill" contenteditable="true">
+                <strong>Bulbo Olfatório</strong>
+                <span>Transmite a identificação dos cheiros direto ao cérebro.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-box" style="width: 610px; height: 590px;">
+            <svg id="svg-olfato" viewBox="0 0 610 590" width="610" height="590" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="570" height="550" rx="28" fill="#fefce8" />
+
+              <!-- Cérebro (área superior direita) -->
+              <path d="M 270 125 C 285 65, 420 55, 505 100 C 565 130, 575 235, 520 275 C 460 315, 360 285, 345 215 Z" fill="#fde68a" stroke="#d97706" stroke-width="3" />
+              <path d="M 355 115 Q 395 140 430 115 M 445 140 Q 485 165 515 140 M 390 185 Q 435 205 470 185" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Perfil do rosto e nariz (olhando para a esquerda) -->
+              <path d="M 275 85 C 250 115, 228 190, 210 250 L 145 365 C 132 390, 145 415, 178 418 L 210 420 L 212 455 L 188 475 L 208 505 L 340 505 L 340 420" fill="#fed7aa" stroke="#ea580c" stroke-width="3" />
+
+              <!-- Cavidade Nasal / Fossas Nasais -->
+              <path d="M 186 414 C 184 375, 220 250, 275 205 C 330 185, 405 225, 415 315 C 420 385, 390 425, 325 425 L 220 422 Z" fill="#fecaca" stroke="#dc2626" stroke-width="2.5" />
+
+              <!-- Conchas nasais (curvas internas) -->
+              <path d="M 265 255 Q 325 250 365 280" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+              <path d="M 245 305 Q 315 300 370 330" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+              <path d="M 235 358 Q 310 355 375 375" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Placa cribriforme (osso pontilhado entre nariz e bulbo) -->
+              <line x1="245" y1="192" x2="345" y2="175" stroke="#ffffff" stroke-width="8" />
+              <line x1="245" y1="192" x2="345" y2="175" stroke="#92400e" stroke-width="3" stroke-dasharray="6 6" />
+
+              <!-- Epitélio Olfatório (amarelo no topo da cavidade) -->
+              <path d="M 255 205 Q 295 186 340 192" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" />
+
+              <!-- Bulbo Olfatório -->
+              <ellipse cx="295" cy="160" rx="46" ry="16" transform="rotate(-10 295 160)" fill="#f59e0b" stroke="#92400e" stroke-width="2.5" />
+              <path d="M 340 154 Q 385 150 420 165" fill="none" stroke="#b45309" stroke-width="6" stroke-linecap="round" />
+
+              <!-- Fibras olfatórias ligando epitélio ao bulbo -->
+              <line x1="268" y1="204" x2="270" y2="170" stroke="#92400e" stroke-width="2" />
+              <line x1="288" y1="198" x2="288" y2="168" stroke="#92400e" stroke-width="2" />
+              <line x1="308" y1="194" x2="306" y2="166" stroke="#92400e" stroke-width="2" />
+              <line x1="326" y1="192" x2="322" y2="164" stroke="#92400e" stroke-width="2" />
+
+              <!-- Fluxo de ar + moléculas de odor entrando -->
+              <path d="M 95 450 Q 170 430 212 370 Q 245 305 278 228" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 5" />
+              <polygon points="282,216 269,227 283,234" fill="#0284c7" />
+
+              <circle cx="88" cy="442" r="6" fill="#f59e0b" />
+              <circle cx="112" cy="465" r="5" fill="#d97706" />
+              <circle cx="136" cy="430" r="5.5" fill="#fbbf24" />
+              <circle cx="178" cy="402" r="4.5" fill="#f59e0b" />
+              <circle cx="228" cy="312" r="4.5" fill="#f59e0b" />
+              <circle cx="264" cy="245" r="4" fill="#d97706" />
+
+              <!-- Linhas indicadoras -->
+              <line x1="455" y1="115" x2="455" y2="52" stroke="#475569" stroke-width="1.5" />
+              <line x1="265" y1="150" x2="175" y2="85" stroke="#475569" stroke-width="1.5" />
+              <line x1="255" y1="206" x2="145" y2="185" stroke="#475569" stroke-width="1.5" />
+              <line x1="245" y1="312" x2="125" y2="295" stroke="#475569" stroke-width="1.5" />
+              <line x1="125" y1="455" x2="115" y2="508" stroke="#475569" stroke-width="1.5" />
+            </svg>
+
+            <div class="tag-label" style="left: 340px; top: 34px; border-color: #fcd34d;" contenteditable="true">
+              Cérebro
+              <span>Memória e emoções</span>
+            </div>
+            <div class="tag-label" style="left: 42px; top: 62px; border-color: #fcd34d;" contenteditable="true">Bulbo Olfatório</div>
+            <div class="tag-label" style="left: 34px; top: 162px; border-color: #fcd34d;" contenteditable="true">Epitélio Olfatório</div>
+            <div class="tag-label" style="left: 34px; top: 272px; border-color: #fca5a5;" contenteditable="true">Fossas Nasais</div>
+            <div class="tag-label" style="left: 36px; top: 500px; border-color: #93c5fd;" contenteditable="true">
+              Moléculas no ar
+              <span>Entram pela narina</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: PALADAR ==================== -->
+    <section class="slide-wrapper">
+      <div class="slide-controls">
+        <button class="btn-mini" onclick="downloadSVG('svg-paladar', 'ilustracao-paladar-lingua.svg')">⬇️ Baixar só este desenho (SVG)</button>
+      </div>
+      <div class="slide-frame">
+        <div class="slide slide-paladar">
+          <div class="diagram-box" style="width: 560px; height: 610px;">
+            <svg id="svg-paladar" viewBox="0 0 560 610" width="560" height="610" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="15" width="540" height="580" rx="28" fill="#fff1f2" />
+
+              <!-- Língua estilizada (parte superior) -->
+              <path d="M 155 110 C 195 75, 365 75, 405 110 C 435 135, 425 235, 380 285 C 325 345, 235 345, 180 285 C 135 235, 125 135, 155 110 Z" fill="#fb7185" stroke="#be123c" stroke-width="3.5" />
+              <!-- Sulco mediano da língua -->
+              <line x1="280" y1="138" x2="280" y2="305" stroke="#e11d48" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Papilas circunvaladas (V no fundo da língua) -->
+              <circle cx="220" cy="118" r="7" fill="#fda4af" stroke="#be123c" stroke-width="2" />
+              <circle cx="248" cy="132" r="7" fill="#fda4af" stroke="#be123c" stroke-width="2" />
+              <circle cx="280" cy="140" r="8" fill="#fda4af" stroke="#be123c" stroke-width="2" />
+              <circle cx="312" cy="132" r="7" fill="#fda4af" stroke="#be123c" stroke-width="2" />
+              <circle cx="340" cy="118" r="7" fill="#fda4af" stroke="#be123c" stroke-width="2" />
+
+              <!-- Papilas espalhadas -->
+              <circle cx="205" cy="195" r="5" fill="#ffe4e6" />
+              <circle cx="235" cy="235" r="5.5" fill="#ffe4e6" />
+              <circle cx="195" cy="252" r="4.5" fill="#ffe4e6" />
+              <circle cx="335" cy="205" r="5" fill="#ffe4e6" />
+              <circle cx="355" cy="248" r="5.5" fill="#ffe4e6" />
+              <circle cx="310" cy="265" r="5" fill="#ffe4e6" />
+              <circle cx="255" cy="292" r="5" fill="#ffe4e6" />
+
+              <!-- Gotículas de saliva -->
+              <path d="M 332 165 Q 340 182 332 188 Q 324 182 332 165 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" />
+              <path d="M 225 162 Q 231 174 225 178 Q 219 174 225 162 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" />
+
+              <!-- Linha de zoom até o botão gustativo -->
+              <circle cx="255" cy="245" r="14" fill="none" stroke="#881337" stroke-width="2.5" stroke-dasharray="4 3" />
+              <line x1="255" y1="259" x2="275" y2="328" stroke="#881337" stroke-width="2" stroke-dasharray="4 3" />
+
+              <!-- Zoom: Botão Gustativo ampliado -->
+              <circle cx="320" cy="435" r="118" fill="#ffffff" stroke="#e11d48" stroke-width="4" />
+              <!-- Tecido epitelial ao redor -->
+              <path d="M 218 408 Q 260 365 304 378 L 304 495 L 222 495 Z" fill="#fecdd3" />
+              <path d="M 422 408 Q 380 365 336 378 L 336 495 L 418 495 Z" fill="#fecdd3" />
+
+              <!-- Células receptoras em formato de gomos dentro do botão -->
+              <ellipse cx="294" cy="435" rx="14" ry="48" fill="#fb7185" stroke="#9f1239" stroke-width="2" />
+              <ellipse cx="320" cy="435" rx="14" ry="52" fill="#f43f5e" stroke="#9f1239" stroke-width="2" />
+              <ellipse cx="346" cy="435" rx="14" ry="48" fill="#fb7185" stroke="#9f1239" stroke-width="2" />
+
+              <!-- Cílios gustativos no poro superior -->
+              <line x1="312" y1="382" x2="316" y2="365" stroke="#881337" stroke-width="2" />
+              <line x1="320" y1="382" x2="320" y2="362" stroke="#881337" stroke-width="2" />
+              <line x1="328" y1="382" x2="324" y2="365" stroke="#881337" stroke-width="2" />
+
+              <!-- Moléculas de alimento dissolvidas entrando no poro -->
+              <circle cx="312" cy="352" r="4" fill="#2563eb" />
+              <circle cx="329" cy="348" r="4.5" fill="#d97706" />
+              <circle cx="320" cy="338" r="3.5" fill="#16a34a" />
+
+              <!-- Fibras nervosas saindo na base -->
+              <path d="M 294 484 Q 305 512 320 532" fill="none" stroke="#d97706" stroke-width="3" />
+              <path d="M 320 487 L 320 535" fill="none" stroke="#d97706" stroke-width="3.5" />
+              <path d="M 346 484 Q 335 512 320 532" fill="none" stroke="#d97706" stroke-width="3" />
+
+              <!-- Linhas das etiquetas -->
+              <line x1="195" y1="195" x2="115" y2="115" stroke="#475569" stroke-width="1.5" />
+              <line x1="335" y1="175" x2="430" y2="105" stroke="#475569" stroke-width="1.5" />
+              <line x1="265" y1="418" x2="155" y2="395" stroke="#475569" stroke-width="1.5" />
+              <line x1="320" y1="532" x2="165" y2="545" stroke="#475569" stroke-width="1.5" />
+            </svg>
+
+            <div class="tag-label" style="left: 24px; top: 75px; border-color: #fda4af;" contenteditable="true">
+              Papilas Gustativas
+              <span>Espalhadas pela língua</span>
+            </div>
+            <div class="tag-label" style="left: 382px; top: 68px; border-color: #93c5fd;" contenteditable="true">
+              Saliva
+              <span>Dissolve os sabores</span>
+            </div>
+            <div class="tag-label" style="left: 22px; top: 372px; border-color: #fda4af;" contenteditable="true">
+              Botão Gustativo
+              <span>Células receptoras</span>
+            </div>
+            <div class="tag-label" style="left: 24px; top: 525px; border-color: #fcd34d;" contenteditable="true">
+              Sinais Nervosos
+              <span>Vão até o cérebro</span>
+            </div>
+          </div>
+
+          <div class="paladar-right">
+            <h1 class="slide-title" style="color: #be123c;" contenteditable="true">Paladar</h1>
+            <div class="accent-bar" style="background: #e11d48;"></div>
+            <p class="lead-text" contenteditable="true">
+              Quando os alimentos se dissolvem na saliva, suas substâncias químicas entram em contato com as papilas gustativas espalhadas pela língua, enviando sinais nervosos ao cérebro para identificar o sabor.
+            </p>
+
+            <div class="paladar-list">
+              <div class="paladar-row" contenteditable="true">
+                <div class="paladar-dot"></div>
+                <div>
+                  <strong>Saliva e Papilas Gustativas</strong>
+                  <p>A saliva dissolve as moléculas da comida para que os botões gustativos consigam detectá-las.</p>
+                </div>
+              </div>
+              <div class="paladar-row" contenteditable="true">
+                <div class="paladar-dot"></div>
+                <div>
+                  <strong>Parceria direta com o Olfato</strong>
+                  <p>O paladar trabalha junto com o cheiro para formar a percepção completa do gosto — por isso a comida perde a graça quando estamos gripados.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sabores-wrap">
+              <div class="sabores-title" contenteditable="true">5 Sabores Básicos Detectados</div>
+              <div class="sabores-tags">
+                <span class="sabor-tag" style="background: #fce7f3; color: #9d174d;" contenteditable="true">Doce</span>
+                <span class="sabor-tag" style="background: #e0f2fe; color: #075985;" contenteditable="true">Salgado</span>
+                <span class="sabor-tag" style="background: #fef9c3; color: #854d0e;" contenteditable="true">Azedo</span>
+                <span class="sabor-tag" style="background: #dcfce7; color: #166534;" contenteditable="true">Amargo</span>
+                <span class="sabor-tag" style="background: #ffedd5; color: #9a3412;" contenteditable="true">Umami</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: TATO ==================== -->
+    <section class="slide-wrapper">
+      <div class="slide-controls">
+        <button class="btn-mini" onclick="downloadSVG('svg-tato', 'ilustracao-tato-pele.svg')">⬇️ Baixar só este desenho (SVG)</button>
+      </div>
+      <div class="slide-frame">
+        <div class="slide slide-tato">
+          <div class="tato-left">
+            <h1 class="slide-title" style="color: #6d28d9;" contenteditable="true">Tato</h1>
+            <div class="accent-bar" style="background: #7c3aed;"></div>
+            <p class="lead-text" contenteditable="true">
+              A pele é o maior órgão do corpo humano. Milhões de terminações nervosas e receptores sensoriais espalhados pela epiderme e pela derme detectam estímulos físicos e térmicos, enviando alertas rápidos pela medula espinhal até o cérebro. As pontas dos dedos e os lábios concentram muito mais desses receptores.
+            </p>
+
+            <div class="tato-bars">
+              <div class="tato-bar-item" contenteditable="true">
+                <strong>Receptores de Pressão e Textura</strong>
+                <span>Identificam formas, aspereza, vibração e contato na pele.</span>
+              </div>
+              <div class="tato-bar-item" contenteditable="true">
+                <strong>Termorreceptores</strong>
+                <span>Detectam variações de calor e frio no ambiente ou em objetos.</span>
+              </div>
+              <div class="tato-bar-item" contenteditable="true">
+                <strong>Nociceptores</strong>
+                <span>Sinalizam dor para proteger o corpo contra cortes, queimaduras e lesões.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-box" style="width: 600px; height: 600px;">
+            <svg id="svg-tato" viewBox="0 0 600 600" width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="20" width="570" height="560" rx="28" fill="#f5f3ff" />
+
+              <!-- Pelo saindo da pele -->
+              <path d="M 285 335 C 282 230, 295 140, 325 75" fill="none" stroke="#4c1d95" stroke-width="6" stroke-linecap="round" />
+
+              <!-- Camada 3: Hipoderme (base amarelada com tecido adiposo) -->
+              <rect x="110" y="395" width="320" height="105" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" />
+              <circle cx="140" cy="432" r="15" fill="#fde047" />
+              <circle cx="176" cy="442" r="17" fill="#fde047" />
+              <circle cx="216" cy="435" r="14" fill="#fde047" />
+              <circle cx="255" cy="446" r="16" fill="#fde047" />
+              <circle cx="345" cy="436" r="15" fill="#fde047" />
+              <circle cx="385" cy="445" r="16" fill="#fde047" />
+              <circle cx="155" cy="472" r="14" fill="#fde047" />
+              <circle cx="368" cy="476" r="13" fill="#fde047" />
+
+              <!-- Camada 2: Derme (camada intermediária rosada) -->
+              <rect x="110" y="185" width="320" height="215" fill="#fecdd3" stroke="#e11d48" stroke-width="2.5" />
+
+              <!-- Camada 1: Epiderme (camada superior ondulada) -->
+              <path d="M 110 135 Q 150 128 190 135 Q 230 142 270 135 Q 310 128 350 135 Q 390 142 430 135 L 430 185 Q 390 198 350 185 Q 310 172 270 185 Q 230 198 190 185 Q 150 172 110 185 Z" fill="#fdba74" stroke="#c2410c" stroke-width="2.5" />
+
+              <!-- Folículo piloso dentro da derme -->
+              <ellipse cx="285" cy="342" rx="15" ry="26" fill="#be185d" />
+
+              <!-- Glândula sudorípara (enovelada à direita) -->
+              <path d="M 380 140 L 380 280 C 365 305, 405 325, 375 345 C 350 355, 395 375, 375 360" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Tronco nervoso na base levando sinal -->
+              <path d="M 135 485 L 415 485" stroke="#6d28d9" stroke-width="7" stroke-linecap="round" />
+
+              <!-- Terminações nervosas livres (dor/temperatura) chegando até a epiderme -->
+              <path d="M 175 485 L 175 235 L 158 172" fill="none" stroke="#7c3aed" stroke-width="3" />
+              <path d="M 175 235 L 192 172" fill="none" stroke="#7c3aed" stroke-width="3" />
+              <path d="M 158 172 L 150 158 M 158 172 L 166 158" fill="none" stroke="#7c3aed" stroke-width="2.5" />
+              <path d="M 192 172 L 185 158 M 192 172 L 200 158" fill="none" stroke="#7c3aed" stroke-width="2.5" />
+
+              <!-- Corpúsculo tátil superficial (Meissner - toque leve/textura) -->
+              <path d="M 225 485 L 225 225" fill="none" stroke="#6d28d9" stroke-width="3" />
+              <ellipse cx="225" cy="212" rx="13" ry="20" fill="#a78bfa" stroke="#5b21b6" stroke-width="2.5" />
+
+              <!-- Corpúsculo de Pacini (pressão profunda) -->
+              <path d="M 318 485 L 318 370" fill="none" stroke="#6d28d9" stroke-width="3" />
+              <ellipse cx="318" cy="348" rx="22" ry="28" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2.5" />
+              <ellipse cx="318" cy="348" rx="14" ry="18" fill="none" stroke="#6d28d9" stroke-width="2" />
+              <ellipse cx="318" cy="348" rx="6" ry="9" fill="#5b21b6" />
+
+              <!-- Linhas das etiquetas -->
+              <line x1="425" y1="158" x2="465" y2="125" stroke="#475569" stroke-width="1.5" />
+              <line x1="425" y1="285" x2="465" y2="275" stroke="#475569" stroke-width="1.5" />
+              <line x1="425" y1="445" x2="465" y2="445" stroke="#475569" stroke-width="1.5" />
+
+              <line x1="175" y1="162" x2="120" y2="85" stroke="#475569" stroke-width="1.5" />
+              <line x1="225" y1="215" x2="105" y2="255" stroke="#475569" stroke-width="1.5" />
+              <line x1="318" y1="365" x2="115" y2="395" stroke="#475569" stroke-width="1.5" />
+              <line x1="335" y1="485" x2="365" y2="532" stroke="#475569" stroke-width="1.5" />
+            </svg>
+
+            <div class="tag-label" style="left: 455px; top: 96px; border-color: #fdba74;" contenteditable="true">Epiderme</div>
+            <div class="tag-label" style="left: 455px; top: 252px; border-color: #fda4af;" contenteditable="true">Derme</div>
+            <div class="tag-label" style="left: 455px; top: 424px; border-color: #fde047;" contenteditable="true">Hipoderme</div>
+
+            <div class="tag-label" style="left: 24px; top: 44px; border-color: #c4b5fd;" contenteditable="true">
+              Terminações Livres
+              <span>Dor, calor e frio</span>
+            </div>
+            <div class="tag-label" style="left: 20px; top: 235px; border-color: #c4b5fd;" contenteditable="true">
+              Toque Leve
+              <span>Textura e forma</span>
+            </div>
+            <div class="tag-label" style="left: 20px; top: 375px; border-color: #c4b5fd;" contenteditable="true">
+              Pressão
+              <span>Receptor profundo</span>
+            </div>
+            <div class="tag-label" style="left: 295px; top: 525px; border-color: #c4b5fd;" contenteditable="true">
+              Medula → Cérebro
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function fitSlides() {
+      const available = Math.min(window.innerWidth - 36, 1280);
+      const scale = available / 1280;
+      document.querySelectorAll('.slide-frame').forEach(frame => {
+        const slide = frame.querySelector('.slide');
+        frame.style.width = (1280 * scale) + 'px';
+        frame.style.height = (720 * scale) + 'px';
+        slide.style.transform = `scale(${scale})`;
+      });
+    }
+
+    function exportPDF() {
+      window.print();
+    }
+
+    function downloadSVG(svgId, filename) {
+      const svgEl = document.getElementById(svgId);
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const serializer = new XMLSerializer();
+      const source = '<?xml version="1.0" standalone="no"?>\r\n' + serializer.serializeToString(clone);
+      const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('resize', fitSlides);
+    window.addEventListener('DOMContentLoaded', fitSlides);
+  </script>
+</body>
+</html>
