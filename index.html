@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Os 5 Sentidos — Slides Editáveis para Canva</title>
+  <title>Os 5 Sentidos — Motion Graphics 9:16</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -12,1149 +16,1383 @@
     }
 
     body {
-      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
-      background: #e2e8f0;
-      color: #1e293b;
-      padding-bottom: 60px;
+      font-family: 'Outfit', 'Segoe UI', Arial, sans-serif;
+      background: #060812;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 14px;
+      overflow-x: hidden;
     }
 
-    /* Barra superior (não sai no PDF) */
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 14px 24px;
+    /* Painel de controle externo (fora da área de gravação 9:16) */
+    .studio-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
-    }
-
-    .toolbar-info h2 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .toolbar-info p {
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
-      align-items: center;
+      background: #111629;
+      border: 1px solid #242c4d;
+      padding: 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 720px;
+      width: 100%;
     }
 
-    .btn {
+    .ctrl-btn {
+      font-family: inherit;
       border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 600;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:hover {
-      opacity: 0.92;
+    .ctrl-btn:hover {
       transform: translateY(-1px);
+      opacity: 0.92;
     }
 
-    .btn-primary {
-      background: #2563eb;
-      color: #ffffff;
+    .btn-play {
+      background: linear-gradient(135deg, #00f5d4, #00bbf9);
+      color: #04101c;
     }
 
-    .guide-banner {
-      max-width: 1280px;
-      margin: 20px auto 0;
-      background: #ffffff;
-      border-left: 5px solid #2563eb;
-      border-radius: 10px;
-      padding: 14px 20px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #334155;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    .btn-dark {
+      background: #1e2746;
+      color: #e2e8f0;
+      border: 1px solid #334155;
     }
 
-    .guide-banner strong {
-      color: #0f172a;
+    .time-readout {
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      min-width: 96px;
+      text-align: center;
     }
 
-    /* Container dos slides na tela */
-    .slides-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 32px;
-      padding: 24px 16px;
-    }
-
-    .slide-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-
-    .slide-controls {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn-mini {
-      background: #ffffff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
+    .scrubber {
+      flex: 1;
+      min-width: 120px;
+      accent-color: #00f5d4;
       cursor: pointer;
     }
 
-    .btn-mini:hover {
-      background: #f1f5f9;
-    }
-
-    .slide-frame {
-      position: relative;
-      overflow: hidden;
-      border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15);
-      background: #ffffff;
-    }
-
-    /* Tamanho exato 16:9 (1280x720 = 13.333in x 7.5in) */
-    .slide {
-      width: 1280px;
-      height: 720px;
-      transform-origin: top left;
-      position: relative;
-      overflow: hidden;
-      padding: 48px 56px;
-    }
-
-    [contenteditable="true"]:hover {
-      outline: 2px dashed rgba(37, 99, 235, 0.45);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    [contenteditable="true"]:focus {
-      outline: 2px solid #2563eb;
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-
-    /* Tipografia comum */
-    .slide-title {
-      font-size: 60px;
-      font-weight: 800;
-      letter-spacing: -1.5px;
-      line-height: 1.05;
-    }
-
-    .accent-bar {
-      width: 64px;
-      height: 6px;
-      border-radius: 99px;
-      margin: 18px 0 24px;
-    }
-
-    .lead-text {
-      font-size: 21px;
-      line-height: 1.55;
-      color: #334155;
-      font-weight: 500;
-    }
-
-    /* Labels anatômicas editáveis sobre as figuras */
-    .diagram-box {
-      position: relative;
-    }
-
-    .tag-label {
-      position: absolute;
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #0f172a;
-      border: 1.5px solid #cbd5e1;
-      white-space: nowrap;
-    }
-
-    .tag-label span {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      color: #475569;
-      margin-top: 1px;
-    }
-
-    /* ==================== SLIDE 1: VISÃO ==================== */
-    .slide-visao {
-      background: #f8fafc;
+    /* Palco 9:16 para gravação de tela */
+    .stage-outer {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-    }
-
-    .visao-left {
-      width: 470px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .visao-note {
-      margin-top: 28px;
-      background: #eff6ff;
-      border-left: 5px solid #2563eb;
-      padding: 16px 20px;
-      border-radius: 0 10px 10px 0;
-      font-size: 16px;
-      line-height: 1.5;
-      color: #1e3a8a;
-    }
-
-    /* ==================== SLIDE 2: AUDIÇÃO ==================== */
-    .slide-audicao {
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .audicao-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      height: 395px;
-    }
-
-    .audicao-text {
-      width: 480px;
-    }
-
-    .audicao-steps {
-      display: flex;
-      align-items: stretch;
-      gap: 16px;
-      height: 175px;
-    }
-
-    .step-item {
-      flex: 1;
-      background: #f0fdfa;
-      border-top: 5px solid #0d9488;
-      border-radius: 10px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
       justify-content: center;
+      position: relative;
     }
 
-    .step-num {
-      font-size: 12px;
+    #stage {
+      width: 540px;
+      height: 960px;
+      position: relative;
+      overflow: hidden;
+      background: #0d0b26;
+      border-radius: 22px;
+      box-shadow: 0 0 0 3px #1e293b, 0 25px 70px rgba(0, 0, 0, 0.85);
+      transform-origin: top center;
+    }
+
+    #main-svg {
+      width: 540px;
+      height: 960px;
+      display: block;
+    }
+
+    /* Barra de progresso discreta no topo do vídeo */
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 30;
+    }
+
+    #progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00f5d4, #ffd166, #ff4d6d, #a855f7);
+      box-shadow: 0 0 10px rgba(0, 245, 212, 0.7);
+    }
+
+    /* Legendas Dinâmicas estilo Viral Shorts / Reels */
+    .caption-wrap {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 78px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #caption-kicker {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 15px;
       font-weight: 800;
-      color: #0d9488;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
+      color: #050816;
+      background: #ffd166;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      opacity: 0;
     }
 
-    .step-item h3 {
+    #caption-main {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow:
+        0 4px 0 #090d1f,
+        0 8px 22px rgba(0, 0, 0, 0.85);
+      -webkit-text-stroke: 1.5px #090d1f;
+      opacity: 0;
+    }
+
+    #caption-sub {
+      margin-top: 8px;
       font-size: 18px;
       font-weight: 700;
-      color: #134e4a;
-      margin-bottom: 5px;
+      color: #e2e8f0;
+      background: rgba(9, 13, 31, 0.75);
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      opacity: 0;
     }
 
-    .step-item p {
-      font-size: 15px;
-      line-height: 1.45;
-      color: #334155;
-    }
-
-    .step-arrow {
-      display: flex;
-      align-items: center;
-      font-size: 26px;
-      font-weight: 800;
-      color: #14b8a6;
-    }
-
-    /* ==================== SLIDE 3: OLFATO ==================== */
-    .slide-olfato {
-      background: #fffdf7;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-
-    .olfato-left {
-      width: 530px;
-    }
-
-    .olfato-pills {
-      margin-top: 28px;
+    /* Tela inicial antes de apertar Play (desaparece ao iniciar) */
+    #start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(6, 8, 22, 0.78);
+      backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .olfato-pill {
-      background: #fef3c7;
-      border-radius: 12px;
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .olfato-pill strong {
-      font-size: 16px;
-      color: #92400e;
-    }
-
-    .olfato-pill span {
-      font-size: 14.5px;
-      color: #451a03;
-      line-height: 1.4;
-    }
-
-    /* ==================== SLIDE 4: PALADAR ==================== */
-    .slide-paladar {
-      background: #ffffff;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 36px;
-    }
-
-    .paladar-right {
-      width: 560px;
-    }
-
-    .paladar-list {
-      margin-top: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .paladar-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .paladar-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #e11d48;
-      margin-top: 5px;
-      flex-shrink: 0;
-    }
-
-    .paladar-row strong {
-      font-size: 16px;
-      color: #881337;
-    }
-
-    .paladar-row p {
-      font-size: 15px;
-      line-height: 1.45;
-      color: #334155;
-      margin-top: 2px;
-    }
-
-    .sabores-wrap {
-      margin-top: 26px;
-      padding-top: 20px;
-      border-top: 2px solid #ffe4e6;
-    }
-
-    .sabores-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #be123c;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-
-    .sabores-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .sabor-tag {
-      padding: 8px 18px;
-      border-radius: 99px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    /* ==================== SLIDE 5: TATO ==================== */
-    .slide-tato {
-      background: #faf8ff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-    }
-
-    .tato-left {
-      width: 530px;
-    }
-
-    .tato-bars {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 36px;
       gap: 18px;
     }
 
-    .tato-bar-item {
-      border-left: 5px solid #7c3aed;
-      padding-left: 16px;
+    #start-overlay h1 {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #00f5d4, #ffd166, #ff4d6d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .tato-bar-item strong {
-      font-size: 16.5px;
-      color: #4c1d95;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .tato-bar-item span {
-      font-size: 15px;
-      color: #334155;
+    #start-overlay p {
+      font-size: 16px;
+      color: #cbd5e1;
+      max-width: 340px;
       line-height: 1.45;
     }
 
-    /* ==================== IMPRESSÃO / EXPORTAR PDF PARA CANVA ==================== */
-    @page {
-      size: 13.3333in 7.5in;
-      margin: 0;
+    .big-start-btn {
+      font-family: inherit;
+      background: linear-gradient(135deg, #00f5d4, #00bbf9);
+      color: #04101c;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 99px;
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 245, 212, 0.4);
+      transition: transform 0.15s ease;
     }
 
-    @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
+    .big-start-btn:hover {
+      transform: scale(1.05);
+    }
 
-      body {
-        background: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-
-      .toolbar,
-      .guide-banner,
-      .slide-controls {
-        display: none !important;
-      }
-
-      .slides-container {
-        padding: 0 !important;
-        gap: 0 !important;
-        display: block !important;
-      }
-
-      .slide-wrapper {
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-
-      .slide-frame {
-        width: 1280px !important;
-        height: 720px !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        margin: 0 !important;
-        page-break-after: always;
-        break-after: page;
-      }
-
-      .slide-wrapper:last-child .slide-frame {
-        page-break-after: auto;
-        break-after: auto;
-      }
-
-      .slide {
-        transform: none !important;
-      }
-
-      [contenteditable="true"] {
-        outline: none !important;
-      }
+    .hint-text {
+      font-size: 12px;
+      color: #64748b;
     }
   </style>
 </head>
 <body>
 
-  <header class="toolbar">
-    <div class="toolbar-info">
-      <h2>Os 5 Sentidos — Pronto para Editar no Canva</h2>
-      <p>Clique em qualquer texto abaixo para alterar antes, ou baixe em PDF e edite tudo direto no Canva.</p>
-    </div>
-    <div class="toolbar-actions">
-      <button class="btn btn-primary" onclick="exportPDF()">
-        📄 Baixar PDF (Editável no Canva)
-      </button>
-    </div>
-  </header>
-
-  <div class="guide-banner">
-    <strong>Como abrir tudo editável no Canva:</strong> Clique em <strong>Baixar PDF</strong>, escolha <em>"Salvar como PDF"</em>, ative <em>"Gráficos de segundo plano"</em> e deixe <em>"Margens: Nenhuma"</em>. Depois arraste o PDF salvo para a tela inicial do Canva — os 5 slides abrirão com textos e ilustrações separados para você editar!
+  <!-- Controles fora do palco 9:16 -->
+  <div class="studio-controls">
+    <button class="ctrl-btn btn-play" id="btn-restart" onclick="startOrRestart()">▶ Iniciar / Reiniciar</button>
+    <button class="ctrl-btn btn-dark" id="btn-pause" onclick="togglePause()">⏸ Pausar</button>
+    <button class="ctrl-btn btn-dark" id="btn-sound" onclick="toggleSound()">🔊 Som: ON</button>
+    <button class="ctrl-btn btn-dark" id="btn-scale" onclick="toggleScaleMode()">📐 Escala: Auto</button>
+    <input type="range" class="scrubber" id="scrubber" min="0" max="1000" value="0" />
+    <div class="time-readout" id="time-readout">00.0s / 53.0s</div>
   </div>
 
-  <main class="slides-container">
-
-    <!-- ==================== SLIDE 1: VISÃO ==================== -->
-    <section class="slide-wrapper">
-      <div class="slide-controls">
-        <button class="btn-mini" onclick="downloadSVG('svg-visao', 'ilustracao-visao-olho.svg')">⬇️ Baixar só este desenho (SVG)</button>
+  <!-- Palco Vertical 9:16 (540x960) -->
+  <div class="stage-outer" id="stage-outer">
+    <div id="stage">
+      <div class="progress-track">
+        <div id="progress-fill"></div>
       </div>
-      <div class="slide-frame">
-        <div class="slide slide-visao">
-          <div class="visao-left">
-            <h1 class="slide-title" style="color: #1d4ed8;" contenteditable="true">Visão</h1>
-            <div class="accent-bar" style="background: #2563eb;"></div>
-            <p class="lead-text" contenteditable="true">
-              A luz entra pela córnea e pupila, passa pelo cristalino (que ajusta o foco) e projeta uma imagem invertida na retina — onde o cérebro corrige tudo na hora.
-            </p>
-            <div class="visao-note" contenteditable="true">
-              <strong>Cones e bastonetes:</strong> células na retina que transformam a luz em sinais elétricos enviados pelo nervo óptico.
-            </div>
-          </div>
 
-          <div class="diagram-box" style="width: 660px; height: 590px;">
-            <svg id="svg-visao" viewBox="0 0 660 590" width="660" height="590" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="315" cy="300" r="215" fill="#eff6ff" />
+      <svg id="main-svg" viewBox="0 0 540 960" width="540" height="960" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Gradientes -->
+          <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f0c29" />
+            <stop offset="55%" stop-color="#302b63" />
+            <stop offset="100%" stop-color="#5b247a" />
+          </linearGradient>
 
-              <!-- Raios de luz entrando -->
-              <line x1="25" y1="250" x2="215" y2="268" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6 5" />
-              <line x1="215" y1="268" x2="450" y2="338" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6 5" />
-              <line x1="25" y1="350" x2="215" y2="332" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="6 5" />
-              <line x1="215" y1="332" x2="450" y2="262" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="6 5" />
-              <polygon points="90,256 78,249 79,263" fill="#3b82f6" />
-              <polygon points="90,344 79,337 78,351" fill="#60a5fa" />
+          <linearGradient id="street-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e293b" />
+            <stop offset="100%" stop-color="#090d16" />
+          </linearGradient>
 
-              <!-- Nervo Óptico -->
-              <path d="M 462 308 L 595 338 L 585 385 L 448 352 Z" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
-              <line x1="472" y1="327" x2="585" y2="355" stroke="#ef4444" stroke-width="2" />
-              <line x1="468" y1="337" x2="582" y2="366" stroke="#2563eb" stroke-width="1.8" />
+          <linearGradient id="neon-beam" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#ffd166" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0.9" />
+          </linearGradient>
 
-              <!-- Esclera -->
-              <circle cx="315" cy="300" r="168" fill="#ffffff" stroke="#94a3b8" stroke-width="4" />
+          <radialGradient id="climax-glow" cx="50%" cy="45%" r="50%">
+            <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#060816" stop-opacity="0" />
+          </radialGradient>
 
-              <!-- Coroide -->
-              <circle cx="315" cy="300" r="154" fill="#fca5a5" stroke="#dc2626" stroke-width="3" />
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
 
-              <!-- Retina -->
-              <circle cx="315" cy="300" r="142" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" />
-              <circle cx="315" cy="300" r="134" fill="#fff7ed" />
+          <filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-              <!-- Vasos sanguíneos -->
-              <path d="M 442 326 Q 395 310 360 250" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" />
-              <path d="M 442 326 Q 390 345 350 385" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" />
-              <path d="M 385 282 Q 355 280 335 292" fill="none" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round" />
+        <!-- ==================== CAMADA EXTERNA (CÂMERA ZOOM/PAN) ==================== -->
+        <g id="camera-rig">
+          <g id="ambient-bob">
 
-              <!-- Córnea -->
-              <path d="M 178 208 C 122 238, 122 362, 178 392" fill="#dbeafe" stroke="#3b82f6" stroke-width="4" />
+            <!-- Céu & Cidade Vibrante -->
+            <g id="bg-city">
+              <rect x="-120" y="-120" width="780" height="900" fill="url(#sky-grad)" />
 
-              <!-- Corpo Ciliar -->
-              <path d="M 192 205 L 222 184 L 228 228 Z" fill="#ef4444" />
-              <path d="M 192 395 L 222 416 L 228 372 Z" fill="#ef4444" />
+              <!-- Estrelas / Bokeh -->
+              <g id="sky-stars" opacity="0.75">
+                <circle cx="70" cy="110" r="3" fill="#ffd166" />
+                <circle cx="155" cy="70" r="2" fill="#00f5d4" />
+                <circle cx="430" cy="95" r="3.5" fill="#ff4d6d" />
+                <circle cx="485" cy="160" r="2.5" fill="#ffffff" />
+                <circle cx="290" cy="65" r="2.5" fill="#ffd166" />
+                <circle cx="45" cy="210" r="2" fill="#00f5d4" />
+                <circle cx="375" cy="180" r="2" fill="#a855f7" />
+              </g>
 
-              <!-- Zônula do Cristalino -->
-              <line x1="215" y1="224" x2="215" y2="246" stroke="#64748b" stroke-width="1.8" />
-              <line x1="224" y1="224" x2="220" y2="246" stroke="#64748b" stroke-width="1.8" />
-              <line x1="215" y1="376" x2="215" y2="354" stroke="#64748b" stroke-width="1.8" />
-              <line x1="224" y1="376" x2="220" y2="354" stroke="#64748b" stroke-width="1.8" />
+              <!-- Lua estilizada -->
+              <circle cx="430" cy="145" r="42" fill="#ffd166" opacity="0.9" />
+              <circle cx="445" cy="135" r="36" fill="#241e53" />
 
-              <!-- Cristalino -->
-              <ellipse cx="218" cy="300" rx="22" ry="56" fill="#bfdbfe" stroke="#2563eb" stroke-width="3" />
+              <!-- Prédios ao fundo (camada distante) -->
+              <rect x="-30" y="290" width="95" height="390" rx="8" fill="#1b1846" />
+              <rect x="75" y="235" width="110" height="445" rx="8" fill="#221e58" />
+              <rect x="200" y="275" width="95" height="405" rx="8" fill="#1a1642" />
+              <rect x="310" y="220" width="120" height="460" rx="8" fill="#25205e" />
+              <rect x="440" y="280" width="115" height="400" rx="8" fill="#1d194a" />
 
-              <!-- Íris e Pupila -->
-              <rect x="172" y="210" width="16" height="62" rx="8" fill="#1d4ed8" />
-              <rect x="172" y="328" width="16" height="62" rx="8" fill="#1d4ed8" />
-              <rect x="174" y="274" width="12" height="52" rx="4" fill="#0f172a" />
+              <!-- Janelas iluminadas -->
+              <g fill="#ffd166" opacity="0.65">
+                <rect x="92" y="260" width="16" height="22" rx="3" />
+                <rect x="122" y="260" width="16" height="22" rx="3" />
+                <rect x="152" y="260" width="16" height="22" rx="3" />
+                <rect x="92" y="300" width="16" height="22" rx="3" fill="#00f5d4" />
+                <rect x="152" y="300" width="16" height="22" rx="3" />
+                <rect x="330" y="245" width="18" height="24" rx="3" fill="#ff4d6d" />
+                <rect x="362" y="245" width="18" height="24" rx="3" />
+                <rect x="394" y="245" width="18" height="24" rx="3" />
+                <rect x="330" y="285" width="18" height="24" rx="3" />
+                <rect x="394" y="285" width="18" height="24" rx="3" fill="#00f5d4" />
+                <rect x="462" y="308" width="18" height="22" rx="3" />
+                <rect x="492" y="308" width="18" height="22" rx="3" fill="#00f5d4" />
+              </g>
 
-              <!-- Seta invertida -->
-              <line x1="444" y1="265" x2="444" y2="332" stroke="#1d4ed8" stroke-width="3" />
-              <polygon points="444,340 437,327 451,327" fill="#1d4ed8" />
+              <!-- Prédios frontais coloridos (lado esquerdo: Outdoor Neon; lado direito: Padaria/Café) -->
+              <g id="street-billboard">
+                <rect x="-15" y="360" width="145" height="310" rx="10" fill="#1e293b" />
+                <rect x="10" y="385" width="108" height="72" rx="10" fill="#0f172a" stroke="#00f5d4" stroke-width="4" filter="url(#glow)" />
+                <circle cx="42" cy="421" r="16" fill="#ff4d6d" />
+                <polygon points="72,406 102,421 72,436" fill="#ffd166" />
+              </g>
 
-              <!-- Linhas indicadoras -->
-              <line x1="145" y1="252" x2="95" y2="165" stroke="#475569" stroke-width="1.5" />
-              <circle cx="145" cy="252" r="3.5" fill="#1d4ed8" />
+              <g id="street-bakery">
+                <rect x="405" y="395" width="150" height="275" rx="10" fill="#3b1d4a" />
+                <!-- Toldo listrado -->
+                <path d="M 395 445 L 555 445 L 545 480 L 405 480 Z" fill="#ff4d6d" />
+                <rect x="422" y="445" width="22" height="35" fill="#ffd166" />
+                <rect x="468" y="445" width="22" height="35" fill="#ffd166" />
+                <rect x="514" y="445" width="22" height="35" fill="#ffd166" />
+                <!-- Vitrine quente da padaria -->
+                <rect x="420" y="492" width="110" height="90" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" />
+                <!-- Padeiro figurante na janela -->
+                <circle cx="475" cy="528" r="14" fill="#fb923c" />
+                <path d="M 461 516 C 461 498, 489 498, 489 516 Z" fill="#ffffff" />
+                <rect x="458" y="544" width="34" height="36" rx="8" fill="#ffffff" />
+              </g>
 
-              <line x1="176" y1="358" x2="95" y2="410" stroke="#475569" stroke-width="1.5" />
-              <circle cx="176" cy="358" r="3.5" fill="#1d4ed8" />
+              <!-- Poste de luz urbano -->
+              <rect x="155" y="370" width="8" height="300" fill="#334155" />
+              <path d="M 155 375 Q 185 355 202 375" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+              <ellipse cx="198" cy="382" rx="14" ry="7" fill="#ffd166" filter="url(#glow)" />
 
-              <line x1="216" y1="196" x2="205" y2="95" stroke="#475569" stroke-width="1.5" />
-              <circle cx="216" cy="196" r="3.5" fill="#dc2626" />
+              <!-- Calçada e Rua -->
+              <rect x="-120" y="655" width="780" height="420" fill="url(#street-grad)" />
+              <rect x="-120" y="655" width="780" height="16" fill="#334155" />
+              <line x1="-80" y1="775" x2="620" y2="775" stroke="#ffd166" stroke-width="6" stroke-dasharray="36 28" opacity="0.55" />
+            </g>
 
-              <line x1="218" y1="364" x2="210" y2="495" stroke="#475569" stroke-width="1.5" />
-              <circle cx="218" cy="364" r="3.5" fill="#475569" />
+            <!-- Figurantes na rua -->
+            <g id="pedestrian-1" transform="translate(88, 565)">
+              <rect x="-10" y="55" width="9" height="42" rx="4" fill="#0f172a" />
+              <rect x="2" y="55" width="9" height="42" rx="4" fill="#1e293b" />
+              <rect x="-16" y="15" width="32" height="46" rx="12" fill="#06b6d4" />
+              <circle cx="0" cy="-6" r="17" fill="#fca5a5" />
+              <path d="M -17 -10 C -17 -28, 17 -28, 17 -10 Z" fill="#312e81" />
+            </g>
 
-              <line x1="226" y1="262" x2="365" y2="95" stroke="#475569" stroke-width="1.5" />
-              <circle cx="226" cy="262" r="3.5" fill="#2563eb" />
+            <g id="pedestrian-2" transform="translate(465, 575)">
+              <rect x="-9" y="50" width="8" height="38" rx="4" fill="#0f172a" />
+              <rect x="2" y="50" width="8" height="38" rx="4" fill="#1e293b" />
+              <rect x="-14" y="14" width="28" height="42" rx="10" fill="#a855f7" />
+              <circle cx="0" cy="-5" r="15" fill="#fdba74" />
+              <circle cx="10" cy="-16" r="8" fill="#0f172a" />
+            </g>
 
-              <line x1="432" y1="205" x2="505" y2="125" stroke="#475569" stroke-width="1.5" />
-              <circle cx="432" cy="205" r="3.5" fill="#d97706" />
+            <!-- Caixa de som / Carro musical (Audição - Cena 4) -->
+            <g id="street-speaker" transform="translate(55, 555)" opacity="0">
+              <rect x="-36" y="-42" width="72" height="108" rx="12" fill="#0f172a" stroke="#00f5d4" stroke-width="3" />
+              <circle cx="0" cy="-12" r="18" fill="#1e293b" stroke="#ffd166" stroke-width="3" />
+              <circle cx="0" cy="-12" r="7" fill="#ff4d6d" />
+              <circle cx="0" cy="32" r="24" fill="#1e293b" stroke="#00f5d4" stroke-width="3" />
+              <circle cx="0" cy="32" r="10" fill="#00f5d4" />
+            </g>
 
-              <line x1="464" y1="242" x2="520" y2="215" stroke="#475569" stroke-width="1.5" />
-              <circle cx="464" cy="242" r="3.5" fill="#dc2626" />
+            <!-- Cachorrinho fofo (Tato - Cena 10) -->
+            <g id="street-dog" transform="translate(405, 608)" opacity="0">
+              <!-- Rabo abanando -->
+              <path id="dog-tail" d="M 28 18 Q 52 0 46 -14" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" />
+              <!-- Corpo fofo -->
+              <ellipse cx="6" cy="22" rx="30" ry="20" fill="#fbbf24" />
+              <!-- Patinhas -->
+              <rect x="-14" y="34" width="10" height="22" rx="5" fill="#f59e0b" />
+              <rect x="14" y="34" width="10" height="22" rx="5" fill="#f59e0b" />
+              <!-- Cabeça fofa -->
+              <circle cx="-18" cy="2" r="22" fill="#fcd34d" />
+              <!-- Orelha caída -->
+              <ellipse cx="-2" cy="6" rx="8" ry="15" transform="rotate(-15 -2 6)" fill="#d97706" />
+              <ellipse cx="-32" cy="6" rx="7" ry="13" transform="rotate(15 -32 6)" fill="#d97706" />
+              <!-- Olhinhos e focinho -->
+              <circle cx="-24" cy="-2" r="3.5" fill="#0f172a" />
+              <circle cx="-12" cy="-2" r="3.5" fill="#0f172a" />
+              <ellipse cx="-18" cy="6" rx="5" ry="3.5" fill="#0f172a" />
+              <path d="M -21 12 Q -18 16 -15 12" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+            </g>
 
-              <line x1="535" y1="360" x2="515" y2="455" stroke="#475569" stroke-width="1.5" />
-              <circle cx="535" cy="360" r="3.5" fill="#d97706" />
-            </svg>
+            <!-- ==================== PERSONAGEM PRINCIPAL (LÉO) ==================== -->
+            <g id="hero-character">
+              <!-- Aura do Clímax (Cena 12) -->
+              <circle id="climax-aura" cx="270" cy="460" r="215" fill="url(#climax-glow)" opacity="0" />
 
-            <div class="tag-label" style="left: 14px; top: 120px; border-color: #93c5fd;" contenteditable="true">
-              Córnea
-              <span>Entrada da luz</span>
-            </div>
-            <div class="tag-label" style="left: 10px; top: 392px; border-color: #93c5fd;" contenteditable="true">
-              Íris e Pupila
-              <span>Controlam a luz</span>
-            </div>
-            <div class="tag-label" style="left: 145px; top: 48px; border-color: #fca5a5;" contenteditable="true">
-              Corpo Ciliar
-              <span>Movimenta a lente</span>
-            </div>
-            <div class="tag-label" style="left: 335px; top: 48px; border-color: #93c5fd;" contenteditable="true">
-              Cristalino
-              <span>Ajusta o foco</span>
-            </div>
-            <div class="tag-label" style="left: 135px; top: 495px;" contenteditable="true">
-              Zônula do Cristalino
-              <span>Fibras de apoio</span>
-            </div>
-            <div class="tag-label" style="left: 480px; top: 82px; border-color: #fcd34d;" contenteditable="true">
-              Retina
-              <span>Cones e bastonetes</span>
-            </div>
-            <div class="tag-label" style="left: 502px; top: 192px; border-color: #fca5a5;" contenteditable="true">
-              Coroide
-              <span>Nutre o olho</span>
-            </div>
-            <div class="tag-label" style="left: 455px; top: 452px; border-color: #fcd34d;" contenteditable="true">
-              Nervo Óptico
-              <span>Sinais ao cérebro</span>
-            </div>
-          </div>
-        </div>
+              <!-- Sombra no chão -->
+              <ellipse cx="270" cy="692" rx="56" ry="12" fill="#04060e" opacity="0.65" />
+
+              <!-- Pernas & Tênis -->
+              <g id="hero-legs">
+                <rect x="234" y="555" width="26" height="120" rx="12" fill="#1e293b" />
+                <rect x="280" y="555" width="26" height="120" rx="12" fill="#1e293b" />
+                <!-- Tênis -->
+                <path d="M 226 672 Q 247 660 264 672 L 266 688 L 222 688 Z" fill="#00f5d4" />
+                <rect x="222" y="684" width="44" height="7" rx="3" fill="#ffffff" />
+                <path d="M 276 672 Q 293 660 314 672 L 318 688 L 274 688 Z" fill="#00f5d4" />
+                <rect x="274" y="684" width="44" height="7" rx="3" fill="#ffffff" />
+              </g>
+
+              <!-- Corpo (respiração suave) -->
+              <g id="hero-body">
+                <!-- Braço esquerdo -->
+                <g id="hero-arm-l">
+                  <path d="M 222 442 Q 192 495 204 548" fill="none" stroke="#ff5a5f" stroke-width="26" stroke-linecap="round" />
+                  <circle cx="206" cy="554" r="14" fill="#fdba74" />
+                </g>
+
+                <!-- Braço direito (interage com pizza e cachorro) -->
+                <g id="hero-arm-r">
+                  <path d="M 318 442 Q 350 495 344 544" fill="none" stroke="#ff5a5f" stroke-width="26" stroke-linecap="round" />
+                  <circle cx="344" cy="552" r="14" fill="#fdba74" />
+                  <!-- Fatia de pizza (escondida até Cena 8) -->
+                  <g id="prop-pizza" transform="translate(338, 520) rotate(-18)" opacity="0">
+                    <polygon points="0,-46 -26,12 26,12" fill="#ffd166" stroke="#f59e0b" stroke-width="2" />
+                    <rect x="-28" y="8" width="56" height="12" rx="6" fill="#d97706" />
+                    <circle cx="-4" cy="-12" r="6" fill="#ff4d6d" />
+                    <circle cx="8" cy="-2" r="5.5" fill="#ff4d6d" />
+                    <circle cx="-10" cy="2" r="4.5" fill="#ff4d6d" />
+                  </g>
+                </g>
+
+                <!-- Casaco / Tronco -->
+                <rect x="218" y="424" width="104" height="142" rx="36" fill="#ff5a5f" />
+                <path d="M 244 424 L 270 452 L 296 424 Z" fill="#00f5d4" />
+                <line x1="270" y1="452" x2="270" y2="564" stroke="#e11d48" stroke-width="3" />
+              </g>
+
+              <!-- Cabeça Expressiva -->
+              <g id="hero-head">
+                <!-- Pescoço -->
+                <rect x="254" y="405" width="32" height="30" rx="12" fill="#fb923c" />
+
+                <!-- Orelhas (Esquerda é o alvo da Audição em x=218, y=372) -->
+                <circle cx="218" cy="372" r="14" fill="#fb923c" />
+                <path d="M 215 365 Q 209 372 216 379" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="322" cy="372" r="14" fill="#fb923c" />
+
+                <!-- Rosto -->
+                <rect x="220" y="308" width="100" height="112" rx="48" fill="#fdba74" />
+
+                <!-- Cabelo estilizado -->
+                <path d="M 216 346 C 212 292, 255 274, 294 282 C 325 288, 330 320, 322 346 C 306 318, 252 315, 216 346 Z" fill="#0f172a" />
+                <path d="M 248 286 Q 272 274 298 288" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+
+                <!-- Sobrancelhas -->
+                <g id="hero-brows">
+                  <path d="M 237 338 Q 248 332 259 337" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+                  <path d="M 281 337 Q 292 332 303 338" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+                </g>
+
+                <!-- Olho Esquerdo (cx=248, cy=358) & Direito (cx=292, cy=358 -> alvo Visão!) -->
+                <g id="hero-eyes">
+                  <ellipse cx="248" cy="358" rx="11" ry="13" fill="#ffffff" />
+                  <circle id="hero-pupil-l" cx="249" cy="358" r="6.5" fill="#0f172a" />
+                  <circle cx="251" cy="355" r="2.2" fill="#ffffff" />
+
+                  <ellipse cx="292" cy="358" rx="11" ry="13" fill="#ffffff" />
+                  <circle id="hero-pupil-r" cx="292" cy="358" r="6.5" fill="#0f172a" />
+                  <circle cx="294" cy="355" r="2.2" fill="#ffffff" />
+
+                  <!-- Pálpebras para piscar -->
+                  <ellipse id="hero-eyelid-l" cx="248" cy="358" rx="12" ry="0" fill="#fdba74" />
+                  <ellipse id="hero-eyelid-r" cx="292" cy="358" rx="12" ry="0" fill="#fdba74" />
+                </g>
+
+                <!-- Nariz (cx=270, cy=378 -> alvo Olfato!) -->
+                <path d="M 270 364 L 265 379 L 274 380" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Boca (cy=400 -> alvo Paladar!) -->
+                <path id="hero-mouth-smile" d="M 255 396 Q 270 409 285 396" fill="none" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round" />
+                <ellipse id="hero-mouth-open" cx="270" cy="399" rx="13" ry="9" fill="#881337" opacity="0" />
+              </g>
+
+              <!-- Overlay Raio-X Neural do Clímax (Cena 12) -->
+              <g id="prop-xray-overlay" opacity="0">
+                <!-- Silhueta translúcida escura sobre o corpo para destacar o neon -->
+                <rect x="218" y="308" width="104" height="260" rx="48" fill="#060816" opacity="0.68" />
+                <!-- Cérebro brilhante -->
+                <g id="xray-brain" transform="translate(270, 330)" filter="url(#glow-strong)">
+                  <ellipse cx="-10" cy="0" rx="18" ry="15" fill="#ffd166" />
+                  <ellipse cx="10" cy="0" rx="18" ry="15" fill="#00f5d4" />
+                  <path d="M -22 0 Q -12 -10 0 0 Q 12 -10 22 0" fill="none" stroke="#ffffff" stroke-width="2.5" />
+                </g>
+                <!-- 5 caminhos neurais coloridos até o cérebro -->
+                <!-- 1. Olho -> Cérebro (Ciano) -->
+                <path id="xray-path-1" d="M 292 358 Q 290 342 276 334" fill="none" stroke="#00f5d4" stroke-width="3.5" stroke-dasharray="8 6" filter="url(#glow)" />
+                <!-- 2. Orelha -> Cérebro (Verde-Menta) -->
+                <path id="xray-path-2" d="M 218 372 Q 235 352 255 335" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="8 6" filter="url(#glow)" />
+                <!-- 3. Nariz -> Cérebro (Amarelo) -->
+                <path id="xray-path-3" d="M 270 378 L 270 342" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-dasharray="8 6" filter="url(#glow)" />
+                <!-- 4. Boca -> Cérebro (Rosa) -->
+                <path id="xray-path-4" d="M 270 400 Q 282 375 272 342" fill="none" stroke="#ff4d6d" stroke-width="3.5" stroke-dasharray="8 6" filter="url(#glow)" />
+                <!-- 5. Mão -> Braço -> Coluna -> Cérebro (Roxo) -->
+                <path id="xray-path-5" d="M 344 552 Q 340 480 308 442 Q 272 428 270 344" fill="none" stroke="#c084fc" stroke-width="4" stroke-dasharray="10 6" filter="url(#glow)" />
+
+                <!-- Pontos nos 5 órgãos -->
+                <circle cx="292" cy="358" r="6" fill="#00f5d4" filter="url(#glow)" />
+                <circle cx="218" cy="372" r="6" fill="#38bdf8" filter="url(#glow)" />
+                <circle cx="270" cy="378" r="6" fill="#ffd166" filter="url(#glow)" />
+                <circle cx="270" cy="400" r="6" fill="#ff4d6d" filter="url(#glow)" />
+                <circle cx="344" cy="552" r="7" fill="#c084fc" filter="url(#glow)" />
+              </g>
+            </g>
+
+            <!-- ==================== EFEITOS EXTERNOS DOS SENTIDOS ==================== -->
+            <!-- Cena 2: Raios de luz do outdoor até os olhos -->
+            <g id="fx-light-beams" opacity="0">
+              <polygon points="118,415 292,350 292,366 118,430" fill="url(#neon-beam)" opacity="0.7" filter="url(#glow)" />
+              <line x1="118" y1="421" x2="292" y2="358" stroke="#ffffff" stroke-width="4" stroke-dasharray="18 12" />
+            </g>
+
+            <!-- Cena 4: Ondas sonoras da caixa até a orelha -->
+            <g id="fx-sound-waves" opacity="0">
+              <path d="M 105 510 Q 130 535 112 565" fill="none" stroke="#00f5d4" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+              <path d="M 130 480 Q 165 510 142 550" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+              <path d="M 158 445 Q 198 475 172 520" fill="none" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+              <path d="M 185 402 Q 212 420 198 450" fill="none" stroke="#00f5d4" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+            </g>
+
+            <!-- Cena 6: Partículas aromáticas da padaria até o nariz -->
+            <g id="fx-aroma-particles" opacity="0">
+              <path d="M 455 505 Q 395 450 355 415 Q 310 380 274 378" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-dasharray="10 10" filter="url(#glow)" />
+              <circle cx="430" cy="482" r="7" fill="#ffd166" filter="url(#glow)" />
+              <circle cx="388" cy="442" r="6" fill="#ff4d6d" filter="url(#glow)" />
+              <circle cx="348" cy="408" r="7.5" fill="#ffd166" filter="url(#glow)" />
+              <circle cx="310" cy="386" r="5" fill="#00f5d4" filter="url(#glow)" />
+            </g>
+
+            <!-- Cena 8: Faíscas de sabor ao morder pizza -->
+            <g id="fx-taste-sparks" opacity="0" transform="translate(270, 395)">
+              <circle cx="-48" cy="-22" r="7" fill="#ff4d6d" filter="url(#glow)" />
+              <circle cx="52" cy="-26" r="8" fill="#ffd166" filter="url(#glow)" />
+              <circle cx="-55" cy="18" r="6" fill="#00f5d4" filter="url(#glow)" />
+              <circle cx="58" cy="14" r="6.5" fill="#a855f7" filter="url(#glow)" />
+              <polygon points="0,-54 4,-42 16,-42 6,-34 10,-22 0,-30 -10,-22 -6,-34 -16,-42 -4,-42" fill="#ffd166" />
+            </g>
+
+            <!-- Cena 10: Ondinhas de toque na mão acariciando o cachorro -->
+            <g id="fx-touch-ripples" opacity="0" transform="translate(360, 560)">
+              <circle cx="0" cy="0" r="22" fill="none" stroke="#c084fc" stroke-width="4" filter="url(#glow)" />
+              <circle cx="0" cy="0" r="40" fill="none" stroke="#00f5d4" stroke-width="3" filter="url(#glow)" />
+            </g>
+          </g>
+        </g>
+
+        <!-- ==================== CENAS INTERNAS (MERGULHO ANATÔMICO 2D) ==================== -->
+
+        <!-- CENA 3: INTERIOR DO OLHO -> NERVO ÓPTICO -> CÉREBRO -->
+        <g id="macro-eye" opacity="0">
+          <rect width="540" height="960" fill="#050818" />
+          <!-- Círculos espaciais de fundo -->
+          <circle cx="270" cy="520" r="240" fill="#0b1332" />
+          <circle cx="270" cy="520" r="185" fill="#111d4a" />
+
+          <!-- Cérebro no topo -->
+          <g transform="translate(380, 165)">
+            <circle id="eye-brain-glow" cx="0" cy="0" r="78" fill="#00f5d4" opacity="0.18" filter="url(#glow-strong)" />
+            <path d="M -55 15 C -72 -35, -18 -68, 25 -52 C 65 -48, 82 5, 52 38 C 22 60, -38 52, -55 15 Z" fill="#ff4d6d" stroke="#ffd166" stroke-width="4" />
+            <path d="M -32 -18 Q -8 -30 15 -14 M -20 12 Q 8 24 34 4" fill="none" stroke="#fff1f2" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Nervo Óptico ligando o olho ao cérebro -->
+          <path d="M 380 560 Q 430 400 390 218" fill="none" stroke="#1e293b" stroke-width="36" stroke-linecap="round" />
+          <path id="eye-nerve-flow" d="M 380 560 Q 430 400 390 218" fill="none" stroke="#00f5d4" stroke-width="7" stroke-dasharray="16 14" filter="url(#glow)" />
+
+          <!-- Globo Ocular Anatômico 2D -->
+          <circle cx="235" cy="585" r="175" fill="#131c44" stroke="#38bdf8" stroke-width="6" />
+          <!-- Retina Dourada -->
+          <path d="M 295 425 A 162 162 0 0 1 295 745" fill="none" stroke="#ffd166" stroke-width="14" stroke-linecap="round" filter="url(#glow)" />
+          <!-- Córnea + Íris + Cristalino à esquerda -->
+          <path d="M 100 475 C 48 525, 48 645, 100 695" fill="none" stroke="#00f5d4" stroke-width="8" filter="url(#glow)" />
+          <rect x="98" y="492" width="16" height="58" rx="8" fill="#38bdf8" />
+          <rect x="98" y="620" width="16" height="58" rx="8" fill="#38bdf8" />
+          <ellipse cx="145" cy="585" rx="22" ry="58" fill="#7dd3fc" opacity="0.85" stroke="#ffffff" stroke-width="3" />
+
+          <!-- Raios de luz cruzando pelo cristalino até a retina -->
+          <line x1="-20" y1="530" x2="145" y2="555" stroke="#ffd166" stroke-width="4" />
+          <line x1="145" y1="555" x2="386" y2="635" stroke="#ffd166" stroke-width="4" filter="url(#glow)" />
+          <line x1="-20" y1="640" x2="145" y2="615" stroke="#00f5d4" stroke-width="4" />
+          <line x1="145" y1="615" x2="386" y2="535" stroke="#00f5d4" stroke-width="4" filter="url(#glow)" />
+
+          <!-- Pulsos elétricos viajando pelo nervo -->
+          <circle id="eye-pulse-1" cx="380" cy="560" r="10" fill="#ffffff" filter="url(#glow-strong)" />
+          <circle id="eye-pulse-2" cx="380" cy="560" r="8" fill="#ffd166" filter="url(#glow-strong)" />
+        </g>
+
+        <!-- CENA 5: INTERIOR DO OUVIDO -> TÍMPANO -> OSSÍCULOS -> CÓCLEA -> CÉREBRO -->
+        <g id="macro-ear" opacity="0">
+          <rect width="540" height="960" fill="#04101a" />
+          <circle cx="270" cy="540" r="235" fill="#071b2c" />
+
+          <!-- Cérebro no topo -->
+          <g transform="translate(385, 165)">
+            <circle id="ear-brain-glow" cx="0" cy="0" r="78" fill="#38bdf8" opacity="0.2" filter="url(#glow-strong)" />
+            <path d="M -55 15 C -72 -35, -18 -68, 25 -52 C 65 -48, 82 5, 52 38 C 22 60, -38 52, -55 15 Z" fill="#00f5d4" stroke="#ffffff" stroke-width="4" />
+            <path d="M -32 -18 Q -8 -30 15 -14 M -20 12 Q 8 24 34 4" fill="none" stroke="#04101a" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Canal Auditivo -->
+          <path d="M -10 500 L 185 510 L 185 620 L -10 610 Z" fill="#162d47" stroke="#38bdf8" stroke-width="4" />
+          <!-- Ondas dentro do canal -->
+          <path d="M 40 535 Q 58 562 40 590" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" />
+          <path d="M 85 525 Q 108 562 85 600" fill="none" stroke="#00f5d4" stroke-width="5" stroke-linecap="round" />
+          <path d="M 130 520 Q 155 562 130 605" fill="none" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Tímpano (vibra rapidamente) -->
+          <ellipse id="ear-drum" cx="188" cy="565" rx="14" ry="56" fill="#ff4d6d" stroke="#ffd166" stroke-width="4" filter="url(#glow)" />
+
+          <!-- Ossículos (Martelo, Bigorna, Estribo) -->
+          <rect id="ossicle-1" x="196" y="510" width="22" height="64" rx="10" fill="#ffd166" />
+          <rect id="ossicle-2" x="224" y="495" width="42" height="26" rx="10" fill="#f8fafc" />
+          <rect id="ossicle-3" x="272" y="505" width="44" height="22" rx="8" fill="#00f5d4" />
+
+          <!-- Cóclea espiral em neon -->
+          <g transform="translate(385, 545)">
+            <circle id="cochlea-glow" cx="0" cy="0" r="88" fill="#0d3b4c" stroke="#00f5d4" stroke-width="6" filter="url(#glow)" />
+            <path d="M 0 0 m -62 0 a 62 62 0 1 0 120 -16 a 44 44 0 1 0 -86 8 a 28 28 0 1 0 54 -4 a 12 12 0 1 0 -22 4" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round" />
+          </g>
+
+          <!-- Nervo Auditivo até o Cérebro -->
+          <path id="ear-nerve-flow" d="M 390 455 Q 415 340 390 218" fill="none" stroke="#ffd166" stroke-width="7" stroke-dasharray="16 14" filter="url(#glow)" />
+          <circle id="ear-pulse-1" cx="390" cy="455" r="10" fill="#ffffff" filter="url(#glow-strong)" />
+          <circle id="ear-pulse-2" cx="390" cy="455" r="8" fill="#00f5d4" filter="url(#glow-strong)" />
+        </g>
+
+        <!-- CENA 7: INTERIOR DO NARIZ -> RECEPTORES -> BULBO OLFATÓRIO -> MEMÓRIA -->
+        <g id="macro-nose" opacity="0">
+          <rect width="540" height="960" fill="#130720" />
+          <circle cx="270" cy="520" r="245" fill="#1e0b36" />
+
+          <!-- Cérebro + Coração/Memória no topo -->
+          <g transform="translate(365, 175)">
+            <circle id="nose-brain-glow" cx="0" cy="0" r="82" fill="#ffd166" opacity="0.22" filter="url(#glow-strong)" />
+            <path d="M -58 18 C -75 -35, -18 -70, 28 -52 C 68 -48, 86 8, 52 40 C 22 62, -40 54, -58 18 Z" fill="#a855f7" stroke="#ffd166" stroke-width="4" />
+            <!-- Ícone de memória / estrela brilhando no centro límbico -->
+            <polygon points="0,-24 6,-6 24,-6 10,5 15,22 0,12 -15,22 -10,5 -24,-6 -6,-6" fill="#ffd166" filter="url(#glow)" />
+          </g>
+
+          <!-- Cavidade Nasal Estilizada -->
+          <path d="M 40 760 C 60 540, 145 430, 280 410 C 415 395, 480 510, 440 690 C 405 780, 180 780, 40 760 Z" fill="#2d124c" stroke="#ff4d6d" stroke-width="5" />
+
+          <!-- Bulbo Olfatório no topo da cavidade -->
+          <ellipse id="olfactory-bulb" cx="265" cy="365" rx="95" ry="28" fill="#ffd166" stroke="#ffffff" stroke-width="3" filter="url(#glow)" />
+          <!-- Cílios receptores pendurados -->
+          <g id="nose-cilia" stroke="#00f5d4" stroke-width="4" stroke-linecap="round">
+            <line x1="205" y1="395" x2="198" y2="442" />
+            <line x1="235" y1="395" x2="232" y2="448" />
+            <line x1="265" y1="395" x2="265" y2="450" />
+            <line x1="295" y1="395" x2="298" y2="448" />
+            <line x1="325" y1="395" x2="332" y2="442" />
+          </g>
+
+          <!-- Moléculas aromáticas subindo -->
+          <g id="nose-mols">
+            <circle cx="150" cy="680" r="14" fill="#ffd166" filter="url(#glow)" />
+            <circle cx="235" cy="610" r="12" fill="#00f5d4" filter="url(#glow)" />
+            <circle cx="315" cy="650" r="15" fill="#ff4d6d" filter="url(#glow)" />
+            <circle cx="265" cy="520" r="13" fill="#ffd166" filter="url(#glow)" />
+            <circle cx="205" cy="495" r="11" fill="#00f5d4" filter="url(#glow)" />
+          </g>
+
+          <!-- Nervo até a Memória -->
+          <path id="nose-nerve-flow" d="M 320 350 Q 355 290 365 228" fill="none" stroke="#ffd166" stroke-width="7" stroke-dasharray="14 12" filter="url(#glow)" />
+          <circle id="nose-pulse-1" cx="320" cy="350" r="10" fill="#ffffff" filter="url(#glow-strong)" />
+          <circle id="nose-pulse-2" cx="320" cy="350" r="8" fill="#ff4d6d" filter="url(#glow-strong)" />
+        </g>
+
+        <!-- CENA 9: INTERIOR DA BOCA -> PAPILAS GUSTATIVAS -> CÉREBRO -->
+        <g id="macro-tongue" opacity="0">
+          <rect width="540" height="960" fill="#1b0614" />
+          <circle cx="270" cy="560" r="245" fill="#2e0a22" />
+
+          <!-- Cérebro no topo -->
+          <g transform="translate(270, 160)">
+            <circle id="tongue-brain-glow" cx="0" cy="0" r="82" fill="#ff4d6d" opacity="0.22" filter="url(#glow-strong)" />
+            <path d="M -58 18 C -75 -35, -18 -70, 28 -52 C 68 -48, 86 8, 52 40 C 22 62, -40 54, -58 18 Z" fill="#ff4d6d" stroke="#ffd166" stroke-width="4" />
+            <path d="M -32 -18 Q -8 -30 15 -14 M -20 12 Q 8 24 34 4" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Paisagem da Língua + Botão Gustativo Central -->
+          <path d="M -20 610 Q 130 565 210 595 L 210 790 L -20 790 Z" fill="#be123c" />
+          <path d="M 560 610 Q 410 565 330 595 L 330 790 L 560 790 Z" fill="#be123c" />
+          <rect x="-20" y="750" width="580" height="220" fill="#881337" />
+
+          <!-- Botão Gustativo ampliado no centro -->
+          <ellipse cx="270" cy="645" rx="108" ry="125" fill="#4c0519" stroke="#fb7185" stroke-width="6" />
+          <!-- Células receptoras em gomos -->
+          <ellipse cx="230" cy="645" rx="20" ry="88" fill="#ff4d6d" stroke="#ffd166" stroke-width="2.5" />
+          <ellipse cx="270" cy="645" rx="22" ry="95" fill="#fb7185" stroke="#ffffff" stroke-width="3" />
+          <ellipse cx="310" cy="645" rx="20" ry="88" fill="#ff4d6d" stroke="#ffd166" stroke-width="2.5" />
+
+          <!-- Orbes de Sabor caindo no poro gustativo -->
+          <g id="taste-orbs">
+            <circle cx="220" cy="435" r="18" fill="#ffd166" filter="url(#glow)" />
+            <circle cx="270" cy="395" r="20" fill="#00f5d4" filter="url(#glow)" />
+            <circle cx="322" cy="440" r="17" fill="#a855f7" filter="url(#glow)" />
+          </g>
+
+          <!-- Explosão química no poro -->
+          <g id="taste-burst" transform="translate(270, 520)" opacity="0">
+            <circle cx="0" cy="0" r="45" fill="#ffd166" opacity="0.45" filter="url(#glow-strong)" />
+            <polygon points="0,-55 10,-15 50,-15 18,8 30,48 0,24 -30,48 -18,8 -50,-15 -10,-15" fill="#ffffff" />
+          </g>
+
+          <!-- Nervo Gustativo até o cérebro -->
+          <path id="tongue-nerve-flow" d="M 270 535 L 270 220" fill="none" stroke="#ff4d6d" stroke-width="7" stroke-dasharray="16 12" filter="url(#glow)" />
+          <circle id="tongue-pulse-1" cx="270" cy="535" r="11" fill="#ffffff" filter="url(#glow-strong)" />
+          <circle id="tongue-pulse-2" cx="270" cy="535" r="9" fill="#ffd166" filter="url(#glow-strong)" />
+        </g>
+
+        <!-- CENA 11: INTERIOR DA PELE -> TERMINAÇÕES -> MEDULA -> CÉREBRO -->
+        <g id="macro-skin" opacity="0">
+          <rect width="540" height="960" fill="#09051d" />
+          <circle cx="270" cy="540" r="245" fill="#130b38" />
+
+          <!-- Cérebro no topo -->
+          <g transform="translate(270, 160)">
+            <circle id="skin-brain-glow" cx="0" cy="0" r="82" fill="#c084fc" opacity="0.24" filter="url(#glow-strong)" />
+            <path d="M -58 18 C -75 -35, -18 -70, 28 -52 C 68 -48, 86 8, 52 40 C 22 62, -40 54, -58 18 Z" fill="#a855f7" stroke="#00f5d4" stroke-width="4" />
+            <path d="M -32 -18 Q -8 -30 15 -14 M -20 12 Q 8 24 34 4" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Medula espinhal / Via neural até o cérebro -->
+          <path id="skin-nerve-flow" d="M 270 585 L 270 220" fill="none" stroke="#c084fc" stroke-width="8" stroke-dasharray="18 12" filter="url(#glow)" />
+          <!-- Vértebras estilizadas na coluna -->
+          <g fill="#312e81" stroke="#7c3aed" stroke-width="2" opacity="0.7">
+            <rect x="242" y="290" width="56" height="18" rx="6" />
+            <rect x="242" y="340" width="56" height="18" rx="6" />
+            <rect x="242" y="390" width="56" height="18" rx="6" />
+            <rect x="242" y="440" width="56" height="18" rx="6" />
+          </g>
+
+          <!-- Camadas da Pele na base -->
+          <rect x="0" y="650" width="540" height="180" fill="#4c1d95" />
+          <rect x="0" y="750" width="540" height="220" fill="#2e1065" />
+          <!-- Epiderme superior que afunda no toque -->
+          <path id="skin-indent" d="M 0 580 Q 150 580 270 598 Q 390 580 540 580 L 540 655 L 0 655 Z" fill="#fb923c" stroke="#ffd166" stroke-width="5" />
+
+          <!-- Receptores sob a epiderme -->
+          <g id="skin-receptors">
+            <!-- Corpúsculo de Pressão (centro) -->
+            <ellipse cx="270" cy="695" rx="34" ry="42" fill="#c084fc" stroke="#ffffff" stroke-width="3" filter="url(#glow)" />
+            <ellipse cx="270" cy="695" rx="18" ry="24" fill="#00f5d4" />
+            <!-- Terminações livres (esquerda e direita) -->
+            <path d="M 155 710 L 155 620 L 135 595 M 155 620 L 175 595" fill="none" stroke="#00f5d4" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+            <path d="M 385 710 L 385 620 L 365 595 M 385 620 L 405 595" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+          </g>
+
+          <!-- Raio ultra-rápido subindo pela medula -->
+          <circle id="skin-pulse-1" cx="270" cy="650" r="12" fill="#ffffff" filter="url(#glow-strong)" />
+          <circle id="skin-pulse-2" cx="270" cy="650" r="10" fill="#00f5d4" filter="url(#glow-strong)" />
+        </g>
+
+      </svg>
+
+      <!-- Legendas Virais Dinâmicas -->
+      <div class="caption-wrap">
+        <div id="caption-kicker">1. A VISÃO</div>
+        <div id="caption-main">COMO SEU CÉREBRO ENTENDE O MUNDO?</div>
+        <div id="caption-sub">Luz entra pelos olhos em milissegundos</div>
       </div>
-    </section>
 
-    <!-- ==================== SLIDE 2: AUDIÇÃO ==================== -->
-    <section class="slide-wrapper">
-      <div class="slide-controls">
-        <button class="btn-mini" onclick="downloadSVG('svg-audicao', 'ilustracao-audicao-ouvido.svg')">⬇️ Baixar só este desenho (SVG)</button>
+      <!-- Botão Inicial Limpo -->
+      <div id="start-overlay">
+        <h1>Os 5 Sentidos</h1>
+        <p>Motion Graphics 9:16 com zoom anatômico em 12 cenas (53 segundos). Ideal para gravar a tela no TikTok, Reels e Shorts.</p>
+        <button class="big-start-btn" onclick="startOrRestart()">▶ INICIAR VÍDEO</button>
+        <div class="hint-text">Dica: aperte F11 no navegador se quiser tela cheia antes de gravar</div>
       </div>
-      <div class="slide-frame">
-        <div class="slide slide-audicao">
-          <div class="audicao-top">
-            <div class="audicao-text">
-              <h1 class="slide-title" style="color: #0f766e;" contenteditable="true">Audição</h1>
-              <div class="accent-bar" style="background: #0d9488;"></div>
-              <p class="lead-text" contenteditable="true">
-                Ondas sonoras fazem o tímpano vibrar, passam pelos ossículos até a cóclea e viram sinais enviados ao cérebro. O ouvido interno também garante o equilíbrio.
-              </p>
-            </div>
-
-            <div class="diagram-box" style="width: 650px; height: 390px;">
-              <svg id="svg-audicao" viewBox="0 0 650 390" width="650" height="390" xmlns="http://www.w3.org/2000/svg">
-                <rect x="10" y="15" width="630" height="360" rx="24" fill="#f0fdfa" />
-
-                <!-- Ondas sonoras -->
-                <path d="M 48 165 Q 64 195 48 225" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round" />
-                <path d="M 66 150 Q 88 195 66 240" fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round" />
-                <path d="M 85 135 Q 112 195 85 255" fill="none" stroke="#5eead4" stroke-width="3.5" stroke-linecap="round" />
-
-                <!-- Orelha Externa -->
-                <path d="M 155 112 C 110 105, 98 185, 118 245 C 128 278, 158 292, 174 268 C 180 258, 165 235, 165 215" fill="#fed7aa" stroke="#ea580c" stroke-width="3" />
-                <path d="M 150 140 C 130 148, 128 195, 145 225" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round" />
-
-                <!-- Ouvido Médio -->
-                <path d="M 290 140 C 335 120, 395 140, 405 205 C 405 245, 365 270, 330 272 L 295 335 L 270 325 L 302 252 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-
-                <!-- Canal Auditivo -->
-                <path d="M 158 174 L 292 178 L 292 224 L 160 220 Z" fill="#fdba74" stroke="#ea580c" stroke-width="2.5" />
-
-                <!-- Tímpano -->
-                <ellipse cx="294" cy="201" rx="9" ry="26" transform="rotate(-12 294 201)" fill="#99f6e4" stroke="#0f766e" stroke-width="3" />
-
-                <!-- Ossículos -->
-                <path d="M 296 196 L 322 162 L 334 170 L 315 202 Z" fill="#ffffff" stroke="#475569" stroke-width="2.5" />
-                <path d="M 326 164 L 358 166 L 354 195 L 336 184 Z" fill="#f1f5f9" stroke="#475569" stroke-width="2.5" />
-                <path d="M 355 186 L 392 184 L 392 204 L 355 200 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
-                <line x1="392" y1="178" x2="392" y2="210" stroke="#0f766e" stroke-width="4" />
-
-                <!-- Labirinto -->
-                <circle cx="432" cy="128" r="24" fill="none" stroke="#0d9488" stroke-width="9" />
-                <circle cx="432" cy="128" r="24" fill="none" stroke="#99f6e4" stroke-width="3" />
-                <path d="M 408 148 C 385 118, 415 86, 438 112" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
-                <path d="M 444 146 C 472 135, 482 168, 452 178" fill="none" stroke="#0d9488" stroke-width="8" stroke-linecap="round" />
-
-                <!-- Cóclea -->
-                <circle cx="458" cy="215" r="42" fill="#ccfbf1" stroke="#0d9488" stroke-width="3.5" />
-                <path d="M 458 215 m -30 0 a 30 30 0 1 0 58 -8 a 22 22 0 1 0 -42 4 a 14 14 0 1 0 26 -2 a 6 6 0 1 0 -10 2" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
-
-                <!-- Nervo Auditivo -->
-                <path d="M 494 185 L 598 158 L 605 186 L 498 216 Z" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
-
-                <!-- Linhas das etiquetas -->
-                <line x1="65" y1="145" x2="65" y2="75" stroke="#475569" stroke-width="1.5" />
-                <line x1="120" y1="252" x2="85" y2="318" stroke="#475569" stroke-width="1.5" />
-                <line x1="225" y1="184" x2="215" y2="85" stroke="#475569" stroke-width="1.5" />
-                <line x1="292" y1="224" x2="265" y2="318" stroke="#475569" stroke-width="1.5" />
-                <line x1="342" y1="162" x2="345" y2="62" stroke="#475569" stroke-width="1.5" />
-                <line x1="448" y1="106" x2="505" y2="55" stroke="#475569" stroke-width="1.5" />
-                <line x1="472" y1="252" x2="495" y2="318" stroke="#475569" stroke-width="1.5" />
-                <line x1="565" y1="172" x2="575" y2="232" stroke="#475569" stroke-width="1.5" />
-              </svg>
-
-              <div class="tag-label" style="left: 16px; top: 32px; border-color: #5eead4;" contenteditable="true">Ondas Sonoras</div>
-              <div class="tag-label" style="left: 22px; top: 312px; border-color: #fdba74;" contenteditable="true">Orelha Externa</div>
-              <div class="tag-label" style="left: 158px; top: 44px; border-color: #fdba74;" contenteditable="true">Canal Auditivo</div>
-              <div class="tag-label" style="left: 215px; top: 312px; border-color: #5eead4;" contenteditable="true">Tímpano</div>
-              <div class="tag-label" style="left: 278px; top: 14px;" contenteditable="true">
-                Ossículos
-                <span>Martelo, bigorna e estribo</span>
-              </div>
-              <div class="tag-label" style="left: 468px; top: 20px; border-color: #5eead4;" contenteditable="true">
-                Labirinto
-                <span>Equilíbrio</span>
-              </div>
-              <div class="tag-label" style="left: 455px; top: 312px; border-color: #5eead4;" contenteditable="true">Cóclea</div>
-              <div class="tag-label" style="left: 505px; top: 228px; border-color: #fcd34d;" contenteditable="true">Nervo Auditivo</div>
-            </div>
-          </div>
-
-          <div class="audicao-steps">
-            <div class="step-item" contenteditable="true">
-              <div class="step-num">Etapa 01</div>
-              <h3>Orelha Externa</h3>
-              <p>Capta o som e direciona pelo canal até o tímpano.</p>
-            </div>
-            <div class="step-arrow">→</div>
-            <div class="step-item" contenteditable="true">
-              <div class="step-num">Etapa 02</div>
-              <h3>Orelha Média</h3>
-              <p>Amplifica as vibrações por meio dos ossículos.</p>
-            </div>
-            <div class="step-arrow">→</div>
-            <div class="step-item" contenteditable="true">
-              <div class="step-num">Etapa 03</div>
-              <h3>Cóclea e Labirinto</h3>
-              <p>Geram impulsos ao cérebro e mantêm o equilíbrio.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 3: OLFATO ==================== -->
-    <section class="slide-wrapper">
-      <div class="slide-controls">
-        <button class="btn-mini" onclick="downloadSVG('svg-olfato', 'ilustracao-olfato-nariz.svg')">⬇️ Baixar só este desenho (SVG)</button>
-      </div>
-      <div class="slide-frame">
-        <div class="slide slide-olfato">
-          <div class="olfato-left">
-            <h1 class="slide-title" style="color: #b45309;" contenteditable="true">Olfato</h1>
-            <div class="accent-bar" style="background: #d97706;"></div>
-            <p class="lead-text" contenteditable="true">
-              Ao inspirar, moléculas no ar atingem o epitélio olfatório no topo do nariz, ativando o bulbo olfatório — ligado direto às áreas da memória e emoção.
-            </p>
-            <div class="olfato-pills">
-              <div class="olfato-pill" contenteditable="true">
-                <strong>Narinas e Fossas Nasais</strong>
-                <span>Filtram, aquecem e umidificam o ar.</span>
-              </div>
-              <div class="olfato-pill" contenteditable="true">
-                <strong>Epitélio Olfatório</strong>
-                <span>Concentra neurônios receptores de odor.</span>
-              </div>
-              <div class="olfato-pill" contenteditable="true">
-                <strong>Bulbo Olfatório</strong>
-                <span>Envia a identificação dos cheiros ao cérebro.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="diagram-box" style="width: 610px; height: 590px;">
-            <svg id="svg-olfato" viewBox="0 0 610 590" width="610" height="590" xmlns="http://www.w3.org/2000/svg">
-              <rect x="20" y="20" width="570" height="550" rx="28" fill="#fefce8" />
-
-              <!-- Cérebro -->
-              <path d="M 270 125 C 285 65, 420 55, 505 100 C 565 130, 575 235, 520 275 C 460 315, 360 285, 345 215 Z" fill="#fde68a" stroke="#d97706" stroke-width="3" />
-              <path d="M 355 115 Q 395 140 430 115 M 445 140 Q 485 165 515 140 M 390 185 Q 435 205 470 185" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
-
-              <!-- Perfil rosto e nariz -->
-              <path d="M 275 85 C 250 115, 228 190, 210 250 L 145 365 C 132 390, 145 415, 178 418 L 210 420 L 212 455 L 188 475 L 208 505 L 340 505 L 340 420" fill="#fed7aa" stroke="#ea580c" stroke-width="3" />
-
-              <!-- Cavidade Nasal -->
-              <path d="M 186 414 C 184 375, 220 250, 275 205 C 330 185, 405 225, 415 315 C 420 385, 390 425, 325 425 L 220 422 Z" fill="#fecaca" stroke="#dc2626" stroke-width="2.5" />
-
-              <!-- Conchas nasais -->
-              <path d="M 265 255 Q 325 250 365 280" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
-              <path d="M 245 305 Q 315 300 370 330" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
-              <path d="M 235 358 Q 310 355 375 375" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
-
-              <!-- Placa cribriforme -->
-              <line x1="245" y1="192" x2="345" y2="175" stroke="#ffffff" stroke-width="8" />
-              <line x1="245" y1="192" x2="345" y2="175" stroke="#92400e" stroke-width="3" stroke-dasharray="6 6" />
-
-              <!-- Epitélio Olfatório -->
-              <path d="M 255 205 Q 295 186 340 192" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" />
-
-              <!-- Bulbo Olfatório -->
-              <ellipse cx="295" cy="160" rx="46" ry="16" transform="rotate(-10 295 160)" fill="#f59e0b" stroke="#92400e" stroke-width="2.5" />
-              <path d="M 340 154 Q 385 150 420 165" fill="none" stroke="#b45309" stroke-width="6" stroke-linecap="round" />
-
-              <!-- Fibras olfatórias -->
-              <line x1="268" y1="204" x2="270" y2="170" stroke="#92400e" stroke-width="2" />
-              <line x1="288" y1="198" x2="288" y2="168" stroke="#92400e" stroke-width="2" />
-              <line x1="308" y1="194" x2="306" y2="166" stroke="#92400e" stroke-width="2" />
-              <line x1="326" y1="192" x2="322" y2="164" stroke="#92400e" stroke-width="2" />
-
-              <!-- Fluxo de ar + moléculas -->
-              <path d="M 95 450 Q 170 430 212 370 Q 245 305 278 228" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 5" />
-              <polygon points="282,216 269,227 283,234" fill="#0284c7" />
-
-              <circle cx="88" cy="442" r="6" fill="#f59e0b" />
-              <circle cx="112" cy="465" r="5" fill="#d97706" />
-              <circle cx="136" cy="430" r="5.5" fill="#fbbf24" />
-              <circle cx="178" cy="402" r="4.5" fill="#f59e0b" />
-              <circle cx="228" cy="312" r="4.5" fill="#f59e0b" />
-              <circle cx="264" cy="245" r="4" fill="#d97706" />
-
-              <!-- Linhas indicadoras -->
-              <line x1="455" y1="115" x2="455" y2="52" stroke="#475569" stroke-width="1.5" />
-              <line x1="265" y1="150" x2="175" y2="85" stroke="#475569" stroke-width="1.5" />
-              <line x1="255" y1="206" x2="145" y2="185" stroke="#475569" stroke-width="1.5" />
-              <line x1="245" y1="312" x2="125" y2="295" stroke="#475569" stroke-width="1.5" />
-              <line x1="125" y1="455" x2="115" y2="508" stroke="#475569" stroke-width="1.5" />
-            </svg>
-
-            <div class="tag-label" style="left: 340px; top: 34px; border-color: #fcd34d;" contenteditable="true">
-              Cérebro
-              <span>Memória e emoções</span>
-            </div>
-            <div class="tag-label" style="left: 42px; top: 62px; border-color: #fcd34d;" contenteditable="true">Bulbo Olfatório</div>
-            <div class="tag-label" style="left: 34px; top: 162px; border-color: #fcd34d;" contenteditable="true">Epitélio Olfatório</div>
-            <div class="tag-label" style="left: 34px; top: 272px; border-color: #fca5a5;" contenteditable="true">Fossas Nasais</div>
-            <div class="tag-label" style="left: 36px; top: 500px; border-color: #93c5fd;" contenteditable="true">
-              Moléculas no ar
-              <span>Entram pela narina</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 4: PALADAR ==================== -->
-    <section class="slide-wrapper">
-      <div class="slide-controls">
-        <button class="btn-mini" onclick="downloadSVG('svg-paladar', 'ilustracao-paladar-lingua.svg')">⬇️ Baixar só este desenho (SVG)</button>
-      </div>
-      <div class="slide-frame">
-        <div class="slide slide-paladar">
-          <div class="diagram-box" style="width: 560px; height: 610px;">
-            <svg id="svg-paladar" viewBox="0 0 560 610" width="560" height="610" xmlns="http://www.w3.org/2000/svg">
-              <rect x="10" y="15" width="540" height="580" rx="28" fill="#fff1f2" />
-
-              <!-- Língua -->
-              <path d="M 155 110 C 195 75, 365 75, 405 110 C 435 135, 425 235, 380 285 C 325 345, 235 345, 180 285 C 135 235, 125 135, 155 110 Z" fill="#fb7185" stroke="#be123c" stroke-width="3.5" />
-              <line x1="280" y1="138" x2="280" y2="305" stroke="#e11d48" stroke-width="3" stroke-linecap="round" />
-
-              <!-- Papilas -->
-              <circle cx="220" cy="118" r="7" fill="#fda4af" stroke="#be123c" stroke-width="2" />
-              <circle cx="248" cy="132" r="7" fill="#fda4af" stroke="#be123c" stroke-width="2" />
-              <circle cx="280" cy="140" r="8" fill="#fda4af" stroke="#be123c" stroke-width="2" />
-              <circle cx="312" cy="132" r="7" fill="#fda4af" stroke="#be123c" stroke-width="2" />
-              <circle cx="340" cy="118" r="7" fill="#fda4af" stroke="#be123c" stroke-width="2" />
-
-              <circle cx="205" cy="195" r="5" fill="#ffe4e6" />
-              <circle cx="235" cy="235" r="5.5" fill="#ffe4e6" />
-              <circle cx="195" cy="252" r="4.5" fill="#ffe4e6" />
-              <circle cx="335" cy="205" r="5" fill="#ffe4e6" />
-              <circle cx="355" cy="248" r="5.5" fill="#ffe4e6" />
-              <circle cx="310" cy="265" r="5" fill="#ffe4e6" />
-              <circle cx="255" cy="292" r="5" fill="#ffe4e6" />
-
-              <!-- Gotículas de saliva -->
-              <path d="M 332 165 Q 340 182 332 188 Q 324 182 332 165 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" />
-              <path d="M 225 162 Q 231 174 225 178 Q 219 174 225 162 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5" />
-
-              <!-- Zoom -->
-              <circle cx="255" cy="245" r="14" fill="none" stroke="#881337" stroke-width="2.5" stroke-dasharray="4 3" />
-              <line x1="255" y1="259" x2="275" y2="328" stroke="#881337" stroke-width="2" stroke-dasharray="4 3" />
-
-              <!-- Botão Gustativo ampliado -->
-              <circle cx="320" cy="435" r="118" fill="#ffffff" stroke="#e11d48" stroke-width="4" />
-              <path d="M 218 408 Q 260 365 304 378 L 304 495 L 222 495 Z" fill="#fecdd3" />
-              <path d="M 422 408 Q 380 365 336 378 L 336 495 L 418 495 Z" fill="#fecdd3" />
-
-              <ellipse cx="294" cy="435" rx="14" ry="48" fill="#fb7185" stroke="#9f1239" stroke-width="2" />
-              <ellipse cx="320" cy="435" rx="14" ry="52" fill="#f43f5e" stroke="#9f1239" stroke-width="2" />
-              <ellipse cx="346" cy="435" rx="14" ry="48" fill="#fb7185" stroke="#9f1239" stroke-width="2" />
-
-              <line x1="312" y1="382" x2="316" y2="365" stroke="#881337" stroke-width="2" />
-              <line x1="320" y1="382" x2="320" y2="362" stroke="#881337" stroke-width="2" />
-              <line x1="328" y1="382" x2="324" y2="365" stroke="#881337" stroke-width="2" />
-
-              <circle cx="312" cy="352" r="4" fill="#2563eb" />
-              <circle cx="329" cy="348" r="4.5" fill="#d97706" />
-              <circle cx="320" cy="338" r="3.5" fill="#16a34a" />
-
-              <path d="M 294 484 Q 305 512 320 532" fill="none" stroke="#d97706" stroke-width="3" />
-              <path d="M 320 487 L 320 535" fill="none" stroke="#d97706" stroke-width="3.5" />
-              <path d="M 346 484 Q 335 512 320 532" fill="none" stroke="#d97706" stroke-width="3" />
-
-              <!-- Linhas das etiquetas -->
-              <line x1="195" y1="195" x2="115" y2="115" stroke="#475569" stroke-width="1.5" />
-              <line x1="335" y1="175" x2="430" y2="105" stroke="#475569" stroke-width="1.5" />
-              <line x1="265" y1="418" x2="155" y2="395" stroke="#475569" stroke-width="1.5" />
-              <line x1="320" y1="532" x2="165" y2="545" stroke="#475569" stroke-width="1.5" />
-            </svg>
-
-            <div class="tag-label" style="left: 24px; top: 75px; border-color: #fda4af;" contenteditable="true">
-              Papilas Gustativas
-              <span>Espalhadas pela língua</span>
-            </div>
-            <div class="tag-label" style="left: 382px; top: 68px; border-color: #93c5fd;" contenteditable="true">
-              Saliva
-              <span>Dissolve os sabores</span>
-            </div>
-            <div class="tag-label" style="left: 22px; top: 372px; border-color: #fda4af;" contenteditable="true">
-              Botão Gustativo
-              <span>Células receptoras</span>
-            </div>
-            <div class="tag-label" style="left: 24px; top: 525px; border-color: #fcd34d;" contenteditable="true">
-              Sinais Nervosos
-              <span>Vão até o cérebro</span>
-            </div>
-          </div>
-
-          <div class="paladar-right">
-            <h1 class="slide-title" style="color: #be123c;" contenteditable="true">Paladar</h1>
-            <div class="accent-bar" style="background: #e11d48;"></div>
-            <p class="lead-text" contenteditable="true">
-              A saliva dissolve os alimentos para que as papilas gustativas identifiquem os sabores e enviem sinais ao cérebro.
-            </p>
-
-            <div class="paladar-list">
-              <div class="paladar-row" contenteditable="true">
-                <div class="paladar-dot"></div>
-                <div>
-                  <strong>Saliva e Papilas</strong>
-                  <p>Dissolvem as moléculas e ativam os botões gustativos na língua.</p>
-                </div>
-              </div>
-              <div class="paladar-row" contenteditable="true">
-                <div class="paladar-dot"></div>
-                <div>
-                  <strong>Parceria com o Olfato</strong>
-                  <p>Trabalham juntos para criar a percepção completa do gosto.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="sabores-wrap">
-              <div class="sabores-title" contenteditable="true">5 Sabores Básicos</div>
-              <div class="sabores-tags">
-                <span class="sabor-tag" style="background: #fce7f3; color: #9d174d;" contenteditable="true">Doce</span>
-                <span class="sabor-tag" style="background: #e0f2fe; color: #075985;" contenteditable="true">Salgado</span>
-                <span class="sabor-tag" style="background: #fef9c3; color: #854d0e;" contenteditable="true">Azedo</span>
-                <span class="sabor-tag" style="background: #dcfce7; color: #166534;" contenteditable="true">Amargo</span>
-                <span class="sabor-tag" style="background: #ffedd5; color: #9a3412;" contenteditable="true">Umami</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 5: TATO ==================== -->
-    <section class="slide-wrapper">
-      <div class="slide-controls">
-        <button class="btn-mini" onclick="downloadSVG('svg-tato', 'ilustracao-tato-pele.svg')">⬇️ Baixar só este desenho (SVG)</button>
-      </div>
-      <div class="slide-frame">
-        <div class="slide slide-tato">
-          <div class="tato-left">
-            <h1 class="slide-title" style="color: #6d28d9;" contenteditable="true">Tato</h1>
-            <div class="accent-bar" style="background: #7c3aed;"></div>
-            <p class="lead-text" contenteditable="true">
-              Receptores na pele captam toque, temperatura e dor, enviando alertas pela medula ao cérebro. Dedos e lábios são bem mais sensíveis.
-            </p>
-
-            <div class="tato-bars">
-              <div class="tato-bar-item" contenteditable="true">
-                <strong>Pressão e Textura</strong>
-                <span>Identificam formas, aspereza e contato.</span>
-              </div>
-              <div class="tato-bar-item" contenteditable="true">
-                <strong>Termorreceptores</strong>
-                <span>Detectam variações de calor e frio.</span>
-              </div>
-              <div class="tato-bar-item" contenteditable="true">
-                <strong>Nociceptores</strong>
-                <span>Sinalizam dor para proteger o corpo de lesões.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="diagram-box" style="width: 600px; height: 600px;">
-            <svg id="svg-tato" viewBox="0 0 600 600" width="600" height="600" xmlns="http://www.w3.org/2000/svg">
-              <rect x="15" y="20" width="570" height="560" rx="28" fill="#f5f3ff" />
-
-              <!-- Pelo -->
-              <path d="M 285 335 C 282 230, 295 140, 325 75" fill="none" stroke="#4c1d95" stroke-width="6" stroke-linecap="round" />
-
-              <!-- Hipoderme -->
-              <rect x="110" y="395" width="320" height="105" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5" />
-              <circle cx="140" cy="432" r="15" fill="#fde047" />
-              <circle cx="176" cy="442" r="17" fill="#fde047" />
-              <circle cx="216" cy="435" r="14" fill="#fde047" />
-              <circle cx="255" cy="446" r="16" fill="#fde047" />
-              <circle cx="345" cy="436" r="15" fill="#fde047" />
-              <circle cx="385" cy="445" r="16" fill="#fde047" />
-              <circle cx="155" cy="472" r="14" fill="#fde047" />
-              <circle cx="368" cy="476" r="13" fill="#fde047" />
-
-              <!-- Derme -->
-              <rect x="110" y="185" width="320" height="215" fill="#fecdd3" stroke="#e11d48" stroke-width="2.5" />
-
-              <!-- Epiderme -->
-              <path d="M 110 135 Q 150 128 190 135 Q 230 142 270 135 Q 310 128 350 135 Q 390 142 430 135 L 430 185 Q 390 198 350 185 Q 310 172 270 185 Q 230 198 190 185 Q 150 172 110 185 Z" fill="#fdba74" stroke="#c2410c" stroke-width="2.5" />
-
-              <!-- Folículo -->
-              <ellipse cx="285" cy="342" rx="15" ry="26" fill="#be185d" />
-
-              <!-- Glândula sudorípara -->
-              <path d="M 380 140 L 380 280 C 365 305, 405 325, 375 345 C 350 355, 395 375, 375 360" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
-
-              <!-- Tronco nervoso -->
-              <path d="M 135 485 L 415 485" stroke="#6d28d9" stroke-width="7" stroke-linecap="round" />
-
-              <!-- Terminações livres -->
-              <path d="M 175 485 L 175 235 L 158 172" fill="none" stroke="#7c3aed" stroke-width="3" />
-              <path d="M 175 235 L 192 172" fill="none" stroke="#7c3aed" stroke-width="3" />
-              <path d="M 158 172 L 150 158 M 158 172 L 166 158" fill="none" stroke="#7c3aed" stroke-width="2.5" />
-              <path d="M 192 172 L 185 158 M 192 172 L 200 158" fill="none" stroke="#7c3aed" stroke-width="2.5" />
-
-              <!-- Toque leve (Meissner) -->
-              <path d="M 225 485 L 225 225" fill="none" stroke="#6d28d9" stroke-width="3" />
-              <ellipse cx="225" cy="212" rx="13" ry="20" fill="#a78bfa" stroke="#5b21b6" stroke-width="2.5" />
-
-              <!-- Pressão profunda (Pacini) -->
-              <path d="M 318 485 L 318 370" fill="none" stroke="#6d28d9" stroke-width="3" />
-              <ellipse cx="318" cy="348" rx="22" ry="28" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2.5" />
-              <ellipse cx="318" cy="348" rx="14" ry="18" fill="none" stroke="#6d28d9" stroke-width="2" />
-              <ellipse cx="318" cy="348" rx="6" ry="9" fill="#5b21b6" />
-
-              <!-- Linhas indicadoras -->
-              <line x1="425" y1="158" x2="465" y2="125" stroke="#475569" stroke-width="1.5" />
-              <line x1="425" y1="285" x2="465" y2="275" stroke="#475569" stroke-width="1.5" />
-              <line x1="425" y1="445" x2="465" y2="445" stroke="#475569" stroke-width="1.5" />
-
-              <line x1="175" y1="162" x2="120" y2="85" stroke="#475569" stroke-width="1.5" />
-              <line x1="225" y1="215" x2="105" y2="255" stroke="#475569" stroke-width="1.5" />
-              <line x1="318" y1="365" x2="115" y2="395" stroke="#475569" stroke-width="1.5" />
-              <line x1="335" y1="485" x2="365" y2="532" stroke="#475569" stroke-width="1.5" />
-            </svg>
-
-            <div class="tag-label" style="left: 455px; top: 96px; border-color: #fdba74;" contenteditable="true">Epiderme</div>
-            <div class="tag-label" style="left: 455px; top: 252px; border-color: #fda4af;" contenteditable="true">Derme</div>
-            <div class="tag-label" style="left: 455px; top: 424px; border-color: #fde047;" contenteditable="true">Hipoderme</div>
-
-            <div class="tag-label" style="left: 24px; top: 44px; border-color: #c4b5fd;" contenteditable="true">
-              Terminações Livres
-              <span>Dor, calor e frio</span>
-            </div>
-            <div class="tag-label" style="left: 20px; top: 235px; border-color: #c4b5fd;" contenteditable="true">
-              Toque Leve
-              <span>Textura e forma</span>
-            </div>
-            <div class="tag-label" style="left: 20px; top: 375px; border-color: #c4b5fd;" contenteditable="true">
-              Pressão
-              <span>Receptor profundo</span>
-            </div>
-            <div class="tag-label" style="left: 295px; top: 525px; border-color: #c4b5fd;" contenteditable="true">
-              Medula → Cérebro
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
+    </div>
+  </div>
 
   <script>
-    function fitSlides() {
-      const available = Math.min(window.innerWidth - 36, 1280);
-      const scale = available / 1280;
-      document.querySelectorAll('.slide-frame').forEach(frame => {
-        const slide = frame.querySelector('.slide');
-        frame.style.width = (1280 * scale) + 'px';
-        frame.style.height = (720 * scale) + 'px';
-        slide.style.transform = `scale(${scale})`;
+    // ==================== 1. ESCALA RESPONSIVA DO PALCO 9:16 ====================
+    let autoScale = true;
+    function fitStage() {
+      const stage = document.getElementById('stage');
+      const outer = document.getElementById('stage-outer');
+      if (!autoScale) {
+        stage.style.transform = 'scale(1)';
+        outer.style.width = '540px';
+        outer.style.height = '960px';
+        return;
+      }
+      const maxH = window.innerHeight - 105;
+      const maxW = window.innerWidth - 32;
+      const scale = Math.min(maxH / 960, maxW / 540, 1);
+      stage.style.transform = `scale(${scale})`;
+      outer.style.width = `${540 * scale}px`;
+      outer.style.height = `${960 * scale}px`;
+    }
+
+    function toggleScaleMode() {
+      autoScale = !autoScale;
+      document.getElementById('btn-scale').textContent = autoScale ? '📐 Escala: Auto' : '📐 Escala: 100% (540×960)';
+      fitStage();
+    }
+
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    // ==================== 2. SINTETIZADOR DE ÁUDIO (WEB AUDIO API) ====================
+    let audioCtx = null;
+    let soundEnabled = true;
+    let isSeeking = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊 Som: ON' : '🔇 Som: OFF';
+    }
+
+    function playWhoosh(startFreq = 250, endFreq = 900, duration = 0.4) {
+      if (!soundEnabled || isSeeking || !audioCtx) return;
+      try {
+        const bufferSize = audioCtx.sampleRate * duration;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.14, audioCtx.currentTime + duration * 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function playZap(freq = 680) {
+      if (!soundEnabled || isSeeking || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.9, audioCtx.currentTime + 0.14);
+
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.17);
+      } catch (e) {}
+    }
+
+    function playPop(freq = 520) {
+      if (!soundEnabled || isSeeking || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.11);
+      } catch (e) {}
+    }
+
+    function playClimaxChord() {
+      if (!soundEnabled || isSeeking || !audioCtx) return;
+      [261.63, 329.63, 392.00, 523.25].forEach((f, idx) => {
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime + idx * 0.06);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.4);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.06);
+          osc.stop(audioCtx.currentTime + 1.45);
+        } catch (e) {}
       });
     }
 
-    function exportPDF() {
-      window.print();
+    // ==================== 3. MICRO-ANIMAÇÕES CONTÍNUAS ====================
+    function startIdleAnimations() {
+      // Flutuação sutil de câmera (nunca fica estática)
+      gsap.to('#ambient-bob', {
+        x: 3.5,
+        y: -4,
+        rotation: 0.35,
+        duration: 2.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        svgOrigin: '270 480'
+      });
+
+      // Respiração do personagem principal
+      gsap.to('#hero-body', {
+        y: -3,
+        scaleY: 1.015,
+        transformOrigin: '270px 560px',
+        duration: 1.4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      // Piscar contínuo dos olhos
+      const blinkTL = gsap.timeline({ repeat: -1, repeatDelay: 2.6 });
+      blinkTL
+        .to(['#hero-eyelid-l', '#hero-eyelid-r'], { attr: { ry: 13.5 }, duration: 0.08, ease: 'power1.in' })
+        .to(['#hero-eyelid-l', '#hero-eyelid-r'], { attr: { ry: 0 }, duration: 0.1, ease: 'power1.out' });
+
+      // Figurantes caminhando suavemente na calçada
+      gsap.to('#pedestrian-1', {
+        x: 115,
+        y: 562,
+        duration: 2.4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+      gsap.to('#pedestrian-2', {
+        x: 440,
+        y: 572,
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      // Estrelas piscando no céu
+      gsap.to('#sky-stars circle', {
+        opacity: 0.35,
+        scale: 1.4,
+        stagger: { each: 0.3, repeat: -1, yoyo: true },
+        duration: 0.9,
+        transformOrigin: 'center'
+      });
+
+      // Rabo do cachorrinho abanando rápido
+      gsap.to('#dog-tail', {
+        rotation: 24,
+        svgOrigin: '28 18',
+        duration: 0.16,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      // Fluxo contínuo de energia nos nervos internos
+      gsap.to(['#eye-nerve-flow', '#ear-nerve-flow', '#nose-nerve-flow', '#tongue-nerve-flow', '#skin-nerve-flow'], {
+        strokeDashoffset: -120,
+        duration: 1.2,
+        repeat: -1,
+        ease: 'none'
+      });
+
+      // Fluxo de raios-X no clímax
+      gsap.to(['#xray-path-1', '#xray-path-2', '#xray-path-3', '#xray-path-4', '#xray-path-5'], {
+        strokeDashoffset: -100,
+        duration: 0.7,
+        repeat: -1,
+        ease: 'none'
+      });
     }
 
-    function downloadSVG(svgId, filename) {
-      const svgEl = document.getElementById(svgId);
-      const clone = svgEl.cloneNode(true);
-      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      const serializer = new XMLSerializer();
-      const source = '<?xml version="1.0" standalone="no"?>\r\n' + serializer.serializeToString(clone);
-      const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
+    // ==================== 4. HELPER DE ZOOM DE CÂMERA & LEGENDAS ====================
+    function zoomToPoint(px, py, scale) {
+      return {
+        x: 270 - px * scale,
+        y: 480 - py * scale,
+        scale: scale,
+        transformOrigin: '0px 0px'
+      };
     }
 
-    window.addEventListener('resize', fitSlides);
-    window.addEventListener('DOMContentLoaded', fitSlides);
+    function setCaption(tl, time, kicker, main, sub, kickerColor = '#ffd166') {
+      tl.call(() => {
+        const kEl = document.getElementById('caption-kicker');
+        const mEl = document.getElementById('caption-main');
+        const sEl = document.getElementById('caption-sub');
+
+        kEl.textContent = kicker;
+        kEl.style.background = kickerColor;
+        kEl.style.display = kicker ? 'inline-block' : 'none';
+
+        mEl.innerHTML = main;
+        sEl.textContent = sub || '';
+        sEl.style.display = sub ? 'block' : 'none';
+
+        playPop(kicker ? 560 : 460);
+      }, null, time);
+
+      tl.fromTo('#caption-kicker', { y: 18, scale: 0.75, opacity: 0 }, { y: 0, scale: 1, opacity: kicker ? 1 : 0, duration: 0.28, ease: 'back.out(2)' }, time);
+      tl.fromTo('#caption-main', { y: 22, scale: 0.88, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.32, ease: 'back.out(1.7)' }, time + 0.04);
+      tl.fromTo('#caption-sub', { y: 14, opacity: 0 }, { y: 0, opacity: sub ? 1 : 0, duration: 0.28, ease: 'power2.out' }, time + 0.1);
+    }
+
+    // ==================== 5. LINHA DO TEMPO MESTRE (53 SEGUNDOS / 12 CENAS) ====================
+    let masterTL = null;
+
+    function buildMasterTimeline() {
+      if (masterTL) masterTL.kill();
+
+      // Reset inicial limpo de todas as camadas
+      gsap.set('#camera-rig', { x: 0, y: 0, scale: 1, transformOrigin: '0px 0px' });
+      gsap.set('#hero-character', { x: 0, y: 0, scale: 1 });
+      gsap.set('#hero-head', { rotation: 0, y: 0, svgOrigin: '270 400' });
+      gsap.set('#hero-arm-r', { rotation: 0, svgOrigin: '318 442' });
+      gsap.set(['#hero-pupil-l', '#hero-pupil-r'], { x: 0, y: 0 });
+      gsap.set('#hero-brows', { y: 0 });
+      gsap.set('#hero-mouth-smile', { opacity: 1 });
+      gsap.set('#hero-mouth-open', { opacity: 0 });
+
+      gsap.set(['#street-speaker', '#street-dog', '#prop-pizza', '#prop-xray-overlay', '#climax-aura'], { opacity: 0 });
+      gsap.set(['#fx-light-beams', '#fx-sound-waves', '#fx-aroma-particles', '#fx-taste-sparks', '#fx-touch-ripples'], { opacity: 0 });
+      gsap.set(['#macro-eye', '#macro-ear', '#macro-nose', '#macro-tongue', '#macro-skin'], { opacity: 0, scale: 1, svgOrigin: '270 480' });
+
+      masterTL = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          const p = masterTL.progress();
+          document.getElementById('progress-fill').style.width = `${p * 100}%`;
+          document.getElementById('scrubber').value = Math.round(p * 1000);
+          document.getElementById('time-readout').textContent = `${masterTL.time().toFixed(1)}s / 53.0s`;
+        },
+        onComplete: () => {
+          document.getElementById('btn-pause').textContent = '▶ Reassistir';
+        }
+      });
+
+      // ------------------------------------------------------------------
+      // CENA 1 (0s a 4s): INTRODUÇÃO — CIDADE MOVIMENTADA
+      // ------------------------------------------------------------------
+      setCaption(masterTL, 0.05, 'O CORPO HUMANO', 'COMO SEU CÉREBRO<br>ENTENDE O MUNDO?', 'Milhões de estímulos por segundo', '#ffd166');
+      masterTL.fromTo('#camera-rig', zoomToPoint(270, 440, 0.92), zoomToPoint(270, 440, 1.06), 0);
+      // Personagem olha curioso para os lados
+      masterTL.to(['#hero-pupil-l', '#hero-pupil-r'], { x: -3, duration: 0.4 }, 0.8);
+      masterTL.to(['#hero-pupil-l', '#hero-pupil-r'], { x: 3, duration: 0.5 }, 1.8);
+      masterTL.to(['#hero-pupil-l', '#hero-pupil-r'], { x: 0, duration: 0.4 }, 2.9);
+
+      // ------------------------------------------------------------------
+      // CENA 2 (4s a 8s): VISÃO (EXTERNO)
+      // ------------------------------------------------------------------
+      setCaption(masterTL, 4.0, '1. A VISÃO', 'LUZ ENTRA PELOS OLHOS', 'Fótons viajam direto até sua pupila', '#00f5d4');
+      masterTL.call(() => playWhoosh(300, 750, 0.3), null, 4.0);
+      masterTL.to('#camera-rig', { ...zoomToPoint(235, 385, 1.45), duration: 0.7, ease: 'power3.out' }, 4.0);
+      masterTL.to(['#hero-pupil-l', '#hero-pupil-r'], { x: -2, duration: 0.3 }, 4.2);
+      masterTL.to('#hero-brows', { y: -5, duration: 0.3 }, 4.3);
+      // Raio de luz colorido sai do outdoor neon até o olho
+      masterTL.fromTo('#fx-light-beams', { opacity: 0, scaleX: 0.2, svgOrigin: '118 421' }, { opacity: 1, scaleX: 1, duration: 0.55, ease: 'power2.out' }, 4.5);
+      masterTL.to('#fx-light-beams line', { strokeDashoffset: -90, duration: 2.5, ease: 'none' }, 4.6);
+
+      // ------------------------------------------------------------------
+      // CENA 3 (8s a 13s): VISÃO — MERGULHO NO OLHO (ZOOM EXTREMO)
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(220, 1400, 0.65), null, 7.8);
+      masterTL.to('#fx-light-beams', { opacity: 0, duration: 0.25 }, 7.9);
+      // Zoom extremo entrando pela pupila direita (x=292, y=358)
+      masterTL.to('#camera-rig', { ...zoomToPoint(292, 358, 15), duration: 0.9, ease: 'expo.in' }, 8.0);
+      masterTL.fromTo('#macro-eye', { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'expo.out' }, 8.55);
+
+      setCaption(masterTL, 8.9, 'DENTRO DO OLHO', 'RETINA → PULSO ELÉTRICO', 'Cones e bastonetes disparam ao cérebro', '#00f5d4');
+      // Pulsos viajando pela curva do nervo óptico (380,560) -> (412,390) -> (390,218) -> (380,165)
+      masterTL.call(() => playZap(720), null, 9.6);
+      masterTL.fromTo('#eye-pulse-1',
+        { attr: { cx: 380, cy: 560 }, opacity: 1 },
+        { keyframes: [{ attr: { cx: 408, cy: 400 } }, { attr: { cx: 392, cy: 230 } }, { attr: { cx: 380, cy: 165 } }], duration: 1.4, repeat: 1, ease: 'power1.inOut' },
+        9.4
+      );
+      masterTL.fromTo('#eye-pulse-2',
+        { attr: { cx: 380, cy: 560 }, opacity: 1 },
+        { keyframes: [{ attr: { cx: 408, cy: 400 } }, { attr: { cx: 392, cy: 230 } }, { attr: { cx: 380, cy: 165 } }], duration: 1.4, repeat: 1, ease: 'power1.inOut' },
+        10.0
+      );
+      masterTL.to('#eye-brain-glow', { opacity: 0.75, scale: 1.25, svgOrigin: '0 0', duration: 0.35, yoyo: true, repeat: 3 }, 10.4);
+
+      // ------------------------------------------------------------------
+      // CENA 4 (13s a 17s): AUDIÇÃO (EXTERNO)
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(1200, 260, 0.5), null, 12.8);
+      masterTL.to('#macro-eye', { opacity: 0, scale: 0.7, duration: 0.4, ease: 'power2.in' }, 12.9);
+      masterTL.to('#camera-rig', { ...zoomToPoint(220, 460, 1.15), duration: 0.75, ease: 'expo.out' }, 13.0);
+
+      // Aparece caixa de som pulsando na rua + ondas sonoras até a orelha
+      masterTL.to('#street-speaker', { opacity: 1, duration: 0.3 }, 13.1);
+      masterTL.to('#street-speaker', { scale: 1.09, svgOrigin: '55 555', duration: 0.18, yoyo: true, repeat: 12 }, 13.3);
+      masterTL.to('#fx-sound-waves', { opacity: 1, duration: 0.25 }, 13.4);
+      masterTL.to('#fx-sound-waves path', { scale: 1.12, stagger: { each: 0.1, yoyo: true, repeat: 10 }, duration: 0.22, svgOrigin: '140 500' }, 13.4);
+      masterTL.to('#hero-head', { rotation: -7, duration: 0.35 }, 13.6);
+      setCaption(masterTL, 13.2, '2. A AUDIÇÃO', 'ONDAS VIBRAM NO AR', 'O som viaja até sua orelha', '#38bdf8');
+
+      // ------------------------------------------------------------------
+      // CENA 5 (17s a 22s): AUDIÇÃO — MERGULHO NO OUVIDO
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(240, 1500, 0.6), null, 16.8);
+      masterTL.to(['#fx-sound-waves', '#street-speaker'], { opacity: 0, duration: 0.25 }, 16.9);
+      // Zoom extremo na orelha esquerda (x=218, y=372)
+      masterTL.to('#camera-rig', { ...zoomToPoint(218, 372, 15), duration: 0.85, ease: 'expo.in' }, 17.0);
+      masterTL.fromTo('#macro-ear', { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'expo.out' }, 17.55);
+
+      setCaption(masterTL, 17.8, 'DENTRO DO OUVIDO', 'TÍMPANO → CÓCLEA → ⚡', 'Ossículos amplificam o som pro cérebro', '#38bdf8');
+      // Tímpano vibrando e ossículos batendo
+      masterTL.to('#ear-drum', { scaleX: 1.5, svgOrigin: '188 565', duration: 0.08, repeat: 28, yoyo: true }, 18.0);
+      masterTL.to('#ossicle-1', { rotation: 8, svgOrigin: '196 540', duration: 0.1, repeat: 22, yoyo: true }, 18.1);
+      masterTL.to('#ossicle-2', { y: -5, duration: 0.1, repeat: 22, yoyo: true }, 18.15);
+      masterTL.to('#ossicle-3', { x: 6, duration: 0.1, repeat: 22, yoyo: true }, 18.2);
+      masterTL.to('#cochlea-glow', { stroke: '#ffd166', duration: 0.25, yoyo: true, repeat: 6 }, 18.4);
+
+      masterTL.call(() => playZap(840), null, 18.8);
+      masterTL.fromTo('#ear-pulse-1',
+        { attr: { cx: 390, cy: 455 }, opacity: 1 },
+        { keyframes: [{ attr: { cx: 405, cy: 340 } }, { attr: { cx: 390, cy: 218 } }, { attr: { cx: 385, cy: 165 } }], duration: 1.2, repeat: 1, ease: 'power1.inOut' },
+        18.7
+      );
+      masterTL.fromTo('#ear-pulse-2',
+        { attr: { cx: 390, cy: 455 }, opacity: 1 },
+        { keyframes: [{ attr: { cx: 405, cy: 340 } }, { attr: { cx: 390, cy: 218 } }, { attr: { cx: 385, cy: 165 } }], duration: 1.2, repeat: 1, ease: 'power1.inOut' },
+        19.3
+      );
+      masterTL.to('#ear-brain-glow', { opacity: 0.75, scale: 1.25, svgOrigin: '0 0', duration: 0.35, yoyo: true, repeat: 3 }, 19.7);
+
+      // ------------------------------------------------------------------
+      // CENA 6 (22s a 26s): OLFATO (EXTERNO)
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(1200, 260, 0.5), null, 21.8);
+      masterTL.to('#macro-ear', { opacity: 0, scale: 0.7, duration: 0.4 }, 21.9);
+      masterTL.to('#hero-head', { rotation: 0, duration: 0.3 }, 22.0);
+      // Enquadra o personagem e a padaria ao lado direito
+      masterTL.to('#camera-rig', { ...zoomToPoint(345, 450, 1.25), duration: 0.75, ease: 'expo.out' }, 22.0);
+
+      setCaption(masterTL, 22.2, '3. O OLFATO', 'CHEIROS NO AR', 'Moléculas invadem o seu nariz', '#ffd166');
+      masterTL.to('#fx-aroma-particles', { opacity: 1, duration: 0.35 }, 22.4);
+      masterTL.to('#fx-aroma-particles circle', {
+        x: -24,
+        y: -18,
+        scale: 1.25,
+        stagger: { each: 0.15, repeat: 5, yoyo: true },
+        duration: 0.45
+      }, 22.5);
+      // Personagem dá uma fungada feliz
+      masterTL.to('#hero-head', { y: -6, duration: 0.45, yoyo: true, repeat: 2 }, 23.2);
+
+      // ------------------------------------------------------------------
+      // CENA 7 (26s a 30s): OLFATO — MERGULHO NO NARIZ
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(240, 1450, 0.55), null, 25.8);
+      masterTL.to('#fx-aroma-particles', { opacity: 0, duration: 0.25 }, 25.9);
+      // Zoom extremo no nariz (x=270, y=378)
+      masterTL.to('#camera-rig', { ...zoomToPoint(270, 378, 16), duration: 0.8, ease: 'expo.in' }, 26.0);
+      masterTL.fromTo('#macro-nose', { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, 26.5);
+
+      setCaption(masterTL, 26.7, 'CAVIDADE NASAL', 'RECEPTORES → MEMÓRIA', 'Dispara direto para áreas de emoção 🧠', '#ffd166');
+      masterTL.fromTo('#nose-mols circle',
+        { y: 40, opacity: 0.5 },
+        { y: -155, opacity: 1, stagger: 0.12, duration: 1.5, ease: 'power2.out' },
+        26.8
+      );
+      masterTL.to('#olfactory-bulb', { fill: '#ff4d6d', duration: 0.25, yoyo: true, repeat: 4 }, 27.6);
+      masterTL.call(() => playZap(780), null, 27.9);
+      masterTL.fromTo(['#nose-pulse-1', '#nose-pulse-2'],
+        { attr: { cx: 320, cy: 350 }, opacity: 1 },
+        { keyframes: [{ attr: { cx: 348, cy: 295 } }, { attr: { cx: 365, cy: 228 } }, { attr: { cx: 365, cy: 175 } }], stagger: 0.25, duration: 0.95, repeat: 1 },
+        27.8
+      );
+      masterTL.to('#nose-brain-glow', { opacity: 0.85, scale: 1.3, svgOrigin: '0 0', duration: 0.3, yoyo: true, repeat: 3 }, 28.4);
+
+      // ------------------------------------------------------------------
+      // CENA 8 (30s a 34s): PALADAR (EXTERNO)
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(1200, 260, 0.5), null, 29.8);
+      masterTL.to('#macro-nose', { opacity: 0, scale: 0.7, duration: 0.4 }, 29.9);
+      masterTL.to('#camera-rig', { ...zoomToPoint(280, 420, 1.55), duration: 0.75, ease: 'expo.out' }, 30.0);
+
+      setCaption(masterTL, 30.2, '4. O PALADAR', 'HORA DE PROVAR!', 'A saliva dissolve cada molécula', '#ff4d6d');
+      // Braço direito sobe trazendo a fatia de pizza até a boca
+      masterTL.to('#prop-pizza', { opacity: 1, duration: 0.25 }, 30.3);
+      masterTL.to('#hero-arm-r', { rotation: -78, svgOrigin: '318 442', duration: 0.65, ease: 'back.out(1.4)' }, 30.5);
+      // Boca abre para morder
+      masterTL.to('#hero-mouth-smile', { opacity: 0, duration: 0.15 }, 31.1);
+      masterTL.to('#hero-mouth-open', { opacity: 1, duration: 0.15 }, 31.1);
+      masterTL.to('#hero-head', { y: 5, duration: 0.18, yoyo: true, repeat: 3 }, 31.4);
+      masterTL.fromTo('#fx-taste-sparks', { opacity: 0, scale: 0.3, svgOrigin: '270 395' }, { opacity: 1, scale: 1.2, duration: 0.45, ease: 'back.out(2)' }, 31.6);
+
+      // ------------------------------------------------------------------
+      // CENA 9 (34s a 38s): PALADAR — MERGULHO NA LÍNGUA
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(240, 1500, 0.55), null, 33.8);
+      masterTL.to('#fx-taste-sparks', { opacity: 0, duration: 0.2 }, 33.9);
+      // Zoom extremo na boca aberta (x=270, y=399)
+      masterTL.to('#camera-rig', { ...zoomToPoint(270, 399, 16), duration: 0.8, ease: 'expo.in' }, 34.0);
+      masterTL.fromTo('#macro-tongue', { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, 34.5);
+
+      setCaption(masterTL, 34.7, 'NA LÍNGUA', 'EXPLOSÃO DE SABORES', 'Papilas enviam sinais elétricos 🍕', '#ff4d6d');
+      masterTL.fromTo('#taste-orbs circle',
+        { y: -35, scale: 1, opacity: 1 },
+        { y: 115, scale: 0.25, opacity: 0, stagger: 0.12, duration: 0.75, ease: 'power2.in' },
+        34.8
+      );
+      masterTL.call(() => playPop(760), null, 35.4);
+      masterTL.fromTo('#taste-burst', { opacity: 0, scale: 0.2, svgOrigin: '270 520' }, { opacity: 1, scale: 1.35, duration: 0.35, yoyo: true, repeat: 2, ease: 'back.out(2)' }, 35.4);
+      masterTL.call(() => playZap(890), null, 35.9);
+      masterTL.fromTo(['#tongue-pulse-1', '#tongue-pulse-2'],
+        { attr: { cy: 535 }, opacity: 1 },
+        { attr: { cy: 165 }, stagger: 0.24, duration: 0.85, repeat: 1, ease: 'power2.inOut' },
+        35.8
+      );
+      masterTL.to('#tongue-brain-glow', { opacity: 0.85, scale: 1.3, svgOrigin: '0 0', duration: 0.3, yoyo: true, repeat: 3 }, 36.4);
+
+      // ------------------------------------------------------------------
+      // CENA 10 (38s a 42s): TATO (EXTERNO)
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(1200, 260, 0.5), null, 37.8);
+      masterTL.to('#macro-tongue', { opacity: 0, scale: 0.7, duration: 0.4 }, 37.9);
+      masterTL.set(['#prop-pizza', '#hero-mouth-open'], { opacity: 0 }, 38.0);
+      masterTL.set('#hero-mouth-smile', { opacity: 1 }, 38.0);
+      masterTL.to('#hero-arm-r', { rotation: -24, svgOrigin: '318 442', duration: 0.55 }, 38.1);
+      masterTL.to('#camera-rig', { ...zoomToPoint(325, 535, 1.45), duration: 0.75, ease: 'expo.out' }, 38.0);
+
+      // Cachorro fofo entra e recebe carinho
+      masterTL.to('#street-dog', { opacity: 1, duration: 0.35 }, 38.1);
+      setCaption(masterTL, 38.2, '5. O TATO', 'SENSORES NA PELE', 'Toque, calor, textura e pressão', '#c084fc');
+      masterTL.to('#hero-arm-r', { rotation: -32, duration: 0.3, yoyo: true, repeat: 6 }, 38.8);
+      masterTL.fromTo('#fx-touch-ripples circle',
+        { scale: 0.4, opacity: 1, svgOrigin: '0 0' },
+        { scale: 1.6, opacity: 0, stagger: 0.18, duration: 0.65, repeat: 3 },
+        39.0
+      );
+      masterTL.to('#fx-touch-ripples', { opacity: 1, duration: 0.2 }, 39.0);
+
+      // ------------------------------------------------------------------
+      // CENA 11 (42s a 47s): TATO — MERGULHO NA PELE
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(240, 1550, 0.6), null, 41.8);
+      masterTL.to(['#fx-touch-ripples', '#street-dog'], { opacity: 0, duration: 0.2 }, 41.9);
+      // Zoom extremo na ponta da mão (x=365, y=552)
+      masterTL.to('#camera-rig', { ...zoomToPoint(365, 552, 16), duration: 0.85, ease: 'expo.in' }, 42.0);
+      masterTL.fromTo('#macro-skin', { opacity: 0, scale: 0.65 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'expo.out' }, 42.55);
+
+      setCaption(masterTL, 42.8, 'SOB A PELE', 'VELOCIDADE MÁXIMA ⚡', 'Nervos sobem pela medula até o cérebro', '#c084fc');
+      // Epiderme afunda levemente com o toque e receptores piscam
+      masterTL.to('#skin-indent', { y: 12, duration: 0.3, yoyo: true, repeat: 2, ease: 'power2.inOut' }, 43.0);
+      masterTL.to('#skin-receptors', { scale: 1.08, svgOrigin: '270 660', duration: 0.2, yoyo: true, repeat: 4 }, 43.2);
+      masterTL.call(() => playZap(960), null, 43.5);
+      masterTL.fromTo(['#skin-pulse-1', '#skin-pulse-2'],
+        { attr: { cy: 650 }, opacity: 1 },
+        { attr: { cy: 165 }, stagger: 0.2, duration: 0.75, repeat: 2, ease: 'power3.inOut' },
+        43.4
+      );
+      masterTL.to('#skin-brain-glow', { opacity: 0.9, scale: 1.35, svgOrigin: '0 0', duration: 0.3, yoyo: true, repeat: 4 }, 44.1);
+
+      // ------------------------------------------------------------------
+      // CENA 12 (47s a 53s): CLÍMAX E ENCERRAMENTO
+      // ------------------------------------------------------------------
+      masterTL.call(() => playWhoosh(1400, 200, 0.7), null, 46.8);
+      masterTL.to('#macro-skin', { opacity: 0, scale: 0.65, duration: 0.45 }, 46.9);
+      masterTL.to('#hero-arm-r', { rotation: 0, svgOrigin: '318 442', duration: 0.5 }, 47.0);
+      masterTL.to('#camera-rig', { ...zoomToPoint(270, 460, 1.05), duration: 0.85, ease: 'expo.out' }, 47.0);
+
+      // Escurece o fundo com aura cósmica e acende o raio-x dos 5 caminhos neurais simultâneos!
+      masterTL.to('#bg-city', { opacity: 0.16, duration: 0.7 }, 47.3);
+      masterTL.to('#climax-aura', { opacity: 1, scale: 1.15, svgOrigin: '270 460', duration: 0.8 }, 47.3);
+      masterTL.to('#prop-xray-overlay', { opacity: 1, duration: 0.6 }, 47.5);
+      masterTL.to('#xray-brain', { scale: 1.2, svgOrigin: '270 330', duration: 0.35, yoyo: true, repeat: 10 }, 47.8);
+
+      masterTL.call(() => playClimaxChord(), null, 47.8);
+      setCaption(masterTL, 47.7, 'TUDO CONECTADO', '5 SENTIDOS.<br>1 SUPERCOMPUTADOR.', 'Seu cérebro processa tudo em tempo real 🧠✨', '#00f5d4');
+
+      // Garante duração exata de 53.0s
+      masterTL.to({}, { duration: 1 }, 52.0);
+    }
+
+    // ==================== 6. CONTROLES DE REPRODUÇÃO ====================
+    function startOrRestart() {
+      initAudio();
+      document.getElementById('start-overlay').style.display = 'none';
+      document.getElementById('btn-pause').textContent = '⏸ Pausar';
+      gsap.set('#bg-city', { opacity: 1 });
+      buildMasterTimeline();
+      masterTL.play(0);
+    }
+
+    function togglePause() {
+      initAudio();
+      if (!masterTL) {
+        startOrRestart();
+        return;
+      }
+      if (masterTL.progress() >= 0.999) {
+        startOrRestart();
+        return;
+      }
+      if (masterTL.paused()) {
+        masterTL.play();
+        document.getElementById('btn-pause').textContent = '⏸ Pausar';
+      } else {
+        masterTL.pause();
+        document.getElementById('btn-pause').textContent = '▶ Continuar';
+      }
+    }
+
+    const scrubber = document.getElementById('scrubber');
+    scrubber.addEventListener('input', (e) => {
+      if (!masterTL) buildMasterTimeline();
+      document.getElementById('start-overlay').style.display = 'none';
+      isSeeking = true;
+      masterTL.pause();
+      masterTL.progress(e.target.value / 1000);
+      document.getElementById('btn-pause').textContent = '▶ Continuar';
+      setTimeout(() => { isSeeking = false; }, 50);
+    });
+
+    // Inicia micro-animações de fundo imediatamente
+    window.addEventListener('DOMContentLoaded', () => {
+      startIdleAnimations();
+      buildMasterTimeline();
+    });
   </script>
 </body>
 </html>
