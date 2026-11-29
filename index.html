@@ -88,6 +88,12 @@
       pointer-events: auto;
     }
 
+    body.cinema-mode .hud-buttons,
+    body.cinema-mode .final-record-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .progress-track {
       width: 100%;
       height: 6px;
@@ -158,6 +164,7 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      transition: opacity 0.3s ease;
     }
 
     .hud-btn {
@@ -196,13 +203,6 @@
       border-color: var(--gold);
     }
 
-    .hud-btn-record.recording {
-      border-color: #ff3d7f;
-      background: rgba(255, 61, 127, 0.28);
-      color: #ff9ec0;
-      animation: pulseDot 1.2s ease-in-out infinite;
-    }
-
     /* Toast discreto de status */
     .status-toast {
       position: absolute;
@@ -230,6 +230,96 @@
     .status-toast.visible {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== MODAL DE EXPORTAÇÃO EM SEGUNDO PLANO ==================== */
+    .export-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 20, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .export-modal.open {
+      display: flex;
+    }
+
+    .export-card {
+      width: min(94vw, 480px);
+      background: #0d1638;
+      border: 2px solid rgba(0, 229, 255, 0.55);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 32px rgba(0, 229, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .export-card h2 {
+      font-size: 1.25rem;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .export-step {
+      font-size: 0.95rem;
+      color: #e6efff;
+      font-weight: 600;
+    }
+
+    .export-bar-outer {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .export-bar-inner {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    .export-percent {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .export-note {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #b8ccf5;
+    }
+
+    .export-cancel-btn {
+      align-self: center;
+      margin-top: 4px;
+      border: 1px solid rgba(255, 61, 127, 0.65);
+      background: rgba(255, 61, 127, 0.18);
+      color: #ff9ec0;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .export-cancel-btn:hover {
+      background: rgba(255, 61, 127, 0.32);
+      transform: translateY(-1px);
     }
 
     /* ==================== CAPA OFICIAL ESCOLAR ==================== */
@@ -261,7 +351,7 @@
       background: rgba(10, 17, 44, 0.88);
       border: 2px solid rgba(255, 214, 0, 0.65);
       border-radius: 20px;
-      padding: clamp(12px, 2vw, 26px) clamp(16px, 2.8vw, 34px);
+      padding: clamp(10px, 1.8vw, 24px) clamp(14px, 2.5vw, 32px);
       text-align: center;
       box-shadow:
         0 0 0 6px rgba(0, 229, 255, 0.12),
@@ -269,7 +359,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(6px, 1vw, 12px);
+      gap: clamp(5px, 0.9vw, 10px);
     }
 
     .cover-card::before {
@@ -289,7 +379,7 @@
       border: 1px solid rgba(255, 214, 0, 0.55);
       padding: 4px 14px;
       border-radius: 999px;
-      font-size: clamp(0.62rem, 1.25vw, 0.92rem);
+      font-size: clamp(0.6rem, 1.18vw, 0.9rem);
       font-weight: 700;
       color: var(--gold);
       letter-spacing: 0.45px;
@@ -297,7 +387,7 @@
     }
 
     .cover-title {
-      font-size: clamp(1.3rem, 4vw, 3.1rem);
+      font-size: clamp(1.25rem, 3.8vw, 3rem);
       font-weight: 900;
       letter-spacing: 1.5px;
       line-height: 1.05;
@@ -309,7 +399,7 @@
     }
 
     .cover-subtitle {
-      font-size: clamp(0.78rem, 1.65vw, 1.22rem);
+      font-size: clamp(0.75rem, 1.55vw, 1.18rem);
       font-weight: 500;
       color: #d6e4ff;
       letter-spacing: 0.4px;
@@ -328,11 +418,11 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(0, 229, 255, 0.28);
       border-radius: 12px;
-      padding: clamp(5px, 0.9vw, 9px) 8px;
+      padding: clamp(5px, 0.8vw, 8px) 8px;
     }
 
     .meta-label {
-      font-size: clamp(0.58rem, 0.95vw, 0.74rem);
+      font-size: clamp(0.56rem, 0.92vw, 0.72rem);
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--cyan);
@@ -341,7 +431,7 @@
     }
 
     .meta-value {
-      font-size: clamp(0.72rem, 1.32vw, 1.02rem);
+      font-size: clamp(0.7rem, 1.26vw, 0.98rem);
       font-weight: 700;
       color: #ffffff;
     }
@@ -355,30 +445,42 @@
       gap: 7px;
       flex-wrap: wrap;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid rgba(0, 229, 255, 0.22);
       border-radius: 12px;
-      padding: clamp(4px, 0.75vw, 7px) 10px;
+      padding: clamp(4px, 0.7vw, 7px) 10px;
     }
 
     .voice-picker-label {
-      font-size: clamp(0.62rem, 1.02vw, 0.78rem);
+      font-size: clamp(0.6rem, 0.98vw, 0.76rem);
       font-weight: 700;
       color: #b7d2ff;
       white-space: nowrap;
     }
 
     .voice-select {
-      flex: 1 1 200px;
-      max-width: 340px;
+      flex: 1 1 180px;
+      max-width: 290px;
       background: #0b1433;
       color: #ffffff;
       border: 1px solid rgba(0, 229, 255, 0.35);
       border-radius: 8px;
       padding: 4px 8px;
-      font-size: clamp(0.62rem, 1.02vw, 0.78rem);
+      font-size: clamp(0.6rem, 0.98vw, 0.76rem);
       font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .pace-select {
+      background: #0b1433;
+      color: #ffd600;
+      border: 1px solid rgba(255, 214, 0, 0.35);
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: clamp(0.6rem, 0.98vw, 0.76rem);
+      font-weight: 700;
       outline: none;
       cursor: pointer;
     }
@@ -390,7 +492,7 @@
       color: var(--gold);
       border-radius: 8px;
       padding: 4px 10px;
-      font-size: clamp(0.62rem, 1vw, 0.76rem);
+      font-size: clamp(0.6rem, 0.96vw, 0.74rem);
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -402,14 +504,29 @@
       transform: translateY(-1px);
     }
 
-    .start-btn {
+    .voice-hint {
+      font-size: clamp(0.56rem, 0.9vw, 0.72rem);
+      color: #9bb8eb;
+      max-width: 680px;
+      line-height: 1.25;
+    }
+
+    .cover-actions {
       position: relative;
       z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-top: 2px;
+    }
+
+    .start-btn {
       border: none;
       border-radius: 999px;
-      padding: clamp(9px, 1.35vw, 14px) clamp(22px, 3vw, 34px);
-      font-size: clamp(0.84rem, 1.6vw, 1.2rem);
+      padding: clamp(8px, 1.25vw, 13px) clamp(20px, 2.8vw, 32px);
+      font-size: clamp(0.82rem, 1.5vw, 1.15rem);
       font-weight: 800;
       letter-spacing: 0.8px;
       color: #061028;
@@ -422,12 +539,25 @@
     }
 
     .start-btn:hover {
-      transform: scale(1.06);
+      transform: scale(1.05);
       box-shadow: 0 0 38px rgba(0, 229, 255, 0.65), 0 10px 26px rgba(0, 0, 0, 0.55);
     }
 
-    .start-btn:active {
-      transform: scale(0.97);
+    .cover-download-btn {
+      border: 1.5px solid rgba(0, 229, 255, 0.6);
+      border-radius: 999px;
+      padding: clamp(8px, 1.2vw, 12px) clamp(16px, 2.2vw, 24px);
+      font-size: clamp(0.76rem, 1.3vw, 0.98rem);
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .cover-download-btn:hover {
+      background: rgba(0, 229, 255, 0.24);
+      transform: scale(1.04);
     }
 
     /* ==================== CENAS E CAMADAS DE CÂMERA ==================== */
@@ -810,18 +940,12 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(0, 229, 255, 0.28);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.3s ease;
     }
 
     .final-record-btn:hover {
       transform: translateY(-1px) scale(1.03);
       box-shadow: 0 6px 22px rgba(255, 214, 0, 0.45);
-    }
-
-    .final-record-btn.recording {
-      background: linear-gradient(90deg, #ff3d7f, #ff9100);
-      border-color: #ffffff;
-      color: #ffffff;
     }
 
     .label-tag {
@@ -893,12 +1017,21 @@
           <div class="voice-picker-bar">
             <label class="voice-picker-label" for="voiceSelect">🎙️ Voz:</label>
             <select id="voiceSelect" class="voice-select" aria-label="Escolher voz de narração em português">
-              <option value="">Carregando vozes de alta qualidade...</option>
+              <option value="">Carregando vozes suaves...</option>
+            </select>
+            <select id="paceSelect" class="pace-select" aria-label="Ritmo da voz">
+              <option value="0.80">Muito Calma</option>
+              <option value="0.87" selected>Calma (Ideal)</option>
+              <option value="0.95">Normal</option>
             </select>
             <button type="button" id="testVoiceBtn" class="voice-test-btn">🔊 Testar Voz</button>
           </div>
+          <div class="voice-hint" id="voiceHint"></div>
 
-          <button type="button" class="start-btn" id="startBtn">▶ INICIAR APRESENTAÇÃO</button>
+          <div class="cover-actions">
+            <button type="button" class="start-btn" id="startBtn">▶ INICIAR APRESENTAÇÃO</button>
+            <button type="button" class="cover-download-btn" id="recordBtnCover">⬇ BAIXAR VÍDEO</button>
+          </div>
         </div>
       </section>
 
@@ -1695,6 +1828,22 @@
     </div>
   </div>
 
+  <!-- MODAL DE DOWNLOAD EM SEGUNDO PLANO (SEM GRAVAR TELA E SEM BOTÕES NO VÍDEO) -->
+  <div class="export-modal" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="export-card">
+      <h2 id="exportTitle">🎬 Gerando seu Vídeo em HD</h2>
+      <div class="export-step" id="exportStepText">Preparando cenas animadas...</div>
+      <div class="export-bar-outer">
+        <div class="export-bar-inner" id="exportBarInner"></div>
+      </div>
+      <div class="export-percent" id="exportPercentText">0%</div>
+      <p class="export-note">
+        O arquivo está sendo montado diretamente em segundo plano (sem gravar sua tela e sem nenhum botão de baixar dentro do vídeo).
+      </p>
+      <button type="button" class="export-cancel-btn" id="exportCancelBtn">✕ Cancelar</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -1705,6 +1854,7 @@
           id: 0,
           label: "Introdução",
           zoomDelayMs: 6800,
+          exportDurationMs: 11200,
           zoomOrigin: [640, 302],
           zoomScale: 3.5,
           keywords: ["cérebro", "cinco sentidos", "corpo humano"],
@@ -1714,6 +1864,7 @@
           id: 1,
           label: "1. Visão",
           zoomDelayMs: 3200,
+          exportDurationMs: 11500,
           zoomOrigin: [460, 295],
           zoomScale: 4.2,
           keywords: ["Visão", "pupila", "lente do olho", "retina", "sinais elétricos", "nervo óptico", "cérebro"],
@@ -1723,6 +1874,7 @@
           id: 2,
           label: "2. Audição",
           zoomDelayMs: 3200,
+          exportDurationMs: 11200,
           zoomOrigin: [435, 310],
           zoomScale: 4.1,
           keywords: ["Audição", "ondas sonoras", "canal auditivo", "tímpano", "três menores ossos", "cérebro"],
@@ -1732,6 +1884,7 @@
           id: 3,
           label: "3. Tato",
           zoomDelayMs: 3200,
+          exportDurationMs: 11000,
           zoomOrigin: [435, 418],
           zoomScale: 3.8,
           keywords: ["Tato", "sensores microscópicos", "quente", "gelado", "terminações nervosas", "faíscas elétricas", "mente"],
@@ -1741,6 +1894,7 @@
           id: 4,
           label: "4. Olfato",
           zoomDelayMs: 3200,
+          exportDurationMs: 10500,
           zoomOrigin: [474, 317],
           zoomScale: 4.2,
           keywords: ["Olfato", "partículas aromáticas", "nariz", "cílios especiais", "cavidade nasal", "cheiros"],
@@ -1750,6 +1904,7 @@
           id: 5,
           label: "5. Paladar",
           zoomDelayMs: 3200,
+          exportDurationMs: 10200,
           zoomOrigin: [461, 346],
           zoomScale: 4.2,
           keywords: ["Paladar", "língua", "papilas gustativas", "doce", "salgado", "azedo", "amargo"],
@@ -1759,6 +1914,7 @@
           id: 6,
           label: "Encerramento",
           zoomDelayMs: null,
+          exportDurationMs: 10800,
           zoomOrigin: [640, 360],
           zoomScale: 1,
           keywords: ["visão", "audição", "tato", "olfato", "paladar", "Luis Felipe", "6º B", "Maria Eugênia"],
@@ -1770,12 +1926,15 @@
       const coverScreen = document.getElementById("coverScreen");
       const startBtn = document.getElementById("startBtn");
       const voiceSelect = document.getElementById("voiceSelect");
+      const paceSelect = document.getElementById("paceSelect");
       const testVoiceBtn = document.getElementById("testVoiceBtn");
+      const voiceHint = document.getElementById("voiceHint");
       const topHud = document.getElementById("topHud");
       const sceneBadgeText = document.getElementById("sceneBadgeText");
       const pauseBtn = document.getElementById("pauseBtn");
       const restartBtn = document.getElementById("restartBtn");
       const recordBtnTop = document.getElementById("recordBtnTop");
+      const recordBtnCover = document.getElementById("recordBtnCover");
       const recordBtnFinal = document.getElementById("recordBtnFinal");
       const statusToast = document.getElementById("statusToast");
       const progressSegments = Array.from(document.querySelectorAll(".progress-segment"));
@@ -1784,6 +1943,12 @@
       const subtitleOverlayDesktop = document.getElementById("subtitleOverlayDesktop");
       const subtitleOverlayMobile = document.getElementById("subtitleOverlayMobile");
       const finishBadge = document.getElementById("finishBadge");
+
+      const exportModal = document.getElementById("exportModal");
+      const exportStepText = document.getElementById("exportStepText");
+      const exportBarInner = document.getElementById("exportBarInner");
+      const exportPercentText = document.getElementById("exportPercentText");
+      const exportCancelBtn = document.getElementById("exportCancelBtn");
 
       let toastTimerId = null;
       function showStatusToast(message, durationMs = 3800) {
@@ -1805,11 +1970,10 @@
         subtitleOverlayMobile.classList.toggle("visible", isPortrait && isPresentationStarted);
       }
 
-      /* ==================== SINTETIZADOR WEB AUDIO API (SFX + STREAM DE VÍDEO) ==================== */
+      /* ==================== SINTETIZADOR WEB AUDIO API (SFX AO VIVO) ==================== */
       const SoundFX = {
         ctx: null,
         master: null,
-        streamDest: null,
         unlock() {
           try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1817,12 +1981,8 @@
             if (!this.ctx) {
               this.ctx = new AudioCtx();
               this.master = this.ctx.createGain();
-              this.master.gain.value = 0.17;
+              this.master.gain.value = 0.14;
               this.master.connect(this.ctx.destination);
-              if (typeof this.ctx.createMediaStreamDestination === "function") {
-                this.streamDest = this.ctx.createMediaStreamDestination();
-                this.master.connect(this.streamDest);
-              }
             }
             if (this.ctx.state === "suspended") {
               this.ctx.resume();
@@ -1833,7 +1993,7 @@
           try {
             if (!this.ctx || !this.master || isPaused) return;
             const now = this.ctx.currentTime;
-            const dur = 0.68;
+            const dur = 0.65;
             const bufferSize = Math.floor(this.ctx.sampleRate * dur);
             const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
             const data = buffer.getChannelData(0);
@@ -1847,12 +2007,12 @@
             filter.type = "bandpass";
             filter.Q.value = 1.6;
             filter.frequency.setValueAtTime(220, now);
-            filter.frequency.exponentialRampToValueAtTime(1150, now + 0.3);
-            filter.frequency.exponentialRampToValueAtTime(280, now + dur);
+            filter.frequency.exponentialRampToValueAtTime(1050, now + 0.3);
+            filter.frequency.exponentialRampToValueAtTime(260, now + dur);
 
             const gain = this.ctx.createGain();
             gain.gain.setValueAtTime(0.01, now);
-            gain.gain.linearRampToValueAtTime(0.85, now + 0.2);
+            gain.gain.linearRampToValueAtTime(0.75, now + 0.2);
             gain.gain.exponentialRampToValueAtTime(0.005, now + dur);
 
             noise.connect(filter);
@@ -1870,10 +2030,10 @@
             const gain = this.ctx.createGain();
             osc.type = "sine";
             osc.frequency.setValueAtTime(freq, now);
-            osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.08);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.08);
 
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.45, now + 0.015);
+            gain.gain.linearRampToValueAtTime(0.35, now + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
 
             osc.connect(gain);
@@ -1893,7 +2053,7 @@
               osc.type = "triangle";
               osc.frequency.setValueAtTime(freq, now + idx * 0.06);
               gain.gain.setValueAtTime(0.001, now + idx * 0.06);
-              gain.gain.linearRampToValueAtTime(0.18, now + idx * 0.06 + 0.35);
+              gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.06 + 0.35);
               gain.gain.exponentialRampToValueAtTime(0.001, now + 3.2);
               osc.connect(gain);
               gain.connect(this.master);
@@ -1904,79 +2064,54 @@
         }
       };
 
-      /* ==================== RANKING DE VOZ DE ALTA QUALIDADE (NUNCA ROBÔ EM NUVEM) ==================== */
+      /* ==================== RANKING DE VOZ CALMA E NATURAL (ANTI-ROBÔ) ==================== */
       let availablePtVoices = [];
       let selectedVoice = null;
       let userManuallySelectedVoice = false;
       window.__activeUtterance = null;
 
-      const MALE_VOICE_KEYWORDS = [
-        "antonio", "antônio", "daniel", "felipe", "humberto", "fabio", "fábio",
-        "donato", "julio", "júlio", "nicolau", "valerio", "valério", "tiago",
-        "thiago", "ricardo", "rodrigo", "duarte", "cristiano", "marcos", "lucas",
-        "rafael", "paulo", "pedro", "gabriel", "male", "homem", "masculin",
-        "pt-br-x-pte", "pt-br-x-ped"
-      ];
-
-      function isMalePortugueseVoice(voice) {
-        const name = ((voice && voice.name) || "").toLowerCase();
-        const uri = ((voice && voice.voiceURI) || "").toLowerCase();
-        return MALE_VOICE_KEYWORDS.some((kw) => name.includes(kw) || uri.includes(kw));
-      }
-
       function scorePortugueseVoice(voice) {
         const name = (voice.name || "").toLowerCase();
         const lang = (voice.lang || "").toLowerCase();
         const isPtBr = /^pt[-_]br/i.test(lang) || name.includes("brasil") || name.includes("brazil");
-        const isNatural = name.includes("natural") || name.includes("neural") || name.includes("online");
+        const isNatural = name.includes("natural") || name.includes("neural") || name.includes("online") || name.includes("wavenet");
         const isGoogle = name.includes("google");
+        const isEnhanced = name.includes("enhanced") || name.includes("premium") || name.includes("luciana") || name.includes("felipe");
         const isCloud = voice.localService === false;
-        const isMale = isMalePortugueseVoice(voice);
 
-        // NUNCA colocar voz robótica local (SAPI5) acima de vozes Neurais / Nuvem!
-        // 1º Lugar Absoluto: Homem Neural/Natural (ex.: Microsoft Antonio Online Natural)
-        if (isMale && isNatural && isPtBr) return name.includes("antonio") ? 3200 : 3000;
-        if (isMale && isNatural) return 2800;
+        // Prioridade máxima para vozes humanas/suaves em nuvem (NUNCA dar prioridade a voz robótica SAPI5 local)
+        if (isNatural && isPtBr) {
+          if (name.includes("francisca") || name.includes("thalita")) return 3400; // Mais calmas
+          if (name.includes("antonio")) return 3300;
+          return 3100;
+        }
+        if (isNatural) return 2800;
 
-        // 2º Lugar: Vozes Naturais/Neurais em nuvem (ex.: Francisca Natural)
-        if (isNatural && isPtBr) return 2500;
+        // Google Português do Brasil (muito suave quando pitch = 1.0 e rate = 0.87)
+        if (isGoogle && isPtBr) return 2600;
+        if (isCloud && isPtBr) return 2200;
+        if (isCloud) return 1800;
 
-        // 3º Lugar: Homem em nuvem (sem som robótico local)
-        if (isMale && isCloud && isPtBr) return 2200;
+        // Vozes aprimoradas no Mac/iOS/Android
+        if (isEnhanced && isPtBr) return 1400;
 
-        // 4º Lugar: Google Português do Brasil (limpa e realista no Chrome/Android)
-        if (isGoogle && isPtBr) return 1900;
-        if (isCloud && isPtBr) return 1700;
-        if (isCloud) return 1400;
-
-        // 5º Lugar (último recurso offline): Vozes locais do aparelho
-        if (isMale && isPtBr) return 600;
-        if (isPtBr) return 400;
+        // Último recurso: vozes locais do sistema (preferir Maria antes de Daniel porque Daniel local é mais robótico)
+        if (isPtBr && name.includes("maria")) return 450;
+        if (isPtBr) return 350;
         return 100;
       }
 
-      function getCalibratedSpeechParams(voice) {
-        const name = voice ? (voice.name || "").toLowerCase() : "";
-        const isNatural = name.includes("natural") || name.includes("neural") || name.includes("online");
-        const isGoogle = name.includes("google");
-        const isMale = voice ? isMalePortugueseVoice(voice) : false;
-
-        if (isMale && isNatural) {
-          return { rate: 0.99, pitch: 0.99, volume: 1.0 };
-        }
-        if (isNatural) {
-          return { rate: 0.98, pitch: 0.95, volume: 1.0 };
-        }
-        if (isGoogle) {
-          return { rate: 0.98, pitch: 0.94, volume: 1.0 };
-        }
-        return { rate: 0.96, pitch: 1.0, volume: 1.0 };
+      function getCalibratedSpeechParams() {
+        const chosenRate = parseFloat(paceSelect.value) || 0.87;
+        // Sempre manter pitch em 1.0! Reduzir o pitch causa voz metálica/robótica na Web Speech API.
+        return { rate: chosenRate, pitch: 1.0, volume: 1.0 };
       }
 
       function refreshPortugueseVoices() {
         try {
           if (!("speechSynthesis" in window)) {
-            voiceSelect.innerHTML = '<option value="">Leitura automática (sem voz neste navegador)</option>';
+            voiceSelect.innerHTML = '<option value="">Leitura visual (sem voz neste navegador)</option>';
+            voiceHint.textContent = "";
             return;
           }
 
@@ -1988,8 +2123,9 @@
           availablePtVoices = ptVoices;
 
           if (!ptVoices.length) {
-            voiceSelect.innerHTML = '<option value="">Nenhuma voz pt-BR detectada (usará leitura visual)</option>';
+            voiceSelect.innerHTML = '<option value="">Nenhuma voz pt-BR detectada ainda...</option>';
             selectedVoice = null;
+            voiceHint.textContent = "Dica: Para ouvir a narração com voz humana calma, abra no Microsoft Edge ou Google Chrome.";
             return;
           }
 
@@ -2000,10 +2136,10 @@
             const opt = document.createElement("option");
             opt.value = voice.voiceURI;
             const score = scorePortugueseVoice(voice);
-            let tag = "";
-            if (score >= 2800) tag = " ★ Homem Natural";
-            else if (score >= 2500) tag = " ★ Neural Natural";
-            else if (score >= 1700) tag = " ★ Alta Qualidade";
+            let tag = " (Voz do sistema)";
+            if (score >= 2800) tag = " ★ Voz Humana Natural";
+            else if (score >= 2200) tag = " ★ Voz Suave (Nuvem)";
+            else if (score >= 1400) tag = " ★ Aprimorada";
             opt.textContent = `${voice.name}${tag}`;
             voiceSelect.appendChild(opt);
           });
@@ -2013,18 +2149,28 @@
             if (preserved) {
               selectedVoice = preserved;
               voiceSelect.value = preserved.voiceURI;
-              return;
             }
+          } else {
+            selectedVoice = ptVoices[0];
+            voiceSelect.value = selectedVoice.voiceURI;
           }
 
-          selectedVoice = ptVoices[0];
-          voiceSelect.value = selectedVoice.voiceURI;
+          const bestScore = selectedVoice ? scorePortugueseVoice(selectedVoice) : 0;
+          if (bestScore < 1400) {
+            voiceHint.textContent = "Dica: Esta é uma voz offline do computador. Para voz 100% humana e calma, abra este arquivo no Microsoft Edge (com internet).";
+          } else {
+            voiceHint.textContent = "✓ Voz suave selecionada! Você pode clicar em 'Testar Voz' antes de começar.";
+          }
         } catch (e) {}
       }
 
       if ("speechSynthesis" in window) {
         refreshPortugueseVoices();
         window.speechSynthesis.onvoiceschanged = refreshPortugueseVoices;
+        // Garante carregamento assíncrono das vozes do Chrome/Edge
+        setTimeout(refreshPortugueseVoices, 250);
+        setTimeout(refreshPortugueseVoices, 800);
+        setTimeout(refreshPortugueseVoices, 1800);
       } else {
         refreshPortugueseVoices();
       }
@@ -2043,9 +2189,9 @@
         }
         try {
           window.speechSynthesis.cancel();
-          const params = getCalibratedSpeechParams(selectedVoice);
+          const params = getCalibratedSpeechParams();
           const utt = new SpeechSynthesisUtterance(
-            "Olá! Eu sou a voz escolhida para apresentar o trabalho do Luis Felipe sobre os cinco sentidos humanos."
+            "Olá! Eu estou falando de forma bem calma e suave para apresentar o trabalho do Luis Felipe sobre os cinco sentidos."
           );
           utt.lang = "pt-BR";
           utt.rate = params.rate;
@@ -2079,10 +2225,8 @@
       let speechState = "idle";
       let activeSentenceStartTime = 0;
       let activeSentenceEstDuration = 4000;
-      let currentSubtitleText = "";
 
       let zoomTimeoutId = null;
-      let zoomActivatedAt = 0;
       let pulseTimeouts = [];
       let safetyTimeoutId = null;
       let nextSceneTimeoutId = null;
@@ -2174,7 +2318,6 @@
           }
         }
 
-        currentSubtitleText = chosenPart;
         const scene = SCENES[currentSceneIndex];
         const formatted = formatSubtitleWithKeywords(chosenPart, scene.keywords);
         if (subtitleBox.innerHTML !== formatted) {
@@ -2202,7 +2345,6 @@
         const sceneEl = sceneEls[sceneIndex];
         if (!sceneEl) return;
 
-        zoomActivatedAt = performance.now();
         SoundFX.playWhoosh();
 
         if (sceneIndex === 0) {
@@ -2225,12 +2367,12 @@
         }
       }
 
-      /* ==================== NARRAÇÃO NATURAL POR FRASES COMPLETAS ==================== */
+      /* ==================== NARRAÇÃO CALMA POR FRASES COMPLETAS ==================== */
       function finishSceneSpeech(token) {
         if (token !== sceneRunToken || isPaused) return;
         speechState = "idle";
         clearTimeout(safetyTimeoutId);
-        nextSceneTimeoutId = setTimeout(() => advanceToNextScene(token), 520);
+        nextSceneTimeoutId = setTimeout(() => advanceToNextScene(token), 650);
       }
 
       function speakSentenceAt(sentIdx, token) {
@@ -2242,7 +2384,9 @@
 
         currentSentenceIndex = sentIdx;
         const sentenceText = sceneSentences[sentIdx];
-        const fallbackSentenceMs = Math.max(1300, sentenceText.length * 68);
+        const params = getCalibratedSpeechParams();
+        const msPerChar = Math.round(74 / Math.max(0.7, params.rate));
+        const fallbackSentenceMs = Math.max(1500, sentenceText.length * msPerChar);
         activeSentenceStartTime = performance.now();
         activeSentenceEstDuration = fallbackSentenceMs;
 
@@ -2256,7 +2400,7 @@
             speechState = "gap";
             sentenceGapTimeoutId = setTimeout(() => {
               speakSentenceAt(sentIdx + 1, token);
-            }, 260);
+            }, 520);
           }
         };
 
@@ -2267,7 +2411,6 @@
         }
 
         try {
-          const params = getCalibratedSpeechParams(selectedVoice);
           const utt = new SpeechSynthesisUtterance(sentenceText);
           utt.lang = "pt-BR";
           utt.rate = params.rate;
@@ -2331,12 +2474,6 @@
           if (activeFill) activeFill.style.width = "100%";
           pauseBtn.disabled = true;
           pauseBtn.style.opacity = "0.5";
-
-          if (isExportingVideo) {
-            setTimeout(() => {
-              stopDirectVideoDownload();
-            }, 950);
-          }
         }
       }
 
@@ -2367,7 +2504,7 @@
           pulseTimeouts.push(pId);
         }
 
-        const remainingSafety = Math.max(2000, sceneEstimatedDuration + 5500 - alreadyElapsedMs);
+        const remainingSafety = Math.max(2000, sceneEstimatedDuration + 6500 - alreadyElapsedMs);
         safetyTimeoutId = setTimeout(() => {
           if (token === sceneRunToken && !isPaused) {
             if ("speechSynthesis" in window) {
@@ -2390,7 +2527,6 @@
         isFinished = false;
         speechState = "idle";
         currentSentenceIndex = 0;
-        zoomActivatedAt = 0;
         pauseBtn.disabled = false;
         pauseBtn.style.opacity = "1";
 
@@ -2417,12 +2553,13 @@
         }
 
         animateSceneEntrance(sceneEls[index]);
-        prepareCanvasImagesForScene(index);
 
         sceneSentences = splitFullSentences(scene.text);
-        const speechDuration = sceneSentences.reduce((sum, s) => sum + Math.max(1200, s.length * 68), 0);
-        const pausesDuration = Math.max(0, sceneSentences.length - 1) * 260;
-        sceneEstimatedDuration = speechDuration + pausesDuration + 800;
+        const params = getCalibratedSpeechParams();
+        const msPerChar = Math.round(74 / Math.max(0.7, params.rate));
+        const speechDuration = sceneSentences.reduce((sum, s) => sum + Math.max(1500, s.length * msPerChar), 0);
+        const pausesDuration = Math.max(0, sceneSentences.length - 1) * 520;
+        sceneEstimatedDuration = speechDuration + pausesDuration + 900;
 
         sceneStartTime = performance.now();
         scenePausedElapsed = 0;
@@ -2465,7 +2602,7 @@
           progressRafId = requestAnimationFrame(() => updateProgressLoop(token));
 
           if (speechState === "gap") {
-            sentenceGapTimeoutId = setTimeout(() => speakSentenceAt(currentSentenceIndex + 1, token), 220);
+            sentenceGapTimeoutId = setTimeout(() => speakSentenceAt(currentSentenceIndex + 1, token), 300);
           } else if (speechState === "speaking") {
             if ("speechSynthesis" in window) {
               try { window.speechSynthesis.resume(); } catch (e) {}
@@ -2473,7 +2610,7 @@
                 if (token === sceneRunToken && !isPaused && speechState === "speaking" && !window.speechSynthesis.speaking) {
                   speakSentenceAt(currentSentenceIndex, token);
                 }
-              }, 320);
+              }, 350);
             } else {
               speakSentenceAt(currentSentenceIndex, token);
             }
@@ -2524,23 +2661,17 @@
         goToScene(0);
       }
 
-      /* ==================== DOWNLOAD DIRETO DE VÍDEO (.WEBM SEM GRAVAR TELA) ==================== */
-      let isExportingVideo = false;
+      /* ==================== EXPORTAÇÃO DIRETA EM SEGUNDO PLANO (SEM GRAVAR TELA E SEM BOTÕES NO VÍDEO) ==================== */
+      let isExporting = false;
+      let exportCancelled = false;
       let exportCanvas = null;
       let exportCtx = null;
       let exportRecorder = null;
       let exportChunks = [];
       let exportRafId = null;
-      let exportMimeType = "video/webm";
+      let exportAudioCtx = null;
+      let exportAudioNodes = [];
       const sceneSvgCache = {};
-
-      function updateRecordButtonsUI(recording) {
-        [recordBtnTop, recordBtnFinal].forEach((btn) => {
-          if (!btn) return;
-          btn.classList.toggle("recording", recording);
-          btn.textContent = recording ? "⏹ CONCLUIR DOWNLOAD" : "⬇ BAIXAR VÍDEO";
-        });
-      }
 
       function serializeSvgToImage(svgEl) {
         return new Promise((resolve) => {
@@ -2600,50 +2731,118 @@
         ctx.closePath();
       }
 
-      function drawCanvasSubtitles(ctx, text) {
+      function tokenizeSubtitleColors(text, keywords) {
+        const sorted = [...keywords].sort((a, b) => b.length - a.length);
+        const matches = [];
+        sorted.forEach((kw, idx) => {
+          const regex = new RegExp(escapeRegExp(kw), "gi");
+          let m;
+          while ((m = regex.exec(text)) !== null) {
+            const start = m.index;
+            const end = start + m[0].length;
+            const overlaps = matches.some((ex) => !(end <= ex.start || start >= ex.end));
+            if (!overlaps) {
+              matches.push({ start, end, color: idx % 2 === 0 ? "#ffd600" : "#00e5ff" });
+            }
+          }
+        });
+        matches.sort((a, b) => a.start - b.start);
+
+        const segments = [];
+        let cursor = 0;
+        matches.forEach((m) => {
+          if (m.start > cursor) {
+            segments.push({ text: text.slice(cursor, m.start), color: "#ffffff" });
+          }
+          segments.push({ text: text.slice(m.start, m.end), color: m.color });
+          cursor = m.end;
+        });
+        if (cursor < text.length) {
+          segments.push({ text: text.slice(cursor), color: "#ffffff" });
+        }
+
+        const wordTokens = [];
+        segments.forEach((seg) => {
+          const parts = seg.text.split(/(\s+)/);
+          parts.forEach((p) => {
+            if (p.length > 0) wordTokens.push({ text: p, color: seg.color });
+          });
+        });
+        return wordTokens;
+      }
+
+      function drawCanvasSubtitles(ctx, text, keywords) {
         if (!text) return;
         ctx.save();
         ctx.font = '800 28px "Segoe UI", Roboto, sans-serif';
-        const maxWidth = 980;
-        const words = text.split(/\s+/);
+        const maxWidth = 960;
+        const wordTokens = tokenizeSubtitleColors(text, keywords || []);
+
         const lines = [];
-        let line = "";
-        words.forEach((w) => {
-          const test = line ? line + " " + w : w;
-          if (ctx.measureText(test).width > maxWidth && line) {
-            lines.push(line);
-            line = w;
+        let currentLine = [];
+        let currentWidth = 0;
+
+        wordTokens.forEach((tok) => {
+          const w = ctx.measureText(tok.text).width;
+          const isSpace = /^\s+$/.test(tok.text);
+          if (!isSpace && currentWidth + w > maxWidth && currentLine.length > 0) {
+            while (currentLine.length && /^\s+$/.test(currentLine[currentLine.length - 1].text)) {
+              currentLine.pop();
+            }
+            lines.push(currentLine);
+            currentLine = [tok];
+            currentWidth = w;
           } else {
-            line = test;
+            if (currentLine.length === 0 && isSpace) return;
+            currentLine.push(tok);
+            currentWidth += w;
           }
         });
-        if (line) lines.push(line);
+        if (currentLine.length > 0) {
+          while (currentLine.length && /^\s+$/.test(currentLine[currentLine.length - 1].text)) {
+            currentLine.pop();
+          }
+          if (currentLine.length > 0) lines.push(currentLine);
+        }
 
-        const lineHeight = 36;
+        const lineHeight = 37;
         const boxH = lines.length * lineHeight + 28;
         const boxW = 1040;
         const boxX = (1280 - boxW) / 2;
         const boxY = 720 - boxH - 22;
 
-        ctx.fillStyle = "rgba(6, 10, 26, 0.86)";
+        ctx.fillStyle = "rgba(6, 10, 26, 0.87)";
         drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 16);
         ctx.fill();
         ctx.lineWidth = 2;
         ctx.strokeStyle = "rgba(0, 229, 255, 0.48)";
         ctx.stroke();
 
-        ctx.textAlign = "center";
+        ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "#ffffff";
-        lines.forEach((ln, i) => {
-          ctx.fillText(ln, 640, boxY + 24 + i * lineHeight + lineHeight / 2 - 4);
+
+        lines.forEach((lnTokens, i) => {
+          const totalW = lnTokens.reduce((sum, t) => sum + ctx.measureText(t.text).width, 0);
+          let x = 640 - totalW / 2;
+          const y = boxY + 24 + i * lineHeight + lineHeight / 2 - 4;
+          lnTokens.forEach((t) => {
+            ctx.fillStyle = t.color;
+            ctx.fillText(t.text, x, y);
+            x += ctx.measureText(t.text).width;
+          });
         });
+
         ctx.restore();
       }
 
-      function drawCanvasFinalCard(ctx) {
+      // Cartão final limpo NO VÍDEO: ZERO botões de "baixar"!
+      function drawCanvasFinalCard(ctx, sceneElapsedMs) {
         ctx.save();
-        const x = 700, y = 175, w = 515, h = 290;
+        const fade = Math.min(1, Math.max(0, (sceneElapsedMs - 400) / 800));
+        ctx.globalAlpha = fade;
+        const offsetX = (1 - fade) * 24;
+        const x = 700 + offsetX, y = 185, w = 515, h = 275;
+
         ctx.fillStyle = "rgba(8, 14, 38, 0.92)";
         drawRoundedRect(ctx, x, y, w, h, 20);
         ctx.fill();
@@ -2658,11 +2857,11 @@
 
         ctx.fillStyle = "#ffffff";
         ctx.font = '800 23px "Segoe UI", Roboto, sans-serif';
-        ctx.fillText("Luis Felipe - 6º B", x + 30, y + 108);
+        ctx.fillText("Luis Felipe - 6º B", x + 30, y + 106);
 
         ctx.font = '600 21px "Segoe UI", Roboto, sans-serif';
         ctx.fillStyle = "#e9f1ff";
-        ctx.fillText("Profª Maria Eugênia", x + 30, y + 148);
+        ctx.fillText("Profª Maria Eugênia", x + 30, y + 146);
 
         ctx.strokeStyle = "rgba(0, 229, 255, 0.32)";
         ctx.lineWidth = 1.5;
@@ -2675,19 +2874,19 @@
         ctx.font = '700 18px "Segoe UI", Roboto, sans-serif';
         ctx.fillText("E. E. Cívico-Militar Senador Filinto Müller", x + 30, y + 216);
 
-        if (isFinished) {
+        if (sceneElapsedMs > 7000) {
           ctx.fillStyle = "#7cffb2";
-          ctx.font = '700 17px "Segoe UI", Roboto, sans-serif';
-          ctx.fillText("✓ Apresentação Concluída", x + 30, y + 254);
+          ctx.font = '700 16px "Segoe UI", Roboto, sans-serif';
+          ctx.fillText("✓ Obrigado por assistir!", x + 30, y + 250);
         }
         ctx.restore();
       }
 
-      function drawCanvasTopProgress(ctx) {
+      // Barra superior limpa NO VÍDEO: ZERO botões! Apenas barra de progresso + nome da cena
+      function drawCanvasTopProgress(ctx, sceneIdx, sceneElapsedMs, sceneDurationMs) {
         ctx.save();
         const segW = (1280 - 48 - 24) / 7;
-        const elapsed = Math.max(0, performance.now() - sceneStartTime);
-        const ratio = Math.min(1, elapsed / Math.max(1, sceneEstimatedDuration));
+        const ratio = Math.min(1, Math.max(0, sceneElapsedMs / Math.max(1, sceneDurationMs)));
 
         for (let i = 0; i < 7; i++) {
           const sx = 24 + i * (segW + 4);
@@ -2695,17 +2894,17 @@
           drawRoundedRect(ctx, sx, 14, segW, 6, 3);
           ctx.fill();
 
-          const fillRatio = i < currentSceneIndex ? 1 : i === currentSceneIndex ? ratio : 0;
+          const fillRatio = i < sceneIdx ? 1 : i === sceneIdx ? ratio : 0;
           if (fillRatio > 0) {
-            ctx.fillStyle = i < currentSceneIndex ? "#00e5ff" : "#ffd600";
+            ctx.fillStyle = i < sceneIdx ? "#00e5ff" : "#ffd600";
             drawRoundedRect(ctx, sx, 14, Math.max(6, segW * fillRatio), 6, 3);
             ctx.fill();
           }
         }
 
-        const scene = SCENES[currentSceneIndex];
+        const scene = SCENES[sceneIdx];
         ctx.fillStyle = "rgba(11, 16, 38, 0.82)";
-        drawRoundedRect(ctx, 24, 30, 255, 32, 16);
+        drawRoundedRect(ctx, 24, 30, 260, 32, 16);
         ctx.fill();
         ctx.strokeStyle = "rgba(0, 229, 255, 0.45)";
         ctx.lineWidth = 1.5;
@@ -2718,53 +2917,69 @@
         ctx.restore();
       }
 
-      function renderExportFrame() {
-        if (!isExportingVideo || !exportCtx) return;
-        const ctx = exportCtx;
-        const scene = SCENES[currentSceneIndex];
-        const cache = sceneSvgCache[currentSceneIndex];
+      function computeExportSubtitleForElapsed(scene, sceneElapsedMs) {
+        const sentences = splitFullSentences(scene.text);
+        const displayChunks = [];
+        sentences.forEach((sent) => {
+          splitSentenceIntoDisplayParts(sent).forEach((part) => displayChunks.push(part));
+        });
+        const totalChars = displayChunks.reduce((sum, c) => sum + c.length, 0) || 1;
+        const activeWindow = Math.max(1, scene.exportDurationMs - 600);
+        const progress = Math.min(1, sceneElapsedMs / activeWindow);
 
-        ctx.fillStyle = "#0b1026";
-        ctx.fillRect(0, 0, 1280, 720);
-
-        if (cache) {
-          let t = 0;
-          if (zoomActivatedAt > 0) {
-            t = Math.min(1, (performance.now() - zoomActivatedAt) / 1150);
-          }
-
-          if (cache.macroImg && t < 0.99) {
-            ctx.save();
-            const scale = 1 + (scene.zoomScale - 1) * t;
-            const [ox, oy] = scene.zoomOrigin;
-            ctx.globalAlpha = scene.id === 0 ? 1 : 1 - t;
-            ctx.translate(ox, oy);
-            ctx.scale(scale, scale);
-            ctx.translate(-ox, -oy);
-            ctx.drawImage(cache.macroImg, 0, 0, 1280, 720);
-            ctx.restore();
-          }
-
-          if (cache.microImg && t > 0.01) {
-            ctx.save();
-            const microScale = 0.84 + 0.16 * t;
-            ctx.globalAlpha = t;
-            ctx.translate(640, 360);
-            ctx.scale(microScale, microScale);
-            ctx.translate(-640, -360);
-            ctx.drawImage(cache.microImg, 0, 0, 1280, 720);
-            ctx.restore();
+        let acc = 0;
+        for (let i = 0; i < displayChunks.length; i++) {
+          acc += displayChunks[i].length;
+          if (progress <= acc / totalChars) {
+            return displayChunks[i];
           }
         }
+        return displayChunks[displayChunks.length - 1] || "";
+      }
 
-        if (currentSceneIndex === 6) {
-          drawCanvasFinalCard(ctx);
+      function buildSilentExportAudioTrack() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          exportAudioCtx = new AudioCtx();
+          const dest = exportAudioCtx.createMediaStreamDestination();
+          const master = exportAudioCtx.createGain();
+          master.gain.value = 0.08;
+          // Conecta APENAS ao stream do vídeo (sem saída para os alto-falantes!)
+          master.connect(dest);
+
+          // Acorde ambiente calmo e suave
+          const chordFreqs = [220, 277.18, 329.63, 440];
+          chordFreqs.forEach((freq) => {
+            const osc = exportAudioCtx.createOscillator();
+            const g = exportAudioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            g.gain.value = 0.12;
+            osc.connect(g);
+            g.connect(master);
+            osc.start();
+            exportAudioNodes.push(osc);
+          });
+
+          return { dest, master };
+        } catch (e) {
+          return null;
         }
+      }
 
-        drawCanvasTopProgress(ctx);
-        drawCanvasSubtitles(ctx, currentSubtitleText);
-
-        exportRafId = requestAnimationFrame(renderExportFrame);
+      function cleanupExportResources() {
+        cancelAnimationFrame(exportRafId);
+        exportAudioNodes.forEach((n) => {
+          try { n.stop(); } catch (e) {}
+        });
+        exportAudioNodes = [];
+        if (exportAudioCtx) {
+          try { exportAudioCtx.close(); } catch (e) {}
+          exportAudioCtx = null;
+        }
+        exportModal.classList.remove("open");
+        isExporting = false;
       }
 
       function pickSupportedVideoMimeType() {
@@ -2798,30 +3013,33 @@
         setTimeout(() => {
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-        }, 2000);
-        showStatusToast(`✓ Vídeo baixado: ${filename}`, 4500);
+        }, 2500);
+        showStatusToast(`✓ Vídeo salvo: ${filename}`, 4500);
       }
 
-      function stopDirectVideoDownload() {
-        if (!isExportingVideo) return;
-        isExportingVideo = false;
-        cancelAnimationFrame(exportRafId);
-        updateRecordButtonsUI(false);
-        try {
-          if (exportRecorder && exportRecorder.state !== "inactive") {
-            exportRecorder.stop();
-          }
-        } catch (e) {}
-      }
-
-      async function startDirectVideoDownload() {
+      async function startBackgroundVideoExport() {
+        if (isExporting) return;
         if (!HTMLCanvasElement.prototype.captureStream || typeof MediaRecorder === "undefined") {
-          showStatusToast("Seu navegador não suporta exportação direta de vídeo.", 4500);
+          showStatusToast("Seu navegador não suporta exportação direta de vídeo. Use Chrome ou Edge.", 4500);
           return;
         }
 
+        // Pausa a fala ao vivo se estiver tocando, sem mexer nas cenas visíveis
+        if (isPresentationStarted && !isPaused && !isFinished) {
+          togglePause();
+        }
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+
+        isExporting = true;
+        exportCancelled = false;
+        exportBarInner.style.width = "0%";
+        exportPercentText.textContent = "0%";
+        exportStepText.textContent = "Preparando ilustrações em alta definição...";
+        exportModal.classList.add("open");
+
         try {
-          SoundFX.unlock();
           if (!exportCanvas) {
             exportCanvas = document.createElement("canvas");
             exportCanvas.width = 1280;
@@ -2829,69 +3047,168 @@
             exportCtx = exportCanvas.getContext("2d");
           }
 
-          // Pré-carrega imagens das cenas para renderização instantânea sem travamentos
           await Promise.all(SCENES.map((s) => prepareCanvasImagesForScene(s.id)));
+          if (exportCancelled) {
+            cleanupExportResources();
+            return;
+          }
 
           const canvasStream = exportCanvas.captureStream(30);
-          const combinedTracks = [...canvasStream.getVideoTracks()];
-          if (SoundFX.streamDest && SoundFX.streamDest.stream) {
-            SoundFX.streamDest.stream.getAudioTracks().forEach((t) => combinedTracks.push(t));
+          const audioBundle = buildSilentExportAudioTrack();
+          const tracks = [...canvasStream.getVideoTracks()];
+          if (audioBundle && audioBundle.dest && audioBundle.dest.stream) {
+            audioBundle.dest.stream.getAudioTracks().forEach((t) => tracks.push(t));
           }
-          const finalStream = new MediaStream(combinedTracks);
 
+          const combinedStream = new MediaStream(tracks);
+          const mimeType = pickSupportedVideoMimeType() || "video/webm";
           exportChunks = [];
-          exportMimeType = pickSupportedVideoMimeType() || "video/webm";
-          const options = exportMimeType ? { mimeType: exportMimeType } : undefined;
-          exportRecorder = options ? new MediaRecorder(finalStream, options) : new MediaRecorder(finalStream);
+          exportRecorder = mimeType
+            ? new MediaRecorder(combinedStream, { mimeType })
+            : new MediaRecorder(combinedStream);
 
           exportRecorder.ondataavailable = (ev) => {
             if (ev.data && ev.data.size > 0) exportChunks.push(ev.data);
           };
 
           exportRecorder.onstop = () => {
-            if (exportChunks.length > 0) {
-              const blob = new Blob(exportChunks, { type: exportRecorder.mimeType || exportMimeType });
+            const chunksCopy = exportChunks;
+            const finalMime = exportRecorder.mimeType || mimeType;
+            exportChunks = [];
+            const wasCancelled = exportCancelled;
+            cleanupExportResources();
+
+            if (!wasCancelled && chunksCopy.length > 0) {
+              const blob = new Blob(chunksCopy, { type: finalMime });
               triggerVideoDownload(blob, blob.type);
             }
-            exportChunks = [];
           };
 
-          isExportingVideo = true;
-          updateRecordButtonsUI(true);
+          // Monta linha do tempo independente da tela
+          const sceneWindows = [];
+          let accMs = 0;
+          SCENES.forEach((s) => {
+            sceneWindows.push({ scene: s, startMs: accMs, endMs: accMs + s.exportDurationMs });
+            accMs += s.exportDurationMs;
+          });
+          const totalExportDurationMs = accMs;
+
+          const exportStartPerf = performance.now();
           exportRecorder.start(250);
-          showStatusToast("🎬 Gerando vídeo completo... O download iniciará ao fim da Cena 6!", 4500);
 
-          if (!isPresentationStarted) {
-            startPresentation();
-          } else {
-            coverScreen.style.display = "none";
-            topHud.classList.add("visible");
-            syncSubtitlePlacement();
-            restartPresentation();
-          }
+          const renderLoop = () => {
+            if (exportCancelled || !isExporting) return;
 
-          renderExportFrame();
+            const elapsedTotal = performance.now() - exportStartPerf;
+            const pct = Math.min(100, Math.round((elapsedTotal / totalExportDurationMs) * 100));
+            exportBarInner.style.width = pct + "%";
+            exportPercentText.textContent = pct + "%";
+
+            let activeWin = sceneWindows[sceneWindows.length - 1];
+            for (let i = 0; i < sceneWindows.length; i++) {
+              if (elapsedTotal < sceneWindows[i].endMs) {
+                activeWin = sceneWindows[i];
+                break;
+              }
+            }
+
+            const scene = activeWin.scene;
+            const sceneElapsedMs = Math.max(0, elapsedTotal - activeWin.startMs);
+            exportStepText.textContent = `Renderizando Cena ${scene.id + 1} de 7: ${scene.label}`;
+
+            const ctx = exportCtx;
+            const cache = sceneSvgCache[scene.id];
+
+            ctx.fillStyle = "#0b1026";
+            ctx.fillRect(0, 0, 1280, 720);
+
+            if (cache) {
+              let t = 0;
+              if (scene.zoomDelayMs !== null && sceneElapsedMs >= scene.zoomDelayMs) {
+                t = Math.min(1, (sceneElapsedMs - scene.zoomDelayMs) / 1200);
+              }
+
+              // Suavização cúbica
+              const easeT = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+              if (cache.macroImg && easeT < 0.995) {
+                ctx.save();
+                const scale = 1 + (scene.zoomScale - 1) * easeT;
+                const [ox, oy] = scene.zoomOrigin;
+                ctx.globalAlpha = scene.id === 0 ? 1 : 1 - easeT;
+                ctx.translate(ox, oy);
+                ctx.scale(scale, scale);
+                ctx.translate(-ox, -oy);
+                ctx.drawImage(cache.macroImg, 0, 0, 1280, 720);
+                ctx.restore();
+              }
+
+              if (cache.microImg && easeT > 0.005) {
+                ctx.save();
+                const breath = 1 + Math.sin(sceneElapsedMs * 0.0022) * 0.008;
+                const microScale = (0.86 + 0.14 * easeT) * breath;
+                ctx.globalAlpha = easeT;
+                ctx.translate(640, 360);
+                ctx.scale(microScale, microScale);
+                ctx.translate(-640, -360);
+                ctx.drawImage(cache.microImg, 0, 0, 1280, 720);
+                ctx.restore();
+              }
+            }
+
+            if (scene.id === 6) {
+              drawCanvasFinalCard(ctx, sceneElapsedMs);
+            }
+
+            const subText = computeExportSubtitleForElapsed(scene, sceneElapsedMs);
+            drawCanvasTopProgress(ctx, scene.id, sceneElapsedMs, scene.exportDurationMs);
+            drawCanvasSubtitles(ctx, subText, scene.keywords);
+
+            if (elapsedTotal >= totalExportDurationMs) {
+              exportBarInner.style.width = "100%";
+              exportPercentText.textContent = "100%";
+              exportStepText.textContent = "Finalizando arquivo de vídeo...";
+              try {
+                if (exportRecorder && exportRecorder.state !== "inactive") {
+                  exportRecorder.stop();
+                }
+              } catch (e) {
+                cleanupExportResources();
+              }
+              return;
+            }
+
+            exportRafId = requestAnimationFrame(renderLoop);
+          };
+
+          exportRafId = requestAnimationFrame(renderLoop);
         } catch (err) {
-          isExportingVideo = false;
-          updateRecordButtonsUI(false);
+          cleanupExportResources();
           showStatusToast("Não foi possível gerar o vídeo neste navegador.", 4000);
         }
       }
 
-      function handleDownloadButtonClick() {
-        if (isExportingVideo) {
-          stopDirectVideoDownload();
-        } else {
-          startDirectVideoDownload();
+      exportCancelBtn.addEventListener("click", () => {
+        exportCancelled = true;
+        try {
+          if (exportRecorder && exportRecorder.state !== "inactive") {
+            exportRecorder.stop();
+          } else {
+            cleanupExportResources();
+          }
+        } catch (e) {
+          cleanupExportResources();
         }
-      }
+        showStatusToast("Exportação cancelada.", 2500);
+      });
 
       /* ==================== EVENTOS ==================== */
       startBtn.addEventListener("click", startPresentation);
       pauseBtn.addEventListener("click", togglePause);
       restartBtn.addEventListener("click", restartPresentation);
-      recordBtnTop.addEventListener("click", handleDownloadButtonClick);
-      recordBtnFinal.addEventListener("click", handleDownloadButtonClick);
+      recordBtnTop.addEventListener("click", startBackgroundVideoExport);
+      recordBtnCover.addEventListener("click", startBackgroundVideoExport);
+      recordBtnFinal.addEventListener("click", startBackgroundVideoExport);
       window.addEventListener("resize", syncSubtitlePlacement);
 
       syncSubtitlePlacement();
